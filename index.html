@@ -255,7 +255,7 @@ html, body {
 
     <!-- Footer -->
     <div class="mt-2.5 flex items-center justify-between text-[11px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v129</span>
+      <span id="save-status">💾 已自動儲存 · v130</span>
       
     </div>
 
@@ -3485,8 +3485,9 @@ html, body {
         }
         const frAe = (info.isWeekend ? (state.autoEvents && state.autoEvents.weFreeRoam) : (state.autoEvents && state.autoEvents.freeRoam)) || { prob: 50, mins: 1 };
         const frMs = Math.max(15000, (frAe.mins || 1) * 60000);
-        if (sched.freeRoam && !state.gamingReturnAt && !transitionState && !rally.active && Date.now() - lastFreeRoamAt > frMs && Math.random() < ((frAe.prob ?? 50) / 100)) {
+        if (sched.freeRoam && !state.gamingReturnAt && !transitionState && !duoWalk && !broWalk && !petWalk && !rally.active && Date.now() - lastFreeRoamAt > frMs) {
           lastFreeRoamAt = Date.now();
+          if (Math.random() < ((frAe.prob ?? 50) / 100)) {
           const candidates = FREE_ROAM_ROOMS.filter(r => r !== pet.currentRoom);
           const nextRoom = candidates[Math.floor(Math.random() * candidates.length)];
           const furns = ROOM_FURNITURE[nextRoom] || [];
@@ -3495,6 +3496,8 @@ html, body {
           const accompanyTogether = (animateTransition && bSched.followHinata && !state.broSoloMode && !bro.toiletState && nextRoom !== 'toilet' && bro.currentRoom === pet.currentRoom);
           if (accompanyTogether) {
             startDuoJourney(nextRoom, nextAct, null, null, () => {
+              // Reset free-roam dwell timer UPON arrival (and stay at least 3 mins in konbini so they don't immediately turn back!)
+              lastFreeRoamAt = Date.now() + (nextRoom === 'konbini' ? Math.max(0, 180000 - frMs) : 0);
               targetX = Math.max(110, pick.px - 40); targetY = pick.py;
               bro.tx = Math.min(500, pick.px + 55); bro.ty = pick.py;
             });
@@ -3516,6 +3519,7 @@ html, body {
             }
           }
           updateHUD(); saveState();
+          }
         }
       } else {
         if (state.gamingReturnAt) {
@@ -4106,7 +4110,7 @@ html, body {
     }
     function saveState() {
       state.savedAt = Date.now();
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); document.getElementById('save-status').textContent = '💾 已自動儲存 · v129'; if (window.__cloudSave) window.__cloudSave(); } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); document.getElementById('save-status').textContent = '💾 已自動儲存 · v130'; if (window.__cloudSave) window.__cloudSave(); } catch (e) {}
     }
 
     // =========================================================================
@@ -9177,7 +9181,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           const parsed = JSON.parse(raw);
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v129';
+          if (el) el.textContent = '☁️ 雲端已同步 · v130';
         } catch (e) {}
       };
       window.__cloudSave = () => {
@@ -9217,7 +9221,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v129';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v130';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
