@@ -258,7 +258,7 @@ html, body {
 
     <!-- Footer -->
     <div class="mt-2.5 flex items-center justify-between text-[11px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v131</span>
+      <span id="save-status">💾 已自動儲存 · v132</span>
       
     </div>
 
@@ -1284,9 +1284,13 @@ html, body {
     function recordStatLog(pet, stat, label, fromVal, toVal, isGradual = false, atMs = null) {
       if (!pet) return;
       if (!isGradual && pet.gradualAcc && pet.gradualAcc.start && typeof pet.gradualAcc.start[stat] === 'number') {
-        pet.gradualAcc.start[stat] += (toVal - fromVal);
+        if (stat === 'bladder' && toVal <= 0) {
+          pet.gradualAcc.start.bladder = 0;
+        } else {
+          pet.gradualAcc.start[stat] = Math.max(0, Math.min(100, pet.gradualAcc.start[stat] + (toVal - fromVal)));
+        }
       }
-      const f = Math.round(fromVal), t = Math.round(toVal);
+      const f = Math.max(0, Math.min(100, Math.round(fromVal))), t = Math.max(0, Math.min(100, Math.round(toVal)));
       const diff = t - f;
       if (diff === 0) return;
       if (!pet.statLogs) pet.statLogs = { hunger: [], mood: [], energy: [], bladder: [] };
@@ -1580,11 +1584,12 @@ html, body {
         if (simAtMs) {
           const tpThres = (bal && bal.bladderAutoThreshold) ?? 70;
           const isSleepingOff = Boolean(schedMealChk && schedMealChk.act === 'sleep');
+          const isMealOff = Boolean(schedMealChk && ['breakfast', 'lunch', 'dinner', 'restaurant'].includes(schedMealChk.act));
           const isSchoolBreakOff = Boolean(schedMealChk && (schedMealChk.isRecess || schedMealChk.key === 'wd_lunch' || schedMealChk.act === 'water_break'));
-          const canOfflineToilet = !schedMealChk || isSchoolBreakOff || isSleepingOff || (!['school_class', 'street', 'brush', 'breakfast', 'lunch', 'dinner'].includes(schedMealChk.act) && !schedMealChk.isHomeSeq);
+          const canOfflineToilet = !schedMealChk || isSchoolBreakOff || isSleepingOff || isMealOff || (!['school_class', 'street', 'brush', 'breakfast', 'lunch', 'dinner'].includes(schedMealChk.act) && !schedMealChk.isHomeSeq);
           const isAtHomeOff = schedMealChk && ['room_hinata', 'room_aniki', 'living', 'kitchen', 'hallway', 'bath', 'backyard'].includes(schedMealChk.room);
           const hasTpOff = !isAtHomeOff || (((state.supplies && state.supplies.tpSheets) ?? 180) > 0);
-          const effTpThres = isSleepingOff ? 90 : ((schedMealChk && schedMealChk.isRecess) ? Math.min(tpThres, 55) : tpThres);
+          const effTpThres = (isSleepingOff || isMealOff) ? 90 : ((schedMealChk && schedMealChk.isRecess) ? Math.min(tpThres, 55) : tpThres);
           if (canOfflineToilet && (pet.bladder || 0) >= effTpThres && hasTpOff) {
             if (isAtHomeOff) {
               const useSh = (state.supplyCfg && state.supplyCfg.tpUseSheets) || 3;
@@ -3297,7 +3302,8 @@ html, body {
       const isHomeToiletAllowed = HOME_TOILET_ROOMS.has(pet.currentRoom) && pet.currentRoom !== 'toilet' && !SCHOOL_ROOMS_SET.has(sched.room);
       const isSchoolToiletAllowed = (sched.isRecess || sched.key === 'wd_lunch' || sched.act === 'school_court' || sched.act === 'water_break') && ['school_class', 'school_hall', 'school_tuckshop', 'school_court', 'school_water'].includes(pet.currentRoom);
       const baseBladderThres = (state.balance && state.balance.bladderAutoThreshold) ?? 70;
-      const homeBladderThres = (pet.currentActivity === 'sleep' || sched.act === 'sleep') ? 90 : baseBladderThres;
+      const isMealNowT = ['breakfast', 'lunch', 'dinner'].includes(pet.currentActivity) || ['breakfast', 'lunch', 'dinner'].includes(sched.act);
+      const homeBladderThres = (pet.currentActivity === 'sleep' || sched.act === 'sleep' || isMealNowT) ? 90 : baseBladderThres;
       const schoolBladderThres = sched.isRecess ? Math.min(baseBladderThres, 55) : baseBladderThres;
       if ((pet.bladder || 0) >= schoolBladderThres && !hInToilet && !pet.recoverStage && !pet.fainted && !rally.active && isSchoolToiletAllowed) {
         transitionState = null;
@@ -4014,11 +4020,18 @@ html, body {
       }
 
       const broFixed = ['sleep', 'brush', 'cook_bfast', 'prep_bfast', 'cook_lunch', 'cook_dinner', 'breakfast', 'lunch', 'dinner', 'canteen_lunch', 'bath'];
-      const isCooking = ['cook_bfast', 'cook_lunch', 'cook_dinner'].includes(bro.currentActivity);
+      const isCooking = ['cook_bfast', 'prep_bfast', 'cook_lunch', 'cook_dinner'].includes(bro.currentActivity);
       if (isCooking && bro.currentRoom === 'kitchen' && nowMs - lastBroAutoActAt > 6500) {
         lastBroAutoActAt = nowMs;
-        bro.tx = (bro.tx < 200) ? 265 : 145;
-        bro.ty = (bro.tx < 200) ? 440 : 400;
+        const cookSpots = [
+          { x: 145, y: 440 }, // 雪櫃攞食材
+          { x: 265, y: 405 }, // 爐頭煮食位
+          { x: 395, y: 445 }  // 廚房餐桌擺盤
+        ];
+        const nextIdx = ((window.__broCookSpotIdx ?? 0) + 1) % cookSpots.length;
+        window.__broCookSpotIdx = nextIdx;
+        bro.tx = cookSpots[nextIdx].x;
+        bro.ty = cookSpots[nextIdx].y;
       }
       const broInterval = (bro.currentRoom === 'pharmacy') ? 9000 : 18000;
       if (!broFixed.includes(bro.currentActivity) && !['bath', 'canteen', 'school_class', 'school_court'].includes(bro.currentRoom) && nowMs - lastBroAutoActAt > broInterval) {
@@ -4116,7 +4129,7 @@ html, body {
     }
     function saveState() {
       state.savedAt = Date.now();
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); document.getElementById('save-status').textContent = '💾 已自動儲存 · v131'; if (window.__cloudSave) window.__cloudSave(); } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); document.getElementById('save-status').textContent = '💾 已自動儲存 · v132'; if (window.__cloudSave) window.__cloudSave(); } catch (e) {}
     }
 
     // =========================================================================
@@ -9197,7 +9210,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           const parsed = JSON.parse(raw);
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v131';
+          if (el) el.textContent = '☁️ 雲端已同步 · v132';
         } catch (e) {}
       };
       window.__cloudSave = () => {
@@ -9237,7 +9250,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v131';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v132';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
