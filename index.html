@@ -141,7 +141,7 @@ html, body {
         </button>
 
         <!-- Supermarket 6 Interactive Zones + Basket -->
-        <div id="supermarket-zones" class="hidden pointer-events-none absolute inset-0 z-15">
+        <div id="supermarket-zones" class="hidden pointer-events-none absolute inset-0 z-[15]">
           <button type="button" data-sm-zone="sm_dry" style="left:15%;top:45%;transform:translate(-50%,-50%)" class="pointer-events-auto absolute px-2 py-1 rounded-xl bg-amber-100/95 hover:bg-amber-200 border-2 border-[#2d1e12] text-[10px] font-black shadow">🍞 乾糧部</button>
           <button type="button" data-sm-zone="sm_drink" style="left:56.7%;top:44.2%;transform:translate(-50%,-50%)" class="pointer-events-auto absolute px-2 py-1 rounded-xl bg-sky-100/95 hover:bg-sky-200 border-2 border-[#2d1e12] text-[10px] font-black shadow">🥤 飲品部</button>
           <button type="button" data-sm-zone="sm_freezer" style="left:85.8%;top:44.2%;transform:translate(-50%,-50%)" class="pointer-events-auto absolute px-2 py-1 rounded-xl bg-cyan-100/95 hover:bg-cyan-200 border-2 border-[#2d1e12] text-[10px] font-black shadow">🧊 雪櫃部</button>
@@ -152,39 +152,39 @@ html, body {
         </div>
 
         <!-- Visible Room Buttons: Kitchen Fridge / Toilet Cabinet / Bath Supplies -->
-        <button id="btn-kitchen-fridge" type="button" style="left:16%;top:62%;transform:translate(-50%,-50%)" class="hidden absolute px-2 py-1 rounded-xl bg-cyan-100/95 hover:bg-cyan-200 border-2 border-[#2d1e12] text-[10px] font-black shadow z-15">🧊 雪櫃</button>
-        <button id="btn-toilet-cabinet" type="button" class="hidden absolute top-10 right-2.5 px-2 py-1 rounded-xl bg-rose-100/95 hover:bg-rose-200 border-2 border-[#2d1e12] text-[10px] font-black shadow z-15">🧻 廁櫃</button>
-        <button id="btn-bath-supplies" type="button" style="left:24%;top:66%;transform:translate(-50%,-50%)" class="hidden absolute px-2 py-1 rounded-xl bg-purple-100/95 hover:bg-purple-200 border-2 border-[#2d1e12] text-[10px] font-black shadow z-15">🧴 沐浴用品</button>
-        <button id="btn-2f-to-1f" type="button" style="left:62%;top:44%;transform:translate(-50%,-50%)" class="hidden absolute px-2.5 py-1 rounded-xl bg-amber-100/95 hover:bg-amber-200 border-2 border-[#2d1e12] text-[10px] font-black shadow-md z-15">🪜 1F 玄關</button>
-        <div id="main-street2-btns" class="hidden pointer-events-none absolute inset-0 z-15">
+        <button id="btn-kitchen-fridge" type="button" style="left:16%;top:62%;transform:translate(-50%,-50%)" class="hidden absolute px-2 py-1 rounded-xl bg-cyan-100/95 hover:bg-cyan-200 border-2 border-[#2d1e12] text-[10px] font-black shadow z-[15]">🧊 雪櫃</button>
+        <button id="btn-toilet-cabinet" type="button" class="hidden absolute top-10 right-2.5 px-2 py-1 rounded-xl bg-rose-100/95 hover:bg-rose-200 border-2 border-[#2d1e12] text-[10px] font-black shadow z-[15]">🧻 廁櫃</button>
+        <button id="btn-bath-supplies" type="button" style="left:24%;top:66%;transform:translate(-50%,-50%)" class="hidden absolute px-2 py-1 rounded-xl bg-purple-100/95 hover:bg-purple-200 border-2 border-[#2d1e12] text-[10px] font-black shadow z-[15]">🧴 沐浴用品</button>
+        <button id="btn-2f-to-1f" type="button" style="left:62%;top:44%;transform:translate(-50%,-50%)" class="hidden absolute px-2.5 py-1 rounded-xl bg-amber-100/95 hover:bg-amber-200 border-2 border-[#2d1e12] text-[10px] font-black shadow-md z-[15]">🪜 1F 玄關</button>
+        <div id="main-street2-btns" class="hidden pointer-events-none absolute inset-0 z-[15]">
           <button type="button" data-door-room="pharmacy" style="left:55%;top:54%;transform:translate(-50%,-50%)" class="pointer-events-auto absolute px-2.5 py-1 rounded-xl bg-emerald-50/95 hover:bg-emerald-100 border-2 border-[#2d1e12] text-[10px] font-black shadow-md">🏥 醫院藥房</button>
           <button type="button" data-door-room="bus_interior" style="left:82%;top:56%;transform:translate(-50%,-50%)" class="pointer-events-auto absolute px-2.5 py-1 rounded-xl bg-sky-100/95 hover:bg-sky-200 border-2 border-[#2d1e12] text-[10px] font-black shadow-md">🚌 上巴士</button>
         </div>
-        <div id="bus-interior-btns" class="hidden pointer-events-none absolute inset-0 z-15">
+        <div id="bus-interior-btns" class="hidden pointer-events-none absolute inset-0 z-[15]">
           <button type="button" data-door-room="main_street2" style="left:25%;top:82%;transform:translate(-50%,-50%)" class="pointer-events-auto absolute px-2.5 py-1 rounded-xl bg-amber-50/95 hover:bg-amber-100 border-2 border-[#2d1e12] text-[10px] font-black shadow-md">🏙️ 落車：大街2</button>
           <button type="button" data-door-room="theme_park_gate" style="left:75%;top:82%;transform:translate(-50%,-50%)" class="pointer-events-auto absolute px-2.5 py-1 rounded-xl bg-pink-100/95 hover:bg-pink-200 border-2 border-[#2d1e12] text-[10px] font-black shadow-md">🎡 落車：樂園門口</button>
         </div>
-        <button id="btn-park-gate-bus" type="button" data-door-room="bus_interior" style="left:84%;top:58%;transform:translate(-50%,-50%)" class="hidden absolute px-2.5 py-1 rounded-xl bg-sky-100/95 hover:bg-sky-200 border-2 border-[#2d1e12] text-[10px] font-black shadow-md z-15">🚌 巴士站</button>
-        <button id="btn-park-ent-enter" type="button" data-door-room="park" style="left:50%;top:56%;transform:translate(-50%,-50%)" class="hidden absolute px-3 py-1.5 rounded-xl bg-emerald-100/95 hover:bg-emerald-200 border-2 border-[#2d1e12] text-xs font-black shadow-md z-15">🌳 進入公園</button>
-        <button id="btn-mall-gate-enter" type="button" data-door-room="mall" style="left:50%;top:56%;transform:translate(-50%,-50%)" class="hidden absolute px-3 py-1.5 rounded-xl bg-amber-100/95 hover:bg-amber-200 border-2 border-[#2d1e12] text-xs font-black shadow-md z-15">🛍️ 進入商場</button>
-        <button id="btn-subway-ent-gate" type="button" data-door-room="subway_gate" style="left:50%;top:66%;transform:translate(-50%,-50%)" class="hidden absolute px-3 py-1.5 rounded-xl bg-sky-100/95 hover:bg-sky-200 border-2 border-[#2d1e12] text-xs font-black shadow-md z-15">🚇 進入下方閘口</button>
-        <button id="btn-train-board" type="button" style="left:50%;top:58%;transform:translate(-50%,-50%)" class="hidden absolute whitespace-nowrap px-2.5 py-1 rounded-xl bg-lime-200/95 hover:bg-lime-300 border-2 border-[#2d1e12] text-[10px] font-black shadow-md z-15">🚃 上車</button>
-        <button id="btn-train-go-karumai" type="button" style="left:12px;bottom:12px" class="hidden absolute px-2.5 py-1.5 rounded-xl bg-amber-100/95 hover:bg-amber-200 border-2 border-[#2d1e12] text-[11px] font-black shadow-md z-15">🚉 輕米町駅</button>
-        <button id="btn-train-go-ikebukuro" type="button" style="right:12px;bottom:12px" class="hidden absolute px-2.5 py-1.5 rounded-xl bg-sky-100/95 hover:bg-sky-200 border-2 border-[#2d1e12] text-[11px] font-black shadow-md z-15">🏙️ 池袋駅</button>
-        <button id="btn-ikebukuro-exit-gate" type="button" data-door-room="ikebukuro_gate" style="left:32%;top:62%;transform:translate(-50%,-50%)" class="hidden absolute px-3 py-1.5 rounded-xl bg-sky-100/95 hover:bg-sky-200 border-2 border-[#2d1e12] text-xs font-black shadow-md z-15">🎫 進入池袋閘口</button>
-        <button id="btn-gate-class" type="button" style="left:50%;top:56%;transform:translate(-50%,-50%)" class="hidden absolute px-3 py-1.5 rounded-xl bg-amber-100/95 hover:bg-amber-200 border-2 border-[#2d1e12] text-xs font-black shadow-md z-15">🏫 進入學校</button>
-        <button id="btn-hallway-living" type="button" style="left:36%;top:47%;transform:translate(-50%,-50%)" class="hidden absolute px-2 py-1 rounded-xl bg-amber-100/90 hover:bg-amber-200 border-2 border-[#2d1e12] text-[10px] font-black shadow-md z-15">🏠 客廳</button>
-        <div id="hallway-2f-doors" class="hidden pointer-events-none absolute inset-0 z-15">
+        <button id="btn-park-gate-bus" type="button" data-door-room="bus_interior" style="left:84%;top:58%;transform:translate(-50%,-50%)" class="hidden absolute px-2.5 py-1 rounded-xl bg-sky-100/95 hover:bg-sky-200 border-2 border-[#2d1e12] text-[10px] font-black shadow-md z-[15]">🚌 巴士站</button>
+        <button id="btn-park-ent-enter" type="button" data-door-room="park" style="left:50%;top:56%;transform:translate(-50%,-50%)" class="hidden absolute px-3 py-1.5 rounded-xl bg-emerald-100/95 hover:bg-emerald-200 border-2 border-[#2d1e12] text-xs font-black shadow-md z-[15]">🌳 進入公園</button>
+        <button id="btn-mall-gate-enter" type="button" data-door-room="mall" style="left:50%;top:56%;transform:translate(-50%,-50%)" class="hidden absolute px-3 py-1.5 rounded-xl bg-amber-100/95 hover:bg-amber-200 border-2 border-[#2d1e12] text-xs font-black shadow-md z-[15]">🛍️ 進入商場</button>
+        <button id="btn-subway-ent-gate" type="button" data-door-room="subway_gate" style="left:50%;top:66%;transform:translate(-50%,-50%)" class="hidden absolute px-3 py-1.5 rounded-xl bg-sky-100/95 hover:bg-sky-200 border-2 border-[#2d1e12] text-xs font-black shadow-md z-[15]">🚇 進入下方閘口</button>
+        <button id="btn-train-board" type="button" style="left:50%;top:58%;transform:translate(-50%,-50%)" class="hidden absolute whitespace-nowrap px-2.5 py-1 rounded-xl bg-lime-200/95 hover:bg-lime-300 border-2 border-[#2d1e12] text-[10px] font-black shadow-md z-[15]">🚃 上車</button>
+        <button id="btn-train-go-karumai" type="button" style="left:12px;bottom:12px" class="hidden absolute px-2.5 py-1.5 rounded-xl bg-amber-100/95 hover:bg-amber-200 border-2 border-[#2d1e12] text-[11px] font-black shadow-md z-[15]">🚉 輕米町駅</button>
+        <button id="btn-train-go-ikebukuro" type="button" style="right:12px;bottom:12px" class="hidden absolute px-2.5 py-1.5 rounded-xl bg-sky-100/95 hover:bg-sky-200 border-2 border-[#2d1e12] text-[11px] font-black shadow-md z-[15]">🏙️ 池袋駅</button>
+        <button id="btn-ikebukuro-exit-gate" type="button" data-door-room="ikebukuro_gate" style="left:32%;top:62%;transform:translate(-50%,-50%)" class="hidden absolute px-3 py-1.5 rounded-xl bg-sky-100/95 hover:bg-sky-200 border-2 border-[#2d1e12] text-xs font-black shadow-md z-[15]">🎫 進入池袋閘口</button>
+        <button id="btn-gate-class" type="button" style="left:50%;top:56%;transform:translate(-50%,-50%)" class="hidden absolute px-3 py-1.5 rounded-xl bg-amber-100/95 hover:bg-amber-200 border-2 border-[#2d1e12] text-xs font-black shadow-md z-[15]">🏫 進入學校</button>
+        <button id="btn-hallway-living" type="button" style="left:36%;top:47%;transform:translate(-50%,-50%)" class="hidden absolute px-2 py-1 rounded-xl bg-amber-100/90 hover:bg-amber-200 border-2 border-[#2d1e12] text-[10px] font-black shadow-md z-[15]">🏠 客廳</button>
+        <div id="hallway-2f-doors" class="hidden pointer-events-none absolute inset-0 z-[15]">
           <button type="button" data-door-room="room_hinata" title="進入翔陽房間" style="left:11%;top:48%;width:18%;height:62%;transform:translate(-50%,-50%)" class="pointer-events-auto absolute rounded-xl hover:bg-orange-400/15 active:bg-orange-400/25 transition"></button>
           <button type="button" data-door-room="room_aniki" title="進入哥哥房間" style="left:89%;top:48%;width:18%;height:62%;transform:translate(-50%,-50%)" class="pointer-events-auto absolute rounded-xl hover:bg-indigo-400/15 active:bg-indigo-400/25 transition"></button>
         </div>
-        <div id="wash-hall-doors" class="hidden pointer-events-none absolute inset-0 z-15">
+        <div id="wash-hall-doors" class="hidden pointer-events-none absolute inset-0 z-[15]">
           <button type="button" data-door-room="toilet" style="left:25%;top:56%;transform:translate(-50%,-50%)" class="pointer-events-auto absolute px-2.5 py-1 rounded-xl bg-sky-50/90 hover:bg-sky-100 border-2 border-[#2d1e12] text-[11px] font-black shadow-md">🚽 廁所</button>
           <button type="button" data-door-room="bath" style="left:65%;top:56%;transform:translate(-50%,-50%)" class="pointer-events-auto absolute px-2.5 py-1 rounded-xl bg-purple-50/90 hover:bg-purple-100 border-2 border-[#2d1e12] text-[11px] font-black shadow-md">🛁 浴室</button>
         </div>
 
         <!-- Bottom-Left Depletion Alert -->
-        <div id="depletion-alert" class="hidden absolute bottom-10 left-2.5 max-w-[235px] bg-rose-50/95 border-2 border-rose-600 rounded-2xl p-2 shadow-xl z-35 text-[11px] font-bold text-[#2d1e12]">
+        <div id="depletion-alert" class="hidden absolute bottom-10 left-2.5 max-w-[235px] bg-rose-50/95 border-2 border-rose-600 rounded-2xl p-2 shadow-xl z-[35] text-[11px] font-bold text-[#2d1e12]">
           <div id="depletion-alert-msg" class="leading-snug mb-1.5"></div>
           <button id="depletion-alert-ok" type="button" class="px-3 py-0.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white border border-[#2d1e12] text-[10px] font-black">確定</button>
         </div>
@@ -258,7 +258,7 @@ html, body {
 
     <!-- Footer -->
     <div class="mt-2.5 flex items-center justify-between text-[11px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v133</span>
+      <span id="save-status">💾 已自動儲存 · v134</span>
       
     </div>
 
@@ -4130,7 +4130,7 @@ html, body {
     }
     function saveState() {
       state.savedAt = Date.now();
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); document.getElementById('save-status').textContent = '💾 已自動儲存 · v133'; if (window.__cloudSave) window.__cloudSave(); } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); document.getElementById('save-status').textContent = '💾 已自動儲存 · v134'; if (window.__cloudSave) window.__cloudSave(); } catch (e) {}
     }
 
     // =========================================================================
@@ -9211,7 +9211,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           const parsed = JSON.parse(raw);
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v133';
+          if (el) el.textContent = '☁️ 雲端已同步 · v134';
         } catch (e) {}
       };
       window.__cloudSave = () => {
@@ -9251,7 +9251,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v133';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v134';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
