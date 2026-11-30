@@ -258,7 +258,7 @@ html, body {
 
     <!-- Footer -->
     <div class="mt-2.5 flex items-center justify-between text-[11px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v132</span>
+      <span id="save-status">💾 已自動儲存 · v133</span>
       
     </div>
 
@@ -3169,7 +3169,8 @@ html, body {
         const ts = cObj.toiletState;
         const staleByStart = ts.startedAt && (nowT - ts.startedAt >= 45000);
         const staleByStage = ts.stageUntil && (nowT >= ts.stageUntil + 10000);
-        if (!animateTransition && (staleByStart || staleByStage || ts.stage === 'walking_to')) {
+        const staleWalkTo = ts.stage === 'walking_to' && (!ts.startedAt || (nowT - ts.startedAt >= 30000));
+        if (!animateTransition && (staleByStart || staleByStage || staleWalkTo)) {
           if (cObj.currentRoom === 'toilet') {
             const useSh = (state.supplyCfg && state.supplyCfg.tpUseSheets) || 3;
             state.supplies.tpSheets = Math.max(0, (state.supplies.tpSheets ?? 180) - useSh);
@@ -3304,15 +3305,15 @@ html, body {
       const baseBladderThres = (state.balance && state.balance.bladderAutoThreshold) ?? 70;
       const isMealNowT = ['breakfast', 'lunch', 'dinner'].includes(pet.currentActivity) || ['breakfast', 'lunch', 'dinner'].includes(sched.act);
       const homeBladderThres = (pet.currentActivity === 'sleep' || sched.act === 'sleep' || isMealNowT) ? 90 : baseBladderThres;
-      const schoolBladderThres = sched.isRecess ? Math.min(baseBladderThres, 55) : baseBladderThres;
-      if ((pet.bladder || 0) >= schoolBladderThres && !hInToilet && !pet.recoverStage && !pet.fainted && !rally.active && isSchoolToiletAllowed) {
+      const schoolBladderThres = sched.isRecess ? Math.min(baseBladderThres, 55) : (isMealNowT ? 90 : baseBladderThres);
+      if (animateTransition && (pet.bladder || 0) >= schoolBladderThres && !hInToilet && !pet.recoverStage && !pet.fainted && !rally.active && isSchoolToiletAllowed) {
         transitionState = null;
         const prev = { prevRoom: pet.currentRoom, prevAct: pet.currentActivity, prevX: targetX, prevY: targetY, fromSleep: false, sinkX: 300, targetToilet: 'school_toilet', startedAt: nowT };
         pet.toiletState = { stage: 'walking_to', ...prev };
         startCharacterWalkTransition(pet, 'school_toilet', 'toilet_urinal', 145, 445, followTarget === 'hinata');
         if (viewRoomId === pet.currentRoom) speakAndShow('「好急呀！趁小息／午飯空檔行去校內廁所先！🚻💨」');
         updateHUD();
-      } else if ((pet.bladder || 0) >= homeBladderThres && !hInToilet && !pet.recoverStage && !pet.fainted && (!transitionState || pet.currentRoom === 'hallway') && !rally.active && isHomeToiletAllowed) {
+      } else if (animateTransition && (pet.bladder || 0) >= homeBladderThres && !hInToilet && !pet.recoverStage && !pet.fainted && (!transitionState || pet.currentRoom === 'hallway') && !rally.active && isHomeToiletAllowed) {
         if ((state.supplies?.tpSheets ?? 180) <= 0) {
           pet.tpBlockedPending = true;
           showDepletionAlert('tp', '🧻 廁紙已經全部用晒！翔陽去唔到廁所，請盡快去超市買廁紙！');
@@ -3335,7 +3336,7 @@ html, body {
         }
       }
       if (!window.__lastToiletRollAt) window.__lastToiletRollAt = nowT;
-      if (nowT - window.__lastToiletRollAt > 45000) {
+      if (animateTransition && nowT - window.__lastToiletRollAt > 45000) {
         window.__lastToiletRollAt = nowT;
         const fixedToiletSkip = ['sleep', 'waking', 'bath', 'brush', 'cook', 'cook_bfast', 'prep_bfast', 'cook_lunch', 'cook_dinner', 'breakfast', 'lunch', 'dinner', 'toilet_use', 'toilet_wash', 'toilet_wait', 'toilet_urinal'];
         const aeT = (state.autoEvents && state.autoEvents.toilet) || { prob: 10, maxPerDay: 0 };
@@ -3362,7 +3363,7 @@ html, body {
         if ((state.supplies?.tpSheets ?? 180) > 0 && aeT.prob > 0 && !bInToilet && !broWalk && HOME_TOILET_ROOMS.has(bro.currentRoom) && bro.currentRoom !== 'toilet' && !fixedToiletSkip.includes(bro.currentActivity) && nowT - (bro.lastToiletAt || 0) >= 30 * 60 * 1000) {
           if (Math.random() < (aeT.prob / 100)) {
             const occupied = (pet.currentRoom === 'toilet' || (pet.toiletState && (pet.toiletState.stage === 'use' || pet.toiletState.stage === 'wash')));
-            const prev = { prevRoom: bro.currentRoom, prevAct: bro.currentActivity, prevX: bro.tx, prevY: bro.ty };
+            const prev = { prevRoom: bro.currentRoom, prevAct: bro.currentActivity, prevX: bro.tx, prevY: bro.ty, startedAt: nowT };
             bro.lastToiletAt = nowT;
             bro.toiletState = { stage: 'walking_to', ...prev };
             if (occupied) {
@@ -4129,7 +4130,7 @@ html, body {
     }
     function saveState() {
       state.savedAt = Date.now();
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); document.getElementById('save-status').textContent = '💾 已自動儲存 · v132'; if (window.__cloudSave) window.__cloudSave(); } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); document.getElementById('save-status').textContent = '💾 已自動儲存 · v133'; if (window.__cloudSave) window.__cloudSave(); } catch (e) {}
     }
 
     // =========================================================================
@@ -9210,7 +9211,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           const parsed = JSON.parse(raw);
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v132';
+          if (el) el.textContent = '☁️ 雲端已同步 · v133';
         } catch (e) {}
       };
       window.__cloudSave = () => {
@@ -9250,7 +9251,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v132';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v133';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
