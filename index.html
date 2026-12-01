@@ -258,7 +258,7 @@ html, body {
 
     <!-- Footer -->
     <div class="mt-2.5 flex items-center justify-between text-[11px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v134</span>
+      <span id="save-status">💾 已自動儲存 · v135</span>
       
     </div>
 
@@ -1452,12 +1452,12 @@ html, body {
       if (mEl) mEl.classList.remove('hidden');
     }
 
-    function addBladderFromConsume(pet, isDrink) {
+    function addBladderFromConsume(pet, isDrink, atMs = null) {
       const bal = state.balance || {};
       const inc = isDrink ? (bal.bladderDrink ?? 10) : (bal.bladderFood ?? 5);
       const oldBl = pet.bladder || 0;
       pet.bladder = Math.max(0, Math.min(100, oldBl + inc));
-      recordStatLog(pet, 'bladder', isDrink ? '🥤 飲飲品' : '🍙 食食物／小食', oldBl, pet.bladder);
+      recordStatLog(pet, 'bladder', isDrink ? '🥤 飲飲品' : '🍙 食食物／小食', oldBl, pet.bladder, false, atMs);
     }
 
     function applyTimeStatsDelta(pet, elapsedMs, simAtMs = null) {
@@ -1684,12 +1684,12 @@ html, body {
                 }
               }
             }
-            // 2b. Offline autonomous snack eating during recess or free time
-            const canOffEat = Boolean(schedMealChk.isRecess || schedMealChk.freeRoam || schedMealChk.key === 'wd_living');
+            // 2b. Offline autonomous snack eating during recess or free time (strictly < 30% hunger/energy, never during sleep/brush/bath/meals)
+            const noSnackActsOff = ['sleep', 'waking', 'brush', 'bath', 'breakfast', 'lunch', 'dinner', 'school_class'];
+            const canOffEat = Boolean((schedMealChk.isRecess || schedMealChk.freeRoam || schedMealChk.key === 'wd_living') && !noSnackActsOff.includes(schedMealChk.act));
             if (canOffEat && pet.lastOffSnackEatSlot !== offSlotTag) {
               const ownedIds = SNACK_CATALOG.map(s => s.id).filter(id => (pet.snacks[id] || 0) > 0);
-              const aeSeO = (state.autoEvents && state.autoEvents.snackEat) || { prob: 35 };
-              if (ownedIds.length > 0 && (pet.hunger < 30 || pet.energy < 30 || (pet.hunger < 65 && Math.random() < ((aeSeO.prob ?? 35) / 100)))) {
+              if (ownedIds.length > 0 && (pet.hunger < 30 || pet.energy < 30)) {
                 pet.lastOffSnackEatSlot = offSlotTag;
                 const eatId = ownedIds[Math.floor(Math.random() * ownedIds.length)];
                 const eCfg = getSnackCfg(eatId);
@@ -1698,10 +1698,10 @@ html, body {
                 pet.hunger = Math.min(100, pet.hunger + eCfg.hunger);
                 pet.mood = Math.min(100, pet.mood + eCfg.mood);
                 pet.energy = Math.min(100, pet.energy + eCfg.energy);
-                recordStatLog(pet, 'hunger', `🎒 食小食 (${eCfg.emoji}${eCfg.name})`, h0, pet.hunger);
-                recordStatLog(pet, 'mood', `🎒 食小食 (${eCfg.emoji}${eCfg.name})`, m0, pet.mood);
-                recordStatLog(pet, 'energy', `🎒 食小食 (${eCfg.emoji}${eCfg.name})`, e0, pet.energy);
-                addBladderFromConsume(pet, !!eCfg.isDrink);
+                recordStatLog(pet, 'hunger', `🎒 食小食 (${eCfg.emoji}${eCfg.name})`, h0, pet.hunger, false, nowEval);
+                recordStatLog(pet, 'mood', `🎒 食小食 (${eCfg.emoji}${eCfg.name})`, m0, pet.mood, false, nowEval);
+                recordStatLog(pet, 'energy', `🎒 食小食 (${eCfg.emoji}${eCfg.name})`, e0, pet.energy, false, nowEval);
+                addBladderFromConsume(pet, !!eCfg.isDrink, nowEval);
               }
             }
             // 2c. Offline classroom sneak eating
@@ -1721,10 +1721,10 @@ html, body {
                   pet.hunger = Math.min(100, pet.hunger + eCfg.hunger);
                   pet.mood = Math.min(100, pet.mood + eCfg.mood);
                   pet.energy = Math.min(100, pet.energy + eCfg.energy);
-                  recordStatLog(pet, 'hunger', `🤫 堂上偷食 (${eCfg.emoji}${eCfg.name})`, h0, pet.hunger);
-                  recordStatLog(pet, 'mood', `🤫 堂上偷食 (${eCfg.emoji}${eCfg.name})`, m0, pet.mood);
-                  recordStatLog(pet, 'energy', `🤫 堂上偷食 (${eCfg.emoji}${eCfg.name})`, e0, pet.energy);
-                  addBladderFromConsume(pet, !!eCfg.isDrink);
+                  recordStatLog(pet, 'hunger', `🤫 堂上偷食 (${eCfg.emoji}${eCfg.name})`, h0, pet.hunger, false, nowEval);
+                  recordStatLog(pet, 'mood', `🤫 堂上偷食 (${eCfg.emoji}${eCfg.name})`, m0, pet.mood, false, nowEval);
+                  recordStatLog(pet, 'energy', `🤫 堂上偷食 (${eCfg.emoji}${eCfg.name})`, e0, pet.energy, false, nowEval);
+                  addBladderFromConsume(pet, !!eCfg.isDrink, nowEval);
                 }
               }
             }
@@ -3902,8 +3902,9 @@ html, body {
         }
       }
 
-      // Auto-eat held snack when < 30% (NEVER during class!)
-      if (!sched.isRecess && pet.currentActivity !== 'school_class' && (pet.hunger < 30 || pet.energy < 30)) {
+      // Auto-eat held snack when < 30% (NEVER during sleep, waking, brush, bath, meals, toilet, class, or detention!)
+      const NO_AUTO_SNACK_ACTS = ['sleep', 'waking', 'brush', 'bath', 'breakfast', 'lunch', 'dinner', 'toilet_use', 'toilet_wash', 'toilet_urinal', 'toilet_wait', 'school_class', 'detention'];
+      if (!sched.isRecess && !NO_AUTO_SNACK_ACTS.includes(pet.currentActivity) && !NO_AUTO_SNACK_ACTS.includes(sched.act) && (pet.hunger < 30 || pet.energy < 30)) {
         tryEatOwnedSnack('「好餓／好攰呀！即刻食返自己身上嘅 {item} 補返 +{val}% 飽食同精力！😋」');
       }
 
@@ -3955,7 +3956,7 @@ html, body {
           const rRooms = ['school_class', 'school_hall'];
           const pickR = rRooms[Math.floor(Math.random() * rRooms.length)];
           startCharacterWalkTransition(pet, pickR, 'recess_walk', 255, 440);
-          if ((pet.hunger < 30 || pet.energy < 30 || Math.random() < ((aeSeR.prob ?? 35) / 100))) {
+          if (pet.hunger < 30 || pet.energy < 30) {
             tryEatOwnedSnack('「趁小息時間食返身上嘅 {item} 補返 +{val}% 飽食！✨」');
           }
         }
@@ -4130,7 +4131,7 @@ html, body {
     }
     function saveState() {
       state.savedAt = Date.now();
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); document.getElementById('save-status').textContent = '💾 已自動儲存 · v134'; if (window.__cloudSave) window.__cloudSave(); } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); document.getElementById('save-status').textContent = '💾 已自動儲存 · v135'; if (window.__cloudSave) window.__cloudSave(); } catch (e) {}
     }
 
     // =========================================================================
@@ -9211,7 +9212,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           const parsed = JSON.parse(raw);
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v134';
+          if (el) el.textContent = '☁️ 雲端已同步 · v135';
         } catch (e) {}
       };
       window.__cloudSave = () => {
@@ -9251,7 +9252,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v134';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v135';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
