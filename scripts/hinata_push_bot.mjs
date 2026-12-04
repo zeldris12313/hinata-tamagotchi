@@ -83,7 +83,8 @@ function getScheduledActAt(state, info) {
     if (m < 660)  return { act: 'school_class', isWeekend };
     if (m < 680)  return { act: 'recess_walk', isWeekend };
     if (m < 735)  return { act: 'school_class', isWeekend };
-    if (m < 795)  return { act: 'lunch', isWeekend };
+    if (m < 790)  return { act: 'lunch', isWeekend };
+    if (m < 795)  return { act: 'toilet_urinal', isWeekend };
     if (m < 870)  return { act: 'school_class', isWeekend };
     if (m < 890)  return { act: 'recess_walk', isWeekend };
     if (m < 945)  return { act: 'school_class', isWeekend };
@@ -180,7 +181,7 @@ function simulateStatsToNow(state, pet, nowMs) {
         : (sched.wdPromRest ? 30 : 60);
       const mealDur = (mealAct === 'restaurant')
         ? restDur
-        : ((mealAct === 'breakfast') ? (sched.isWeekend ? 30 : 20) : (mealAct === 'lunch' ? (sched.isWeekend ? 35 : 60) : (sched.isWeekend ? 40 : 30)));
+        : ((mealAct === 'breakfast') ? (sched.isWeekend ? 30 : 20) : (mealAct === 'lunch' ? (sched.isWeekend ? 35 : 55) : (sched.isWeekend ? 40 : 30)));
       hunger = Math.max(0, Math.min(100, hunger + (mins / mealDur) * (bMeal.hunger || 0)));
       energy = Math.max(0, Math.min(100, energy + (mins / mealDur) * (bMeal.energy || 0)));
       mood   = Math.max(0, Math.min(100, mood   + (mins / mealDur) * (bMeal.mood || 0)));
@@ -205,14 +206,18 @@ function simulateStatsToNow(state, pet, nowMs) {
   return { hunger, energy, mood };
 }
 
-function pickUniqueLetter(state) {
+const VOLLEY_PRACTICE_LETTER_RE = /練球|練波|練排球|練快攻|快攻|體育館|練跳高|摸網|排球鞋|練習賽|托十球波|扣殺|影山/;
+
+function pickUniqueLetter(state, isAtCourt = false) {
   if (!state.mailbox) state.mailbox = { items: [], lastMailDate: null, lastInviteDate: null, recentLetterIdxs: [] };
   const recent = Array.isArray(state.mailbox.recentLetterIdxs) ? state.mailbox.recentLetterIdxs : [];
-  const candidates = [];
+  const allowed = [];
   for (let i = 0; i < SCHOOL_LETTERS.length; i++) {
-    if (!recent.includes(i)) candidates.push(i);
+    if (!isAtCourt && VOLLEY_PRACTICE_LETTER_RE.test(SCHOOL_LETTERS[i])) continue;
+    allowed.push(i);
   }
-  const pool = candidates.length > 0 ? candidates : SCHOOL_LETTERS.map((_, i) => i);
+  const candidates = allowed.filter(i => !recent.includes(i));
+  const pool = candidates.length > 0 ? candidates : (allowed.length > 0 ? allowed : SCHOOL_LETTERS.map((_, i) => i));
   const idx = pool[Math.floor(Math.random() * pool.length)];
   state.mailbox.recentLetterIdxs = [...recent, idx].slice(-8);
   return SCHOOL_LETTERS[idx];
@@ -311,7 +316,8 @@ async function main() {
   if (forceTest || (inSchoolHours && aeSm.prob > 0 && aeSm.maxPerDay > 0 && smCnt < aeSm.maxPerDay && (hk.nowMs - (pet.lastSchoolMailAt || 0) >= mailCooldownMs))) {
     const roll = Math.random() * 100;
     if (forceTest || roll < aeSm.prob) {
-      const txt = pickUniqueLetter(state);
+      const isAtCourtNow = !isWeekend && hk.totalMin >= 945 && hk.totalMin < 1020;
+      const txt = pickUniqueLetter(state, isAtCourtNow);
       pet.lastSchoolMailAt = hk.nowMs;
       pet.dailyAutoCounts.schoolMail = smCnt + 1;
       if (!state.mailbox) state.mailbox = { items: [], lastMailDate: null, lastInviteDate: null, recentLetterIdxs: [] };
