@@ -245,6 +245,7 @@ html, body {
         <div class="flex gap-1 items-center">
           <button id="tab-food" type="button" class="px-2 py-0.5 rounded-lg text-[11px] font-black border-2 border-[#2d1e12] bg-orange-500 text-white">🍱 餵食</button>
           <button id="tab-act" type="button" class="px-2 py-0.5 rounded-lg text-[11px] font-black border-2 border-[#2d1e12] bg-white text-[#2d1e12]">✨ 互動</button>
+          <button id="btn-top-supermarket" type="button" class="px-2 py-0.5 rounded-lg text-[11px] font-black border-2 border-[#2d1e12] bg-emerald-100 hover:bg-emerald-200 text-[#2d1e12]">🛒 超市</button>
           
         </div>
         <div id="act-pager" class="hidden flex items-center gap-1">
@@ -258,7 +259,7 @@ html, body {
 
     <!-- Footer -->
     <div class="mt-2.5 flex items-center justify-between text-[11px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v138</span>
+      <span id="save-status">💾 已自動儲存 · v139</span>
       
     </div>
 
@@ -4194,7 +4195,7 @@ html, body {
     }
     function saveState() {
       state.savedAt = Date.now();
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); document.getElementById('save-status').textContent = '💾 已自動儲存 · v138'; if (window.__cloudSave) window.__cloudSave(); } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); document.getElementById('save-status').textContent = '💾 已自動儲存 · v139'; if (window.__cloudSave) window.__cloudSave(); } catch (e) {}
     }
 
     // =========================================================================
@@ -4943,11 +4944,11 @@ html, body {
       const isCommuteW = (act === 'street' && !(pet.vendPauseUntil && Date.now() < pet.vendPauseUntil));
       const isWalking = isCommuteW || transitionState !== null || (Math.hypot(targetX - petX, targetY - petY) > 5);
       const isJumping = (act === 'school_court' || act === 'backyard' || act === 'jump') && !isWalking && !rally.active;
-      const jumpY = isJumping ? -Math.abs(Math.sin(frame * 0.16)) * 55 : (act === 'squat' && !isWalking ? (Math.floor(frame / 36) % 2 === 1 ? 10 : 0) : (act === 'happy' || isPetting ? -Math.abs(Math.sin(frame * 0.18)) * 16 : ((isWalking || act === 'park_jog' || act === 'court_run') ? -Math.abs(Math.sin(frame * 0.20)) * 9.5 : 0)));
+      const jumpY = (act === 'sleep') ? 0 : (isJumping ? -Math.abs(Math.sin(frame * 0.16)) * 55 : (act === 'squat' && !isWalking ? (Math.floor(frame / 36) % 2 === 1 ? 10 : 0) : (act === 'happy' || isPetting ? -Math.abs(Math.sin(frame * 0.18)) * 16 : ((isWalking || act === 'park_jog' || act === 'court_run') ? -Math.abs(Math.sin(frame * 0.20)) * 9.5 : 0))));
       const cScaleH = (isCommuteW && window.__commuteScale) ? window.__commuteScale : 1;
       const breathSy = 1 + Math.sin(frame * 0.07) * 0.024;
       const breathSx = 1 - Math.sin(frame * 0.07) * 0.014;
-      const tilt = isWalking ? Math.sin(frame * 0.20) * 0.085 : (isPetting ? Math.sin(frame * 0.15) * 0.07 : Math.sin(frame * 0.04) * 0.02);
+      const tilt = (act === 'sleep') ? Math.sin(frame * 0.03) * 0.015 : (isWalking ? Math.sin(frame * 0.20) * 0.085 : (isPetting ? Math.sin(frame * 0.15) * 0.07 : Math.sin(frame * 0.04) * 0.02));
 
       ctx.save();
       if (transitionState) ctx.globalAlpha = transitionState.alpha;
@@ -5456,10 +5457,20 @@ html, body {
       '「哥哥…晚安…我好愛你呀…Zzz 🌙💖」'
     ];
 
+    const SLEEP_PAT_WARM_LINES = [
+      '「唔嗯…哥哥隻手好暖呀…好安心…Zzz 💤💛」',
+      '「（夢話）哥哥…你隻手暖笠笠咁摸住我…唔好走呀…Zzz 🌙💛」',
+      '「（感受到哥哥嘅溫暖，眉頭放鬆晒）嗯…最鍾意哥哥…Zzz 💛」',
+      '「（夢話）好暖呀…好似被哥哥抱住咁舒服…Zzz 💤✨」',
+      '「（半夢半醒咕噥）哥哥返嚟啦…隻手好溫柔…Zzz 🌙💕」',
+      '「（夢話）唔怕凍…有哥哥喺隔離暖笠笠…Zzz 🛏️💛」',
+      '「（輕輕蹭咗一下哥哥隻手）嗯…哥哥晚安…好鍾意你…Zzz 💤💛」'
+    ];
+
     function showSleepLockedMsg() {
       playSFX('miss');
-      speakAndShow('「翔陽熟睡中…要手動撳房間傢俬（例如床鋪／書枱）先會叫醒佢互動 😴」');
-      showToast('熟睡中 🔒 請先撳房間傢俬叫醒');
+      speakAndShow('「翔陽熟睡緊…唔好嘈醒佢，輕輕摸下佢個頭就好啦 💤💛」');
+      showToast('熟睡中 💤 唔可以互動傢俬，只可以輕輕摸頭');
     }
 
     function wakeUpCharacter() {
@@ -5473,7 +5484,7 @@ html, body {
       if (!isZoomed && pet.currentRoom !== viewRoomId) return;
       if (!isTouchingHinata(cx, cy)) { isPetting = false; return; }
       lastInteractAt = Date.now();
-      if (pet.currentActivity === 'sleep') return;
+      const isSleeping = (pet.currentActivity === 'sleep');
       isPetting = true; handPos = { x: cx, y: cy }; petTickAcc++;
       if (petTickAcc % 8 === 1) {
         playSFX('pat');
@@ -5485,8 +5496,12 @@ html, body {
         const allowMood = Math.min(3, Math.max(0, pMax - (pet.petHourMoodGained || 0)));
         pet.petHourMoodGained = (pet.petHourMoodGained || 0) + allowMood;
         pet.mood = Math.min(100, pet.mood + allowMood);
-        particles.push({ x: cx + (Math.random() * 34 - 17), y: cy - 20, text: '💖', color: '#f43f5e', life: 36 });
-        if (petTickAcc % 24 === 1) speakAndShow(isCapped && Math.random() < 0.35 ? char.dialogues.capped[0] : pickLine(char.dialogues.pet));
+        particles.push({ x: cx + (Math.random() * 34 - 17), y: cy - 20, text: isSleeping ? '💤💛' : '💖', color: '#f43f5e', life: 36 });
+        if (isSleeping) {
+          if (petTickAcc === 1 || petTickAcc % 16 === 1) speakAndShow(pickLine(SLEEP_PAT_WARM_LINES));
+        } else if (petTickAcc % 24 === 1) {
+          speakAndShow(isCapped && Math.random() < 0.35 ? char.dialogues.capped[0] : pickLine(char.dialogues.pet));
+        }
         updateHUD(); saveState();
       }
     }
@@ -5536,27 +5551,20 @@ html, body {
         showBusyLockedMsg(pet); return;
       }
       if (isTouchingHinata(x, y)) {
-        if (pet.currentActivity === 'sleep') {
-          playSFX('pat');
-          speakAndShow(pickLine(SLEEP_DREAM_LINES));
-          particles.push({ x, y: y - 20, text: '💭💛', color: '#f43f5e', life: 42 });
-          return;
-        }
+        petTickAcc = 0;
         triggerPetHead(x, y); return;
       }
       if (!isZoomed) {
         const furn = (ROOM_FURNITURE[viewRoomId] || []).find(f => Math.hypot(x - f.hx, y - f.hy) <= f.hr);
         if (furn && viewRoomId === 'kitchen' && furn.id === 'fridge') { openFridgeModal(); return; }
         if (furn && viewRoomId === 'supermarket') { handleSupermarketZoneClick(furn.id); return; }
-        if (furn && pet.currentActivity === 'sleep') {
-          targetX = furn.px; targetY = furn.py; pet.currentActivity = furn.act;
-          playSFX('wake'); speakAndShow(furn.line);
-          particles.push({ x: furn.hx, y: furn.hy - 20, text: '叫醒! ✨', color: '#f59e0b', life: 30 });
-          updateHUD(); saveState(); return;
+        if (pet.currentActivity === 'sleep') {
+          if (furn) {
+            playSFX('miss');
+            showToast('翔陽熟睡緊，唔好嘈醒佢啦…只可以輕輕摸下佢個頭 💤');
+          }
+          return;
         }
-      }
-      if (!isZoomed) {
-        const furn = (ROOM_FURNITURE[viewRoomId] || []).find(f => Math.hypot(x - f.hx, y - f.hy) <= f.hr);
         if (furn) {
           targetX = furn.px; targetY = furn.py; pet.currentActivity = furn.act;
           playSFX('pat'); speakAndShow(furn.line);
@@ -6599,13 +6607,10 @@ html, body {
       const bro = state.brother;
       const info = getCurrentHourInfo();
       const totalMin = info.totalMin;
-      const isSmOpen = (totalMin >= 420 && totalMin < 1380); // 07:00-23:00
-      const isUserWindow = (totalMin >= 1160 && totalMin < 1440); // 19:20-24:00
-      if (!bypassTimeCheck && !isUserWindow) {
-        playSFX('miss'); showToast('哥哥只可以喺 19:20–24:00 之間去超市呀！🛒'); return;
-      }
+      const sched = getScheduledState(info);
+      const isSmOpen = (totalMin >= 480 && totalMin < 1380); // 08:00-23:00
       if (!isSmOpen) {
-        playSFX('miss'); showToast('超級市場營業時間為 07:00–23:00，依家關門啦！🔒'); return;
+        playSFX('miss'); showToast('超級市場營業時間為 08:00–23:00，依家關門啦！🔒'); return;
       }
       if (state.supermarketTrip) {
         const broAtSm = bro && bro.currentRoom === 'supermarket';
@@ -6618,28 +6623,59 @@ html, body {
           viewRoomId = 'supermarket'; updateHUD();
           showToast('已經喺超級市場入面啦！揀部門買嘢先～🛒'); return;
         }
-        // Stale supermarketTrip (neither in supermarket nor walking) -> clear and restart cleanly
         state.supermarketTrip = null;
+      }
+      if (!bypassTimeCheck) {
+        const todayS = getTodayStr();
+        let inBookedDateSlot = false;
+        if (state.dates && state.dates[todayS] && state.dates[todayS].confirmed && typeof DATE_SLOTS !== 'undefined') {
+          const dSlotsS = state.dates[todayS].slots || {};
+          for (let di = 0; di < DATE_SLOTS.length; di++) {
+            const dsStart = 13 * 60 + 35 + di * 60;
+            if (totalMin >= dsStart && totalMin < dsStart + 60 && dSlotsS[DATE_SLOTS[di]] && dSlotsS[DATE_SLOTS[di]] !== 'home_eat') {
+              inBookedDateSlot = true; break;
+            }
+          }
+        }
+        if (info.isWeekend) {
+          if ((state.outing && state.outing.type) || inBookedDateSlot || !sched.freeRoam) {
+            playSFX('miss'); showToast('假日要喺非約會嘅自由活動時間先可以去超市呀！🛒'); return;
+          }
+        } else {
+          if (totalMin < 1050) {
+            playSFX('miss'); showToast('平日要等哥哥收工返到屋企（17:30 後）先去到超市呀！🛒'); return;
+          }
+        }
       }
       if (!isBrotherAtHomeNow()) {
         playSFX('miss'); showToast('哥哥而家唔喺屋企，返屋企先去到超市！🏠'); return;
       }
+      if (bro.currentActivity === 'sleep' || bro.currentActivity === 'bath') {
+        playSFX('miss'); showToast('哥哥而家忙緊，陣間先去超市啦！🛒'); return;
+      }
       const prevH = { room: pet.currentRoom, act: pet.currentActivity, px: targetX, py: targetY };
       const prevB = { room: bro.currentRoom, act: bro.currentActivity, px: bro.tx, py: bro.ty };
-      const accProb = (state.supermarketAccompanyProb ?? 90) / 100;
-      const withHinata = !pet.fainted && !pet.recoverStage && Math.random() < accProb;
+      const isTogetherNow = Boolean(
+        bro.currentRoom === pet.currentRoom &&
+        !state.broSoloMode &&
+        !pet.fainted && !pet.recoverStage && !pet.toiletState &&
+        pet.currentActivity !== 'sleep' && pet.currentActivity !== 'waking' &&
+        !LOCKED_MEAL_ACTS.has(pet.currentActivity) &&
+        !['bath', 'brush'].includes(pet.currentActivity)
+      );
+      const withHinata = isTogetherNow;
       state.supermarketTrip = { withHinata, prevHinata: prevH, prevBro: prevB, startedAt: Date.now() };
       if (withHinata) {
         pet.toiletState = null; pet.fridgeStage = null;
-        startDuoJourney('supermarket', 'supermarket', '「好呀！我陪哥哥一齊去超級市場買嘢！🛒✨」', '翔陽答應陪哥哥一齊去超級市場！🛒', () => {
+        startDuoJourney('supermarket', 'supermarket', '「哥哥去超市呀？我陪你一齊行過去買嘢！🛒✨」', '二人一齊出發去超級市場！🛒', () => {
           updateHUD();
         });
       } else {
-        speakAndShow('「翔陽留喺屋企繼續佢原本嘅行程，哥哥自己一個行去超市買嘢！🛒」');
-        showToast('翔陽唔陪同，哥哥自己前往超級市場！🛒');
+        speakAndShow('「哥哥自己一個順路行去超級市場買嘢先！🛒🚶」');
+        showToast('哥哥單獨出發前往超級市場！🛒');
         startSoloWalk('bro', 'supermarket', 'supermarket', '「哥哥行到嚟超級市場啦！揀部門買嘢先～🛒」', () => {
           updateHUD();
-        });
+        }, true);
       }
       saveState();
     }
@@ -8046,7 +8082,6 @@ html, body {
         { id: 'play',  emoji: '🏐', name: '雙人對打', sub: '輪流接波' },
         { id: 'practice', emoji: '🔥', name: '練球', sub: '去後院練習' },
         { id: 'furn',  emoji: '🛋️', name: '房間傢俬', sub: '場景互動' },
-        { id: 'go_supermarket', emoji: '🛒', name: '去超市', sub: '19:20-23:00' },
         { id: 'eat_supper', emoji: '🌙', name: '食宵夜', sub: '23:00-24:00' },
         { id: 'konbini_trip', emoji: '🏪', name: '去便利店', sub: '24小時營業' },
         { id: 'ice_cream_trip', emoji: '🍦', name: '去雪糕店', sub: '12:00-22:00' },
@@ -8054,7 +8089,6 @@ html, body {
         { id: 'park_trip', emoji: '🌳', name: '去公園', sub: '散步吹海風' },
         { id: 'rest_trip', emoji: '🍽️', name: '去餐廳', sub: '22:00關門' },
                 { id: 'view_dates', emoji: '🗓️', name: '約會行程', sub: '查看/修改預約' },
-        { id: 'chat',  emoji: '💬', name: '問候傾計', sub: '雙人對話' },
         state.gamingReturnAt ? { id: 'stop_gaming', emoji: '⏹️', name: '中斷打機', sub: '返去原行程', highlight: true } : { id: 'gaming', emoji: '🎮', name: '一齊打機', sub: '去哥哥房電腦' },
         { id: 'study', emoji: '📖', name: '一齊溫書', sub: '好感+6' },
         { id: 'give_pocket', emoji: '💵', name: '給零用錢', sub: '每日30元' }
@@ -8080,6 +8114,7 @@ html, body {
 
     document.getElementById('tab-food').addEventListener('click', () => { state.dockTab = 'food'; renderDock(); });
     document.getElementById('tab-act').addEventListener('click', () => { state.dockTab = 'act'; renderDock(); });
+    document.getElementById('btn-top-supermarket')?.addEventListener('click', () => { triggerGoToSupermarket(false); });
     document.getElementById('tab-shop')?.addEventListener('click', () => { state.dockTab = 'shop'; renderDock(); });
     document.getElementById('btn-act-prev').addEventListener('click', () => { state.actPage = Math.max(0, (state.actPage || 0) - 1); renderDock(); });
     document.getElementById('btn-act-next').addEventListener('click', () => { state.actPage = (state.actPage || 0) + 1; renderDock(); });
@@ -8602,11 +8637,11 @@ html, body {
     document.getElementById('depletion-alert-ok')?.addEventListener('click', () => {
       document.getElementById('depletion-alert')?.classList.add('hidden');
       const info = getCurrentHourInfo();
-      const isSmOpen = (info.totalMin >= 420 && info.totalMin < 1380);
+      const isSmOpen = (info.totalMin >= 480 && info.totalMin < 1380);
       if (isBrotherAtHomeNow() && isSmOpen) {
         triggerGoToSupermarket(true);
       } else {
-        showToast('哥哥要喺屋企且喺超市營業時間 (07:00–23:00) 先可以即刻去買呀！🛒');
+        showToast('哥哥要喺屋企且喺超市營業時間 (08:00–23:00) 先可以即刻去買呀！🛒');
       }
     });
 document.getElementById('btn-find-pet').addEventListener('click', () => {
@@ -9174,7 +9209,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       // Clean up ALL expired temporary / background-stale states so reopening the game never flashes old rooms
       if (state.supermarketTrip) {
         const smElapsed = nowC - (state.supermarketTrip.startedAt || 0);
-        if (smElapsed > 20 * 60 * 1000 || curInf.totalMin < 1160 || curInf.totalMin >= 1380) {
+        if (smElapsed > 20 * 60 * 1000 || curInf.totalMin < 480 || curInf.totalMin >= 1380) {
           state.supermarketTrip = null;
         }
       }
@@ -9296,7 +9331,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           const parsed = JSON.parse(raw);
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v138';
+          if (el) el.textContent = '☁️ 雲端已同步 · v139';
         } catch (e) {}
       };
       window.__cloudSave = () => {
@@ -9336,7 +9371,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v138';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v139';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
