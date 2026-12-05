@@ -259,7 +259,7 @@ html, body {
 
     <!-- Footer -->
     <div class="mt-2.5 flex items-center justify-between text-[11px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v139</span>
+      <span id="save-status">💾 已自動儲存 · v140</span>
       
     </div>
 
@@ -1605,6 +1605,9 @@ html, body {
             const tLabelOff = isSleepingOff ? '🌙 半夜起身去廁所' : (isAtHomeOff ? '🚽 去完廁所' : '🚻 去公廁／校廁');
             recordStatLog(pet, 'bladder', tLabelOff, pet.bladder || 0, 0, false, nowEval);
             pet.bladder = 0; pet.lastToiletAt = nowEval;
+          }
+          if (schedMealChk && schedMealChk.act === 'breakfast' && typeof consumeDailyBreakfastFromFridge === 'function') {
+            consumeDailyBreakfastFromFridge(evalToday, false);
           }
           if (schedMealChk && schedMealChk.act === 'bath' && pet.lastBathDeductKey !== (evalToday + '_' + schedMealChk.key)) {
             const supB = state.supplies || {};
@@ -3413,6 +3416,13 @@ html, body {
         }
       }
 
+      // 3b2. Daily breakfast deduction (2 portions total randomly from fridge bread & sandwich)
+      if (sched.act === 'breakfast' && typeof consumeDailyBreakfastFromFridge === 'function') {
+        const hadBf = Boolean(state.dailyBreakfast && state.dailyBreakfast.date === getTodayStr());
+        consumeDailyBreakfastFromFridge(getTodayStr(), animateTransition && !hadBf);
+        if (!hadBf) saveState();
+      }
+
       // 3c. Bath supplies check & deduction (shampoo / bodywash)
       const sup = state.supplies || { tpSheets: 180, shampooUses: 90, bodywashUses: 90 };
       const scfg = state.supplyCfg || { tpSheetsPerRoll: 180, tpUseSheets: 3, bathUsesPerBottle: 90, bathUsePerPerson: 3 };
@@ -4195,7 +4205,7 @@ html, body {
     }
     function saveState() {
       state.savedAt = Date.now();
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); document.getElementById('save-status').textContent = '💾 已自動儲存 · v139'; if (window.__cloudSave) window.__cloudSave(); } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); document.getElementById('save-status').textContent = '💾 已自動儲存 · v140'; if (window.__cloudSave) window.__cloudSave(); } catch (e) {}
     }
 
     // =========================================================================
@@ -4401,9 +4411,13 @@ html, body {
       if (isSquatAct && !window.__squatStartAt) window.__squatStartAt = Date.now();
       if (!isSquatAct && window.__squatStartAt) window.__squatStartAt = 0;
       const isSquatRep = isSquatAct && (((Date.now() - window.__squatStartAt) % 7000) < 5000);
-      if (isSquatRep) {
+      if (isSquatAct) {
         const sqPref = (outfit.spriteKey === 'chibiPajama') ? 'chibiSquatPajama' : 'chibiSquat';
-        spriteKey = sprites[sqPref] ? sqPref : (sprites.chibiSquat ? 'chibiSquat' : (sprites.chibiSquatPajama ? 'chibiSquatPajama' : outfit.spriteKey));
+        if (!sprites[sqPref]) ensureAsset(sqPref);
+        if (!sprites.chibiSquat) ensureAsset('chibiSquat');
+        if (isSquatRep) {
+          spriteKey = sprites[sqPref] ? sqPref : (sprites.chibiSquat ? 'chibiSquat' : (sprites.chibiSquatPajama ? 'chibiSquatPajama' : outfit.spriteKey));
+        }
       }
       else if (expr === 'faint') spriteKey = outfit.faintKey || 'chibiJerseyFaint';
       else if (isHoldingBladder) {
@@ -4883,7 +4897,8 @@ html, body {
       ctx.scale(breathSx, breathSy);
       ctx.drawImage(img, -drawW / 2, -drawH / 2 - 22, drawW, drawH);
       if (isEating && !isWalking) {
-        const bIcon = act === 'promenade_cafe' ? '☕' : (act === 'eating_ice_cream' ? '🍦' : (act === 'rest_drinkbar' ? '🥤' : (act === 'restaurant' ? '🍽️' : (act === 'supper_eat' ? '🍢' : '🍱'))));
+        const bfBroIcon = (act === 'breakfast' && state.dailyBreakfast && state.dailyBreakfast.date === getTodayStr() && state.dailyBreakfast.bro) ? state.dailyBreakfast.bro.emoji : null;
+        const bIcon = bfBroIcon || (act === 'promenade_cafe' ? '☕' : (act === 'eating_ice_cream' ? '🍦' : (act === 'rest_drinkbar' ? '🥤' : (act === 'restaurant' ? '🍽️' : (act === 'supper_eat' ? '🍢' : '🍱')))));
         ctx.font = '25px sans-serif';
         ctx.fillText(bIcon, -48, 30 + Math.sin(frame * 0.22) * 3);
       }
@@ -4958,7 +4973,8 @@ html, body {
       if (act === 'tea' && !isWalking) { ctx.font = '24px sans-serif'; ctx.fillText('🍵', cx + 42, cy + 28); }
       if (act === 'water_break' && !isWalking) { ctx.font = '24px sans-serif'; ctx.fillText('💧', cx + 40, cy + 16); }
       if (act === 'brush' && !isWalking) { ctx.font = '24px sans-serif'; ctx.fillText('🪥', cx + 38, cy + 10); }
-      const eatIcons = { breakfast: '🍚', lunch: '🍱', dinner: '🍱', restaurant: '🍽️', supper_eat: '🥟', eating_ice_cream: '🍦', promenade_cafe: '🍮', rest_drinkbar: '🥤' };
+      const bfPetIcon = (state.dailyBreakfast && state.dailyBreakfast.date === getTodayStr() && state.dailyBreakfast.hinata) ? state.dailyBreakfast.hinata.emoji : '🍚';
+      const eatIcons = { breakfast: bfPetIcon, lunch: '🍱', dinner: '🍱', restaurant: '🍽️', supper_eat: '🥟', eating_ice_cream: '🍦', promenade_cafe: '🍮', rest_drinkbar: '🥤' };
       if (eatIcons[act] && !isWalking) {
         const chewY = Math.sin(frame * 0.22) * 3.5;
         ctx.font = '25px sans-serif';
@@ -6493,6 +6509,43 @@ html, body {
         ${(sh <= 0 || bw <= 0) ? '<div class="text-rose-600 font-black text-[11px]">⚠️ 沐浴用品已用盡！無法浸浴，請去超市補充！</div>' : ''}
       </div>`;
       box.classList.remove('hidden'); box.scrollTop = 0;
+    }
+
+    function consumeDailyBreakfastFromFridge(evalToday, showSpeech = false) {
+      if (state.dailyBreakfast && state.dailyBreakfast.date === evalToday) return state.dailyBreakfast;
+      if (!state.fridge) state.fridge = {};
+      const fr = state.fridge;
+      const pickOne = () => {
+        const avail = [];
+        if ((fr.sm_bread || 0) > 0) avail.push({ id: 'sm_bread', emoji: '🍞', name: '麵包' });
+        if ((fr.sm_sandwich || 0) > 0) avail.push({ id: 'sm_sandwich', emoji: '🥪', name: '三文治' });
+        if (!avail.length) return { id: 'default', emoji: '🍚', name: '白飯早餐' };
+        const chosen = avail[Math.floor(Math.random() * avail.length)];
+        fr[chosen.id] = Math.max(0, (fr[chosen.id] || 0) - 1);
+        return chosen;
+      };
+      const hFood = pickOne();
+      const bFood = pickOne();
+      state.dailyBreakfast = { date: evalToday, hinata: hFood, bro: bFood };
+      if (showSpeech && viewRoomId === 'kitchen' && (hFood.id !== 'default' || bFood.id !== 'default')) {
+        speakAndShow(`「今日早餐我食 ${hFood.emoji}${hFood.name}，哥哥食 ${bFood.emoji}${bFood.name}！開動啦！😋」`);
+      }
+      return state.dailyBreakfast;
+    }
+
+    function checkBreakfastLowAlert() {
+      const fr = state.fridge || {};
+      const total = (fr.sm_bread || 0) + (fr.sm_sandwich || 0);
+      if (total <= 2) {
+        if (window.__breakfastLowAlertedTotal === total) return;
+        window.__breakfastLowAlertedTotal = total;
+        const msg = total === 0
+          ? '🍞🥪 雪櫃嘅麵包同三文治已經全部食晒！快啲去超市買早餐補貨呀！🛒'
+          : `🍞🥪 雪櫃嘅早餐（麵包＋三文治）只剩最後 ${total} 份，就嚟食晒啦！記得去超市買定補貨呀！🛒`;
+        showDepletionAlert('breakfast_low', msg);
+      } else {
+        window.__breakfastLowAlertedTotal = null;
+      }
     }
 
     let pendingDepletionType = null;
@@ -9261,7 +9314,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       }
     }
     setInterval(catchUpElapsedStats, 3000);
-    const _onResumeNow = () => { catchUpElapsedStats(); if (typeof renderSingleFrame === 'function') renderSingleFrame(); };
+    const _onResumeNow = () => { catchUpElapsedStats(); if (typeof checkBreakfastLowAlert === 'function') checkBreakfastLowAlert(); if (typeof renderSingleFrame === 'function') renderSingleFrame(); };
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') _onResumeNow(); });
     window.addEventListener('pageshow', _onResumeNow);
     window.addEventListener('focus', _onResumeNow);
@@ -9294,6 +9347,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       loadAssets();
       renderDock();
       updateHUD();
+      if (typeof checkBreakfastLowAlert === 'function') checkBreakfastLowAlert();
       gameLoop();
     } catch (bootErr) { console.error('Boot error:', bootErr); }
     if (document.readyState === 'loading') {
@@ -9331,7 +9385,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           const parsed = JSON.parse(raw);
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v139';
+          if (el) el.textContent = '☁️ 雲端已同步 · v140';
         } catch (e) {}
       };
       window.__cloudSave = () => {
@@ -9371,7 +9425,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v139';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v140';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
