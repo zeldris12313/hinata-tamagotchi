@@ -259,7 +259,7 @@ html, body {
 
     <!-- Footer -->
     <div class="mt-2.5 flex items-center justify-between text-[11px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v140</span>
+      <span id="save-status">💾 已自動儲存 · v141</span>
       
     </div>
 
@@ -2062,7 +2062,7 @@ html, body {
 
     const FREE_ROAM_ROOMS = ['living', 'kitchen', 'backyard', 'room_hinata', 'street', 'konbini'];
     const BROTHER_HOME_ROAM = ['living', 'room_aniki', 'backyard'];
-    let lastFreeRoamAt = 0;
+    let lastFreeRoamAt = Date.now();
     let lastBrotherRoamAt = 0;
     let lastDuoEventAt = 0;
     let lastPetAutoActAt = 0;
@@ -3555,13 +3555,22 @@ html, body {
 
       // 4. Sync Hinata
       if (!transitionState && !petWalk && !duoWalk && !pet.toiletState && !pet.recoverStage && pet.currentActivity === 'walking') { pet.currentActivity = sched.act; }
-      if (pet.toiletState) { /* skip normal schedule while in toilet routine */ } else if (!animateTransition && !(state.outing && state.outing.type) && !pet.recoverStage && !pet.fainted && !sched.freeRoam && !sched.isHomeSeq && pet.currentRoom !== sched.room) {
+      const staleSleepOrSlotOnLoad = !animateTransition && !(state.outing && state.outing.type) && !pet.recoverStage && !pet.fainted && (
+        (sched.act !== 'sleep' && (pet.currentActivity === 'sleep' || pet.currentActivity === 'waking')) ||
+        (sched.freeRoam && pet.scheduleSlotKey !== sched.key) ||
+        (!sched.freeRoam && !sched.isHomeSeq && pet.currentRoom !== sched.room)
+      );
+      if (pet.toiletState) { /* skip normal schedule while in toilet routine */ } else if (staleSleepOrSlotOnLoad) {
         pet.scheduleSlotKey = sched.key; pet.currentRoom = sched.room; pet.currentActivity = sched.act;
         pet.outfitIdx = sched.outfit ?? pet.outfitIdx; petX = sched.px; petY = sched.py; targetX = sched.px; targetY = sched.py;
-        if (followTarget === 'hinata') viewRoomId = sched.room;
+        if (followTarget === 'hinata' || !animateTransition) viewRoomId = sched.room;
         if (!state.broSoloMode && bro) {
-          bro.scheduleSlotKey = bSched.key; bro.currentRoom = bSched.room; bro.currentActivity = bSched.act;
-          bro.px = bSched.px; bro.py = bSched.py; bro.tx = bSched.px; bro.ty = bSched.py;
+          bro.scheduleSlotKey = bSched.key;
+          bro.currentRoom = bSched.followHinata ? sched.room : bSched.room;
+          bro.currentActivity = bSched.followHinata ? sched.act : bSched.act;
+          bro.px = bSched.followHinata ? Math.min(500, sched.px + 75) : bSched.px;
+          bro.py = bSched.followHinata ? sched.py : bSched.py;
+          bro.tx = bro.px; bro.ty = bro.py;
         }
       } else if (pet.scheduleSlotKey === sched.key) {
         if (pet.currentRoom === 'school_class' && sched.act === 'school_class' && !['school_class', 'window_gaze'].includes(pet.currentActivity)) {
@@ -3580,6 +3589,9 @@ html, body {
           const furns = ROOM_FURNITURE[nextRoom] || [];
           const pick = furns.length ? furns[Math.floor(Math.random() * furns.length)] : { px: 280, py: 435, act: 'idle' };
           const nextAct = pick.act === 'sleep' ? 'idle' : pick.act;
+          if (pet.currentRoom === 'konbini' && bSched.followHinata && !state.broSoloMode && bro.currentRoom !== 'konbini') {
+            lastFreeRoamAt = Date.now();
+          } else {
           const accompanyTogether = (animateTransition && bSched.followHinata && !state.broSoloMode && !bro.toiletState && nextRoom !== 'toilet' && bro.currentRoom === pet.currentRoom);
           if (accompanyTogether) {
             startDuoJourney(nextRoom, nextAct, null, null, () => {
@@ -3607,6 +3619,7 @@ html, body {
           }
           updateHUD(); saveState();
           }
+          }
         }
       } else {
         if (state.gamingReturnAt) {
@@ -3617,7 +3630,14 @@ html, body {
         pet.scheduleSlotKey = sched.key;
         pet.outfitIdx = sched.outfit;
         if (animateTransition && pet.currentRoom !== sched.room) {
-          startCharacterWalkTransition(pet, sched.room, sched.act, sched.px, sched.py);
+          if (bSched.followHinata && !state.broSoloMode && !bro.toiletState && bro.currentRoom === pet.currentRoom) {
+            startDuoJourney(sched.room, sched.act, null, null, () => {
+              targetX = sched.px; targetY = sched.py;
+              bro.tx = Math.min(500, sched.px + 75); bro.ty = sched.py;
+            });
+          } else {
+            startCharacterWalkTransition(pet, sched.room, sched.act, sched.px, sched.py);
+          }
         } else {
           pet.currentRoom = sched.room; pet.currentActivity = sched.act;
           // Meals restore +70% hunger & +70% energy gradually during the meal
@@ -4189,6 +4209,7 @@ html, body {
       if (state.brother && !MAP_ROOMS[state.brother.currentRoom]) state.brother.currentRoom = 'living';
       applyTimeStatsDelta(pet, Date.now() - (pet.lastUpdated || Date.now()));
       if (typeof cleanupExpiredOutingAndPromises === 'function') cleanupExpiredOutingAndPromises(Date.now());
+      lastFreeRoamAt = Date.now();
       syncScheduleActivity(pet, false);
       updateMailboxBadge();
       if (pet.pendingCleanReward) setTimeout(() => openCleanRewardModal(), 600);
@@ -4205,7 +4226,7 @@ html, body {
     }
     function saveState() {
       state.savedAt = Date.now();
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); document.getElementById('save-status').textContent = '💾 已自動儲存 · v140'; if (window.__cloudSave) window.__cloudSave(); } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); document.getElementById('save-status').textContent = '💾 已自動儲存 · v141'; if (window.__cloudSave) window.__cloudSave(); } catch (e) {}
     }
 
     // =========================================================================
@@ -6038,7 +6059,7 @@ html, body {
         return;
       }
       const calNav = e.target.closest('[data-cal-nav]');
-      if (calNav) { calMonthOffset = Number(calNav.dataset.calNav); openDateCalendar(false); return; }
+      if (calNav) { calMonthOffset = Number(calNav.dataset.calNav); openDateCalendar(false, true); return; }
       const calDt = e.target.closest('[data-cal-date]');
       if (calDt) { openDateSlotEditor(calDt.dataset.calDate, calDt.dataset.calView === '1'); return; }
       const calBk = e.target.closest('[data-cal-back]');
@@ -7459,7 +7480,8 @@ html, body {
     let calSelectedDate = null;
     let draftDatePlan = {};
 
-    function openDateCalendar(viewOnly = false) {
+    function openDateCalendar(viewOnly = false, keepOffset = false) {
+      if (!keepOffset) calMonthOffset = 0;
       const box = document.getElementById('choice-overlay');
       const now = new Date();
       const target = new Date(now.getFullYear(), now.getMonth() + calMonthOffset, 1);
@@ -7468,6 +7490,22 @@ html, body {
       const daysInM = new Date(y, m + 1, 0).getDate();
       const todayStr = getTodayStr();
 
+      const locLabels = { mall: '🛍️ 商場', park: '🌳 公園', ice_cream: '🍦 雪糕店', restaurant: '🍽️ 餐廳', home_eat: '🏠 回家食' };
+      const todayPlan = (state.dates && state.dates[todayStr]) || null;
+      const todayEntries = todayPlan ? DATE_SLOTS.filter(s => todayPlan.slots && todayPlan.slots[s]).map(s => `${s} ${locLabels[todayPlan.slots[s]] || todayPlan.slots[s]}`) : [];
+      const todayBanner = todayEntries.length
+        ? `<div class="bg-rose-50 border-2 border-rose-400 rounded-xl px-2 py-1.5 text-[10px] font-bold text-[#2d1e12]">
+            <div class="flex items-center justify-between mb-0.5">
+              <span class="font-black text-rose-700">❤️ 今日約會行程（${todayStr}）</span>
+              <button type="button" data-cal-date="${todayStr}" data-cal-view="1" class="px-1.5 py-0.5 rounded bg-rose-500 text-white text-[9px] font-black">查看／修改</button>
+            </div>
+            <div class="flex flex-wrap gap-1">${todayEntries.map(t => `<span class="bg-white border border-rose-300 rounded px-1.5 py-0.5">${t}</span>`).join('')}</div>
+          </div>`
+        : `<div class="bg-amber-50/90 border border-amber-300 rounded-xl px-2 py-1 text-[10px] font-bold text-amber-900 flex items-center justify-between">
+            <span>📅 今日（${todayStr}）暫未有約會行程</span>
+            ${isDateSelectableHolidayOrWeekend(todayStr).ok ? `<button type="button" data-cal-date="${todayStr}" data-cal-view="0" class="px-1.5 py-0.5 rounded bg-orange-500 text-white text-[9px] font-black">預約今日</button>` : ''}
+          </div>`;
+
       let cells = '';
       for (let i = 0; i < firstDow; i++) cells += '<div></div>';
       for (let d = 1; d <= daysInM; d++) {
@@ -7475,13 +7513,14 @@ html, body {
         const info = isDateSelectableHolidayOrWeekend(ds);
         const hasPlan = state.dates && state.dates[ds] && Object.keys(state.dates[ds].slots || {}).length > 0;
         const isPast = ds < todayStr;
-        const canPick = info.ok && !isPast;
+        const canPick = (info.ok && !isPast) || hasPlan;
         const ringCls = hasPlan ? 'ring-2 ring-rose-500 bg-rose-100 font-black' : (canPick ? 'bg-amber-50 hover:bg-amber-200 font-black' : 'bg-slate-100 text-slate-400 opacity-50');
         const txtCol = info.isRed && canPick ? 'text-rose-600' : 'text-[#2d1e12]';
         cells += `<button type="button" ${canPick ? `data-cal-date="${ds}" data-cal-view="${viewOnly ? '1' : '0'}"` : 'disabled'} class="rounded-lg py-1 text-[11px] border ${hasPlan ? 'border-rose-500' : 'border-amber-300'} ${ringCls} ${txtCol}">${d}${hasPlan ? '❤️' : ''}</button>`;
       }
 
       box.innerHTML = `
+        ${todayBanner}
         <div class="flex items-center justify-between bg-amber-100 rounded-xl px-2 py-1 border border-amber-400">
           <button type="button" data-cal-nav="0" class="px-2 py-0.5 rounded bg-white border border-[#2d1e12] text-[10px] font-black ${calMonthOffset === 0 ? 'opacity-40' : ''}">◀ 今月</button>
           <span class="text-xs font-black text-[#2d1e12]">📅 ${y}年${m+1}月（紅字/假日/週末可選）</span>
@@ -9303,6 +9342,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       if (elapsed > 15000) {
         cleanupExpiredOutingAndPromises(nowC);
         duoWalk = null; petWalk = null; broWalk = null; transitionState = null;
+        lastFreeRoamAt = Date.now();
         if (typeof syncScheduleActivity === 'function') syncScheduleActivity(pet, false);
         if (typeof renderDock === 'function') renderDock();
       }
@@ -9385,7 +9425,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           const parsed = JSON.parse(raw);
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v140';
+          if (el) el.textContent = '☁️ 雲端已同步 · v141';
         } catch (e) {}
       };
       window.__cloudSave = () => {
@@ -9425,7 +9465,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v140';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v141';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
