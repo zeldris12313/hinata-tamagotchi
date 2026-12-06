@@ -259,7 +259,7 @@ html, body {
 
     <!-- Footer -->
     <div class="mt-2.5 flex items-center justify-between text-[11px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v141</span>
+      <span id="save-status">💾 已自動儲存 · v142</span>
       
     </div>
 
@@ -1211,6 +1211,7 @@ html, body {
       if (typeof p.bondExp !== 'number' || !Number.isFinite(p.bondExp)) p.bondExp = 0;
       if (!p.statLogs) p.statLogs = { hunger: [], mood: [], energy: [], bladder: [] };
       if (!Array.isArray(p.purchaseLogs)) p.purchaseLogs = [];
+      p.purchaseLogs = p.purchaseLogs.filter(l => l && l.location !== '超級市場');
       if (!Array.isArray(p.coinLogs)) p.coinLogs = [];
       if (!state.balance.sleep) state.balance.sleep = { hunger: -4, energy: 25, mood: 0 };
       if (!state.balance.supermarket) state.balance.supermarket = { hunger: -10, energy: -10, mood: 0 };
@@ -1302,10 +1303,10 @@ html, body {
       if (pet.statLogs[stat].length > 10) pet.statLogs[stat].length = 10;
     }
 
-    function recordCoinLog(pet, label, delta, balAfter) {
+    function recordCoinLog(pet, label, delta, balAfter, atMs = null) {
       if (!pet || !delta) return;
       if (!Array.isArray(pet.coinLogs)) pet.coinLogs = [];
-      const now = new Date();
+      const now = atMs ? new Date(atMs) : new Date();
       const tm = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
       pet.coinLogs.unshift({ time: tm, label, delta, bal: Math.round(balAfter) });
       if (pet.coinLogs.length > 10) pet.coinLogs.length = 10;
@@ -1328,17 +1329,17 @@ html, body {
       </div>${rows}`;
       box.classList.remove('hidden'); box.scrollTop = 0;
     }
-    function recordPurchaseLog(pet, location, item, cost, payer) {
-      if (!pet) return;
+    function recordPurchaseLog(pet, location, item, cost, payer, atMs = null) {
+      if (!pet || location === '超級市場') return;
       if (!Array.isArray(pet.purchaseLogs)) pet.purchaseLogs = [];
-      const now = new Date();
+      const now = atMs ? new Date(atMs) : new Date();
       const tm = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
       pet.purchaseLogs.unshift({ time: tm, location, item, cost, payer });
       if (pet.purchaseLogs.length > 10) pet.purchaseLogs.length = 10;
     }
     function openWalletModal() {
       const pet = ensurePetState(state.activeCharId);
-      const logs = pet.purchaseLogs || [];
+      const logs = (pet.purchaseLogs || []).filter(l => l && l.location !== '超級市場');
       const box = document.getElementById('choice-overlay');
       const rows = logs.length ? logs.map(l => `
         <div class="flex items-center justify-between bg-emerald-50 border border-emerald-300 rounded-xl px-2.5 py-1.5 text-[11px] font-bold">
@@ -1761,29 +1762,29 @@ html, body {
                     const bf = ICE_CREAM_FLAVORS[1];
                     const paid = Math.min(pet.coins, getIcCfg(hf.id).price + getIcCfg(bf.id).price);
                     pet.coins -= paid;
-                    if (paid > 0) recordCoinLog(pet, '🍦 雪糕店', -paid, pet.coins);
+                    if (paid > 0) recordCoinLog(pet, '🍦 雪糕店', -paid, pet.coins, nowEval);
                     const hcfg = getIcCfg(hf.id);
                     const h0 = pet.hunger, m0 = pet.mood, e0 = pet.energy;
                     pet.hunger = Math.min(100, pet.hunger + hcfg.hunger);
                     pet.mood = Math.min(100, pet.mood + hcfg.mood);
                     pet.energy = Math.min(100, pet.energy + hcfg.energy);
-                    recordStatLog(pet, 'hunger', `🍦 ${hf.name}雪糕`, h0, pet.hunger);
-                    recordStatLog(pet, 'mood', `🍦 ${hf.name}雪糕`, m0, pet.mood);
-                    recordStatLog(pet, 'energy', `🍦 ${hf.name}雪糕`, e0, pet.energy);
-                    addBladderFromConsume(pet, false);
+                    recordStatLog(pet, 'hunger', `🍦 ${hf.name}雪糕`, h0, pet.hunger, false, nowEval);
+                    recordStatLog(pet, 'mood', `🍦 ${hf.name}雪糕`, m0, pet.mood, false, nowEval);
+                    recordStatLog(pet, 'energy', `🍦 ${hf.name}雪糕`, e0, pet.energy, false, nowEval);
+                    addBladderFromConsume(pet, false, nowEval);
                     state.iceCreamState = { stage: 'eating_street3', until: dtS.getTime() + 60 * 60 * 1000, hinataFlavor: hf.id, broFlavor: bf.id, offlineDone: true };
                   } else if (dLoc === 'mall' && pet.mallCafeDate !== evalToday) {
                     pet.mallCafeDate = evalToday;
                     const payC = Math.min(pet.coins, 30); pet.coins -= payC;
-                    if (payC > 0) recordCoinLog(pet, '☕ 海邊咖啡店', -payC, pet.coins);
+                    if (payC > 0) recordCoinLog(pet, '☕ 海邊咖啡店', -payC, pet.coins, nowEval);
                     const h0 = pet.hunger, m0 = pet.mood, e0 = pet.energy;
                     pet.hunger = Math.min(100, pet.hunger + 12);
                     pet.mood = Math.min(100, pet.mood + 15);
                     pet.energy = Math.min(100, pet.energy + 12);
-                    recordStatLog(pet, 'hunger', '🍮 咖啡店布丁', h0, pet.hunger);
-                    recordStatLog(pet, 'mood', '🍮 咖啡店布丁', m0, pet.mood);
-                    recordStatLog(pet, 'energy', '🍮 咖啡店布丁', e0, pet.energy);
-                    addBladderFromConsume(pet, true);
+                    recordStatLog(pet, 'hunger', '🍮 咖啡店布丁', h0, pet.hunger, false, nowEval);
+                    recordStatLog(pet, 'mood', '🍮 咖啡店布丁', m0, pet.mood, false, nowEval);
+                    recordStatLog(pet, 'energy', '🍮 咖啡店布丁', e0, pet.energy, false, nowEval);
+                    addBladderFromConsume(pet, true, nowEval);
                   }
                 }
                 break;
@@ -2315,7 +2316,7 @@ html, body {
                     addBladderFromConsume(pet, false);
                     state.outing = { type: null, returnAt: null, fromMall: false };
                     state.iceCreamState = null;
-                    showToast(`離線已完成 ${DATE_SLOTS[i]} 雪糕約會（自動揀 ☕咖啡）🍦`);
+                    showToast(`已完成 ${DATE_SLOTS[i]} 雪糕約會（自動揀 ☕咖啡）🍦`);
                   } else if (elapsedMsSlot >= 5 * 60 * 1000) {
                     const hf = ICE_CREAM_FLAVORS[Math.floor(Math.random() * ICE_CREAM_FLAVORS.length)];
                     state.iceCreamState = { stage: 'choosing', until: dtSlotStart.getTime() + 5 * 60 * 1000, hinataFlavor: hf.id, broFlavor: null };
@@ -2323,12 +2324,12 @@ html, body {
                     completeIceCreamPayment('coffee', true);
                     state.iceCreamState.until = dtSlotStart.getTime() + 13 * 60 * 1000;
                   } else {
-                    stepDuoIntoRoom('ice_cream', 'ice_cream', true, '「離線時已經準時嚟到雪糕店揀緊口味～🍦」');
+                    stepDuoIntoRoom('ice_cream', 'ice_cream', true, '「已經準時嚟到雪糕店揀緊口味～🍦」');
                     state.iceCreamState = { stage: 'choosing', until: dtSlotStart.getTime() + 5 * 60 * 1000, hinataFlavor: null, broFlavor: null };
                   }
                 } else {
                   const targetR = (loc === 'park' && elapsedMsSlot > 20 * 60 * 1000) ? 'park2' : loc;
-                  stepDuoIntoRoom(targetR, loc === 'park' ? 'park_walk' : loc, true, `「離線時已經準時去咗【${MAP_ROOMS[targetR]?.name}】約會中！❤️」`);
+                  stepDuoIntoRoom(targetR, loc === 'park' ? 'park_walk' : loc, true, `「已經準時去咗【${MAP_ROOMS[targetR]?.name}】約會中！❤️」`);
                   if (loc === 'mall' && elapsedMsSlot >= 30 * 60 * 1000 && pet.mallCafeDate !== today) {
                     pet.mallCafeDate = today;
                     const payC = Math.min(pet.coins, 30); pet.coins -= payC;
@@ -2703,14 +2704,15 @@ html, body {
         pushSmsMessage({ sender: 'hinata', type: 'letter', read: false, timeStr: info.label, text: pickHinataLetter() });
         }
       // Execute confirmed date slot if today is a scheduled date (13:35-21:35)
-      if (state.dates && state.dates[today] && state.dates[today].confirmed && !state.outing.type && !duoWalk) {
+      if (state.dates && state.dates[today] && state.dates[today].confirmed) {
         const slots = state.dates[today].slots || {};
         for (let i = 0; i < DATE_SLOTS.length; i++) {
           const sStart = 13 * 60 + 35 + i * 60;
           const sEnd = sStart + 60;
           if (info.totalMin >= sStart && info.totalMin < sEnd) {
             const loc = slots[DATE_SLOTS[i]];
-            if (loc && loc !== 'home_eat' && pet.lastDateSlotRun !== today + '_' + i) {
+            if (loc && loc !== 'home_eat' && pet.lastDateSlotRun !== today + '_' + i && (!state.outing.type || state.outing.type !== loc)) {
+              duoWalk = null; state.mallCafeUntil = null;
               pet.lastDateSlotRun = today + '_' + i;
               const remMin = Math.max(10, sEnd - info.totalMin);
               const dtSlotStart = new Date(); dtSlotStart.setHours(Math.floor(sStart / 60), sStart % 60, 0, 0);
@@ -2739,7 +2741,7 @@ html, body {
                     addBladderFromConsume(pet, false);
                     state.outing = { type: null, returnAt: null, fromMall: false };
                     state.iceCreamState = null;
-                    showToast(`離線已完成 ${DATE_SLOTS[i]} 雪糕約會（自動揀 ☕咖啡）🍦`);
+                    showToast(`已完成 ${DATE_SLOTS[i]} 雪糕約會（自動揀 ☕咖啡）🍦`);
                   } else if (elapsedMsSlot >= 5 * 60 * 1000) {
                     const hf = ICE_CREAM_FLAVORS[Math.floor(Math.random() * ICE_CREAM_FLAVORS.length)];
                     state.iceCreamState = { stage: 'choosing', until: dtSlotStart.getTime() + 5 * 60 * 1000, hinataFlavor: hf.id, broFlavor: null };
@@ -2747,12 +2749,12 @@ html, body {
                     completeIceCreamPayment('coffee', true);
                     state.iceCreamState.until = dtSlotStart.getTime() + 10 * 60 * 1000;
                   } else {
-                    stepDuoIntoRoom('ice_cream', 'ice_cream', true, '「離線時已經準時嚟到雪糕店揀緊口味～🍦」');
+                    stepDuoIntoRoom('ice_cream', 'ice_cream', true, '「已經準時嚟到雪糕店揀緊口味～🍦」');
                     state.iceCreamState = { stage: 'choosing', until: dtSlotStart.getTime() + 5 * 60 * 1000, hinataFlavor: null, broFlavor: null };
                   }
                 } else {
                   const targetR = (loc === 'park' && elapsedMsSlot > 20 * 60 * 1000) ? 'park2' : loc;
-                  stepDuoIntoRoom(targetR, loc === 'park' ? 'park_walk' : loc, true, `「離線時已經準時去咗【${MAP_ROOMS[targetR]?.name}】約會中！❤️」`);
+                  stepDuoIntoRoom(targetR, loc === 'park' ? 'park_walk' : loc, true, `「已經準時去咗【${MAP_ROOMS[targetR]?.name}】約會中！❤️」`);
                   if (loc === 'mall' && elapsedMsSlot >= 30 * 60 * 1000 && pet.mallCafeDate !== today) {
                     pet.mallCafeDate = today;
                     const payC = Math.min(pet.coins, 30); pet.coins -= payC;
@@ -2819,7 +2821,7 @@ html, body {
             if (!animateTransition || elapsedOutMs > 90000) {
               let snapR = ot;
               let snapA = (ot === 'park') ? 'park_walk' : ot;
-              if (ot === 'ice_cream' && elapsedOutMs >= 5 * 60 * 1000) {
+              if (ot === 'ice_cream' && state.iceCreamState && state.iceCreamState.stage === 'eating_street3') {
                 snapR = 'street3'; snapA = 'eating_ice_cream';
               } else if (ot === 'mall') {
                 if (elapsedOutMs >= 40 * 60 * 1000) { snapR = 'mall_park2'; snapA = 'park_breeze'; state.outing.mallTourIdx = 7; }
@@ -3070,7 +3072,11 @@ html, body {
             targetX = 395; targetY = 485;
             if (bro.currentRoom === 'ice_cream') { bro.tx = 495; bro.ty = 485; }
           }
-          if (!state.iceCreamState && pet.currentRoom === 'ice_cream') {
+          if (!state.iceCreamState && pet.currentRoom === 'street3') {
+            const pickF = ICE_CREAM_FLAVORS[Math.floor(Math.random() * ICE_CREAM_FLAVORS.length)];
+            state.iceCreamState = { stage: 'waiting_bro_choice', until: Date.now(), hinataFlavor: pickF.id, broFlavor: null };
+            completeIceCreamPayment('coffee', true);
+          } else if (!state.iceCreamState && pet.currentRoom === 'ice_cream') {
             const outStartEst = state.outing.startedAt || (state.outing.returnAt ? (state.outing.returnAt - 60 * 60 * 1000) : Date.now());
             const pastMs = Date.now() - outStartEst;
             if (pastMs >= 10000 && pastMs < 60 * 60 * 1000) {
@@ -4226,7 +4232,7 @@ html, body {
     }
     function saveState() {
       state.savedAt = Date.now();
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); document.getElementById('save-status').textContent = '💾 已自動儲存 · v141'; if (window.__cloudSave) window.__cloudSave(); } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); document.getElementById('save-status').textContent = '💾 已自動儲存 · v142'; if (window.__cloudSave) window.__cloudSave(); } catch (e) {}
     }
 
     // =========================================================================
@@ -6085,8 +6091,28 @@ html, body {
           playSFX('levelup');
           speakAndShow(`「Yeah!! 翔陽答應咗 ${calSelectedDate} 同哥哥去約會啦！！🗓️❤️」`);
           showToast(`約會確認：${calSelectedDate} ❤️`);
+          const todayKeyNow = getTodayStr();
+          let launchedNow = false;
+          if (calSelectedDate === todayKeyNow && typeof DATE_SLOTS !== 'undefined') {
+            const infoNow = getCurrentHourInfo();
+            for (let i = 0; i < DATE_SLOTS.length; i++) {
+              const sStart = 13 * 60 + 35 + i * 60;
+              const sEnd = sStart + 60;
+              if (infoNow.totalMin >= sStart && infoNow.totalMin < sEnd) {
+                const locNow = draftDatePlan[DATE_SLOTS[i]];
+                if (locNow && locNow !== 'home_eat' && (!state.outing || state.outing.type !== locNow)) {
+                  const remMinNow = Math.max(15, sEnd - infoNow.totalMin);
+                  pet.lastDateSlotRun = todayKeyNow + '_' + i;
+                  document.getElementById('choice-overlay').classList.add('hidden');
+                  startDuoOuting(locNow, remMinNow, locNow === 'park' ? 'park_walk' : locNow, `約會時間到！一齊去【${MAP_ROOMS[locNow]?.name}】❤️`, `「哥哥！啱啱約好依家去【${MAP_ROOMS[locNow]?.name}】，即刻出發啦！！❤️✨」`);
+                  launchedNow = true;
+                }
+                break;
+              }
+            }
+          }
           saveState();
-          openDateCalendar(true);
+          if (!launchedNow) openDateCalendar(true);
         } else {
           playSFX('pat');
           speakAndShow(`「哥哥…${calSelectedDate} 我想留喺屋企休息陪住你多啲，今次唔出街好唔好？😊💛」`);
@@ -6869,7 +6895,6 @@ html, body {
         pendingDepletionType = null;
       }
       document.getElementById('choice-overlay').classList.add('hidden');
-      recordPurchaseLog(pet, '超級市場', summaryParts.join('、'), totalCost, '哥哥付款');
       playSFX('levelup');
       showToast(`付款成功 🪙-${totalCost}！買齊返屋企放好～🏠`);
 
@@ -9425,7 +9450,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           const parsed = JSON.parse(raw);
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v141';
+          if (el) el.textContent = '☁️ 雲端已同步 · v142';
         } catch (e) {}
       };
       window.__cloudSave = () => {
@@ -9465,7 +9490,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v141';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v142';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
