@@ -259,7 +259,7 @@ html, body {
 
     <!-- Footer -->
     <div class="mt-2.5 flex items-center justify-between text-[11px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v143</span>
+      <span id="save-status">💾 已自動儲存 · v144</span>
       
     </div>
 
@@ -2809,7 +2809,7 @@ html, body {
           const inOutArea = isRoomInOut(pet.currentRoom);
           const broInOutArea = !bro || isRoomInOut(bro.currentRoom);
           if (inOutArea && !broInOutArea && bro) {
-            if (!animateTransition || (state.outing.startedAt && Date.now() - state.outing.startedAt > 60000)) {
+            if (state.outing.startedAt && Date.now() - state.outing.startedAt > 60000) {
               bro.currentRoom = pet.currentRoom; bro.currentActivity = pet.currentActivity;
               bro.px = Math.min(480, targetX + 85); bro.py = targetY; bro.tx = bro.px; bro.ty = bro.py;
               updateHUD(); saveState();
@@ -2818,7 +2818,7 @@ html, body {
             }
           } else if (!inOutArea) {
             const elapsedOutMs = state.outing.startedAt ? (Date.now() - state.outing.startedAt) : 120000;
-            if (!animateTransition || elapsedOutMs > 90000) {
+            if (elapsedOutMs > 90000) {
               let snapR = ot;
               let snapA = (ot === 'park') ? 'park_walk' : ot;
               if (ot === 'ice_cream' && state.iceCreamState && state.iceCreamState.stage === 'eating_street3') {
@@ -3457,7 +3457,7 @@ html, body {
         const smElapsed = state.supermarketTrip.startedAt ? (Date.now() - state.supermarketTrip.startedAt) : 120000;
         if (state.supermarketTrip.withHinata) {
           if (!duoWalk && !broWalk && !transitionState && !pet.toiletState && (pet.currentRoom !== 'supermarket' || (bro && bro.currentRoom !== 'supermarket'))) {
-            if (!animateTransition || smElapsed > 60000) {
+            if (smElapsed > 60000) {
               pet.currentRoom = 'supermarket'; pet.currentActivity = 'supermarket';
               petX = 240; petY = 445; targetX = 240; targetY = 445;
               if (bro) { bro.currentRoom = 'supermarket'; bro.currentActivity = 'supermarket'; bro.px = 340; bro.py = 445; bro.tx = 340; bro.ty = 445; }
@@ -3471,7 +3471,7 @@ html, body {
         }
         // Brother is solo at supermarket; auto-recover if reload caught him mid-walk
         if (bro && !broWalk && !duoWalk && !bro.toiletState && bro.currentRoom !== 'supermarket') {
-          if (!animateTransition || smElapsed > 60000) {
+          if (smElapsed > 60000) {
             bro.currentRoom = 'supermarket'; bro.currentActivity = 'supermarket';
             bro.px = 340; bro.py = 445; bro.tx = 340; bro.ty = 445;
             updateHUD(); saveState();
@@ -3561,23 +3561,37 @@ html, body {
 
       // 4. Sync Hinata
       if (!transitionState && !petWalk && !duoWalk && !pet.toiletState && !pet.recoverStage && pet.currentActivity === 'walking') { pet.currentActivity = sched.act; }
-      const staleSleepOrSlotOnLoad = !animateTransition && !(state.outing && state.outing.type) && !pet.recoverStage && !pet.fainted && (
+      const broStaleOnLoad = Boolean(bro && !state.broSoloMode && (
+        (['pharmacy', 'canteen', 'hospital'].includes(bro.currentRoom) && !['pharmacy', 'canteen', 'hospital'].includes(bSched.room)) ||
+        (bro.scheduleSlotKey !== bSched.key) ||
+        (!bSched.followHinata && !bSched.homeRoam && !bSched.broFree && bro.currentRoom !== bSched.room)
+      ));
+      const staleSleepOrSlotOnLoad = !animateTransition && !(state.outing && state.outing.type) && !state.supermarketTrip && !state.supperState && !state.gamingReturnAt && !pet.recoverStage && !pet.fainted && (
         (sched.act !== 'sleep' && sched.act !== 'waking' && (pet.currentActivity === 'sleep' || pet.currentActivity === 'waking')) ||
-        (sched.freeRoam && pet.scheduleSlotKey !== sched.key) ||
-        (!sched.freeRoam && !sched.isHomeSeq && pet.currentRoom !== sched.room)
+        (pet.scheduleSlotKey !== sched.key) ||
+        (!sched.freeRoam && !sched.isHomeSeq && pet.currentRoom !== sched.room) ||
+        (SCHOOL_ROOMS_SET.has(pet.currentRoom) && !SCHOOL_ROOMS_SET.has(sched.room)) ||
+        (pet.currentRoom === 'backyard' && !pet.backyardUntil && sched.room !== 'backyard') ||
+        broStaleOnLoad
       );
       if (pet.toiletState) { /* skip normal schedule while in toilet routine */ } else if (staleSleepOrSlotOnLoad) {
-        pet.scheduleSlotKey = sched.key; pet.currentRoom = sched.room; pet.currentActivity = sched.act;
-        pet.outfitIdx = sched.outfit ?? pet.outfitIdx; petX = sched.px; petY = sched.py; targetX = sched.px; targetY = sched.py;
-        if (followTarget === 'hinata' || !animateTransition) viewRoomId = sched.room;
-        if (!state.broSoloMode && bro) {
+        const keepPetRoom = Boolean(sched.freeRoam && pet.scheduleSlotKey === sched.key && !SCHOOL_ROOMS_SET.has(pet.currentRoom) && !(pet.currentRoom === 'backyard' && !pet.backyardUntil));
+        if (!keepPetRoom) {
+          pet.scheduleSlotKey = sched.key; pet.currentRoom = sched.room; pet.currentActivity = sched.act;
+          pet.outfitIdx = sched.outfit ?? pet.outfitIdx; petX = sched.px; petY = sched.py; targetX = sched.px; targetY = sched.py;
+        }
+        if (bro && !state.broSoloMode) {
           bro.scheduleSlotKey = bSched.key;
-          bro.currentRoom = bSched.followHinata ? sched.room : bSched.room;
-          bro.currentActivity = bSched.followHinata ? sched.act : bSched.act;
-          bro.px = bSched.followHinata ? Math.min(500, sched.px + 75) : bSched.px;
-          bro.py = bSched.followHinata ? sched.py : bSched.py;
+          const bTargetRoom = (bSched.followHinata || bSched.broFree) ? pet.currentRoom : bSched.room;
+          const bTargetAct = (bSched.followHinata || bSched.broFree) ? pet.currentActivity : bSched.act;
+          bro.currentRoom = bTargetRoom;
+          bro.currentActivity = bTargetAct;
+          bro.px = (bTargetRoom === pet.currentRoom) ? Math.min(500, targetX + 75) : bSched.px;
+          bro.py = (bTargetRoom === pet.currentRoom) ? targetY : bSched.py;
           bro.tx = bro.px; bro.ty = bro.py;
         }
+        if (followTarget === 'bro' && bro) viewRoomId = bro.currentRoom;
+        else viewRoomId = pet.currentRoom;
       } else if (pet.scheduleSlotKey === sched.key) {
         if (pet.currentRoom === 'school_class' && sched.act === 'school_class' && !['school_class', 'window_gaze'].includes(pet.currentActivity)) {
           pet.currentActivity = 'school_class';
@@ -4149,7 +4163,7 @@ html, body {
 
       // 8. Execute Daily SMS Promises at their scheduled times (guaranteed execution on weekdays)
       const promises = (state.msgLog && state.msgLog.date === getTodayStr() && state.msgLog.promises) ? state.msgLog.promises : {};
-      if (!state.outing.type && !state.gamingReturnAt && !duoWalk && !pet.toiletState) {
+      if (animateTransition && !state.outing.type && !state.gamingReturnAt && !duoWalk && !pet.toiletState) {
         if (!info.isWeekend && info.totalMin >= 1095 && info.totalMin < 1125 && promises.dinner === 'restaurant') {
           transitionState = null;
           promises.dinner = 'done';
@@ -4232,7 +4246,7 @@ html, body {
     }
     function saveState() {
       state.savedAt = Date.now();
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); document.getElementById('save-status').textContent = '💾 已自動儲存 · v143'; if (window.__cloudSave) window.__cloudSave(); } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); document.getElementById('save-status').textContent = '💾 已自動儲存 · v144'; if (window.__cloudSave) window.__cloudSave(); } catch (e) {}
     }
 
     // =========================================================================
@@ -9328,6 +9342,21 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           state.supermarketTrip = null;
         }
       }
+      if (pet.toiletState) {
+        const tsUntil = pet.toiletState.stageUntil || 0;
+        const staleSchoolToilet = (pet.currentRoom === 'school_toilet' && !SCHOOL_ROOMS_SET.has(curScC.room));
+        if ((tsUntil && nowC >= tsUntil + 15000) || staleSchoolToilet) {
+          pet.toiletState = null;
+          if (['toilet_use', 'toilet_wash', 'toilet_wait', 'toilet_urinal'].includes(pet.currentActivity)) pet.currentActivity = curScC.act;
+        }
+      }
+      if (state.brother && state.brother.toiletState) {
+        const btsUntil = state.brother.toiletState.stageUntil || 0;
+        if (btsUntil && nowC >= btsUntil + 15000) {
+          state.brother.toiletState = null;
+          if (['toilet_use', 'toilet_wash', 'toilet_wait'].includes(state.brother.currentActivity)) state.brother.currentActivity = 'idle';
+        }
+      }
       if (pet.homeSeqStage && curScC.key !== 'wd_home_seq') {
         pet.homeSeqStage = null; pet.homeSeqUntil = null;
       }
@@ -9448,7 +9477,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           const parsed = JSON.parse(raw);
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v143';
+          if (el) el.textContent = '☁️ 雲端已同步 · v144';
         } catch (e) {}
       };
       window.__cloudSave = () => {
@@ -9485,10 +9514,14 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           applyingRemote = true;
           localStorage.setItem('chibi_tama_nohara_v6', data.payload);
           if (typeof loadState === 'function') loadState();
+          try {
+            const _cp = ensurePetState(state.activeCharId);
+            viewRoomId = (followTarget === 'bro' && state.brother) ? state.brother.currentRoom : _cp.currentRoom;
+          } catch (_) {}
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v143';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v144';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
