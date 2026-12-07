@@ -259,7 +259,7 @@ html, body {
 
     <!-- Footer -->
     <div class="mt-2.5 flex items-center justify-between text-[11px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v142</span>
+      <span id="save-status">💾 已自動儲存 · v143</span>
       
     </div>
 
@@ -1097,7 +1097,7 @@ html, body {
             '「好似充飽電咁，能量100%回復！！⚡」',
             '「呢個係烏野王牌專屬嘅幸運摸頭嗎？🍀」'
           ],
-          waking: ['「唔…哥哥發生咩事呀？好眼瞓 😪」'],
+          waking: ['「唔…再瞓多五分鐘先起身啦…😪🛏️」', '「唔…好眼瞓呀，賴多陣床先去刷牙～🥱」'],
           backToSleep: ['「哥哥晚安…冇事我就瞓返先…Zzz」'],
           leaving: ['「夠鐘做下一個行程喇哥哥～👋」'],
           capped: []
@@ -1508,7 +1508,7 @@ html, body {
         const isSupperEatAct = (state.supperState && state.supperState.stage === 'eating') || (!simAtMs && pet.currentActivity === 'supper_eat');
         const isWaterBreakAct = (effAct === 'water_break') || (!simAtMs && pet.currentRoom === 'school_water');
         const isSleepAct = (effAct === 'sleep');
-        const isRestAct = (!isSleepAct && (pet.recoverStage === 'rest30' || effAct === 'bath' || effAct === 'tea' || effAct === 'tv' || effAct === 'park_breeze' || effAct === 'water_break' || (!simAtMs && pet.homeSeqStage === 'living15m')));
+        const isRestAct = (!isSleepAct && (pet.recoverStage === 'rest30' || effAct === 'waking' || effAct === 'bath' || effAct === 'tea' || effAct === 'tv' || effAct === 'park_breeze' || effAct === 'water_break' || (!simAtMs && pet.homeSeqStage === 'living15m')));
         const wdPromRest = !evalInfo.isWeekend && evalToday === getTodayStr() && state.msgLog && state.msgLog.date === evalToday && state.msgLog.promises && (state.msgLog.promises.dinner === 'restaurant' || state.msgLog.promises.dinner === 'done') && evalInfo.totalMin >= 1095 && evalInfo.totalMin < 1125;
         if (simAtMs && !evalInfo.isWeekend && evalToday === getTodayStr() && state.msgLog && state.msgLog.date === evalToday && state.msgLog.promises) {
           if (evalInfo.totalMin >= 1095 && state.msgLog.promises.dinner === 'restaurant') state.msgLog.promises.dinner = 'done';
@@ -1683,13 +1683,13 @@ html, body {
                   if (broWithO && pet.coins >= vCfgO.price) {
                     pet.dailyAutoCounts.snackBuy = sbCntO + 1;
                     pet.coins -= vCfgO.price;
-                    recordCoinLog(pet, `🥤 汽水機代買${vCfgO.name}`, -vCfgO.price, pet.coins);
-                    recordPurchaseLog(pet, MAP_ROOMS[schedMealChk.room]?.name || '街道', `${vCfgO.emoji} ${vCfgO.name}`, vCfgO.price, '哥哥代付');
+                    recordCoinLog(pet, `🥤 汽水機代買${vCfgO.name}`, -vCfgO.price, pet.coins, nowEval);
+                    recordPurchaseLog(pet, MAP_ROOMS[schedMealChk.room]?.name || '街道', `${vCfgO.emoji} ${vCfgO.name}`, vCfgO.price, '哥哥代付', nowEval);
                     pet.snacks[pickIdO] = (pet.snacks[pickIdO] || 0) + 1;
                   } else if ((pet.pocketMoney || 0) >= vCfgO.price) {
                     pet.dailyAutoCounts.snackBuy = sbCntO + 1;
                     pet.pocketMoney -= vCfgO.price;
-                    recordPurchaseLog(pet, schedMealChk.isRecess ? '學校小食部' : (MAP_ROOMS[schedMealChk.room]?.name || '街道'), `${vCfgO.emoji} ${vCfgO.name}`, vCfgO.price, '翔陽零用錢');
+                    recordPurchaseLog(pet, schedMealChk.isRecess ? '學校小食部' : (MAP_ROOMS[schedMealChk.room]?.name || '街道'), `${vCfgO.emoji} ${vCfgO.name}`, vCfgO.price, '翔陽零用錢', nowEval);
                     pet.snacks[pickIdO] = (pet.snacks[pickIdO] || 0) + 1;
                   }
                 }
@@ -1869,7 +1869,8 @@ html, body {
       const promises = (state.msgLog && state.msgLog.date === today && state.msgLog.promises) ? state.msgLog.promises : {};
       const skipDinner = (state.skipDinnerDate === today || promises.dinner === 'restaurant');
       if (!info.isWeekend) {
-        if (m < 480)  return { key: 'wd_sleep',  room: 'room_hinata',  act: 'sleep',        outfit: 2, px: 472, py: 355, label: '熟睡中' };
+        if (m < 475)  return { key: 'wd_sleep',  room: 'room_hinata',  act: 'sleep',        outfit: 2, px: 472, py: 355, label: '熟睡中' };
+        if (m < 490)  return { key: 'wd_waking', room: 'room_hinata',  act: 'waking',       outfit: 2, px: 472, py: 355, label: '起身賴床' };
         if (m < 495)  return { key: 'wd_brush',  room: 'bath',         act: 'brush',        outfit: 2, px: 165, py: 440, label: '起身刷牙' };
         if (m < 515)  return { key: 'wd_bfast',  room: 'kitchen',      act: 'breakfast',    outfit: 1, px: 435, py: 455, label: '一齊食早餐' };
         if (m < 517)  return { key: 'wd_hall_go', room: 'hallway',     act: 'hallway',      outfit: 1, px: 215, py: 440, label: '玄關檢查鎖匙出門' };
@@ -1927,10 +1928,9 @@ html, body {
       const promises = (state.msgLog && state.msgLog.date === today && state.msgLog.promises) ? state.msgLog.promises : {};
       const skipDinner = (state.skipDinnerDate === today || promises.dinner === 'restaurant');
       if (!info.isWeekend) {
-        if (m < 450)  return { key: 'br_sleep',      room: 'room_aniki', act: 'sleep',         px: 440, py: 365 };
-        if (m < 470)  return { key: 'br_cook_bf',    room: 'kitchen',    act: 'cook_bfast',    px: 255, py: 435 };
-        if (m < 480)  return { key: 'br_brush',      room: 'bath',       act: 'brush',         px: 200, py: 435 };
-        if (m < 495)  return { key: 'br_prep_bf',    room: 'kitchen',    act: 'prep_bfast',    px: 280, py: 435 };
+        if (m < 470)  return { key: 'br_sleep',      room: 'room_aniki', act: 'sleep',         px: 440, py: 365 };
+        if (m < 475)  return { key: 'br_brush',      room: 'bath',       act: 'brush',         px: 200, py: 435 };
+        if (m < 495)  return { key: 'br_cook_bf',    room: 'kitchen',    act: 'cook_bfast',    px: 255, py: 435 };
         if (m < 515)  return { key: 'br_bfast',      room: 'kitchen',    act: 'breakfast',     px: 505, py: 440 };
         if (m < 517)  return { key: 'br_hall_go',    room: 'hallway',    act: 'aniki_hall_tidy', px: 345, py: 440 };
         if (m < 521)  return { key: 'br_go_st',      room: 'street',       act: 'street',        px: 375, py: 445 };
@@ -3562,7 +3562,7 @@ html, body {
       // 4. Sync Hinata
       if (!transitionState && !petWalk && !duoWalk && !pet.toiletState && !pet.recoverStage && pet.currentActivity === 'walking') { pet.currentActivity = sched.act; }
       const staleSleepOrSlotOnLoad = !animateTransition && !(state.outing && state.outing.type) && !pet.recoverStage && !pet.fainted && (
-        (sched.act !== 'sleep' && (pet.currentActivity === 'sleep' || pet.currentActivity === 'waking')) ||
+        (sched.act !== 'sleep' && sched.act !== 'waking' && (pet.currentActivity === 'sleep' || pet.currentActivity === 'waking')) ||
         (sched.freeRoam && pet.scheduleSlotKey !== sched.key) ||
         (!sched.freeRoam && !sched.isHomeSeq && pet.currentRoom !== sched.room)
       );
@@ -4232,7 +4232,7 @@ html, body {
     }
     function saveState() {
       state.savedAt = Date.now();
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); document.getElementById('save-status').textContent = '💾 已自動儲存 · v142'; if (window.__cloudSave) window.__cloudSave(); } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); document.getElementById('save-status').textContent = '💾 已自動儲存 · v143'; if (window.__cloudSave) window.__cloudSave(); } catch (e) {}
     }
 
     // =========================================================================
@@ -4494,45 +4494,44 @@ html, body {
 
     
     const WEEKDAY_SCHEDULE_ITEMS = [
-      { start: 0,    end: 450,  time: '00:00 - 07:30', roomName: '日向房 / 哥哥房', label: '😴 二人熟睡中' },
-      { start: 450,  end: 470,  time: '07:30 - 07:50', roomName: '1F 廚房',         label: '🍳 哥哥早起煮早餐' },
-      { start: 470,  end: 480,  time: '07:50 - 08:00', roomName: '1F 浴室',         label: '🪥 哥哥刷牙洗臉' },
-      { start: 480,  end: 495,  time: '08:00 - 08:15', roomName: '浴室 / 廚房',     label: '🪥 翔陽刷牙・哥哥準備早餐' },
-      { start: 495,  end: 515,  time: '08:15 - 08:35', roomName: '1F 廚房',         label: '🍚 二人一齊食早餐' },
-      { start: 515,  end: 530,  time: '08:35 - 08:50', roomName: '街道→小巷→十字路', label: '🎒 一齊行去十字路口 (08:50 分別)' },
-      { start: 530,  end: 660,  time: '08:50 - 11:00', roomName: '課室 / 醫院藥房', label: '📚 上午上堂・哥哥藥房工作' },
+      { start: 0,    end: 475,  time: '00:00 - 07:55', roomName: '2F 日向房',       label: '😴 熟睡中' },
+      { start: 475,  end: 490,  time: '07:55 - 08:10', roomName: '2F 日向房',       label: '🥱 起身賴床' },
+      { start: 490,  end: 495,  time: '08:10 - 08:15', roomName: '1F 浴室',         label: '🪥 刷牙洗臉' },
+      { start: 495,  end: 515,  time: '08:15 - 08:35', roomName: '1F 廚房',         label: '🍚 食早餐' },
+      { start: 515,  end: 530,  time: '08:35 - 08:50', roomName: '街道→小巷→十字路', label: '🎒 出門返學 (08:50 到校)' },
+      { start: 530,  end: 660,  time: '08:50 - 11:00', roomName: '學校課室',        label: '📚 上午上堂' },
       { start: 660,  end: 680,  time: '11:00 - 11:20', roomName: '走廊 / 小食部',   label: '🔔 早堂小息（可買小食）' },
-      { start: 680,  end: 750,  time: '11:20 - 12:30', roomName: '課室 / 醫院藥房', label: '📚 午間上堂・哥哥藥房工作' },
-      { start: 735,  end: 790,  time: '12:15 - 13:10', roomName: '課室 / Canteen',  label: '🍱 翔陽午飯・哥哥 Canteen 食飯' },
+      { start: 680,  end: 735,  time: '11:20 - 12:15', roomName: '學校課室',        label: '📚 午間上堂' },
+      { start: 735,  end: 790,  time: '12:15 - 13:10', roomName: '學校課室',        label: '🍱 食午餐' },
       { start: 790,  end: 795,  time: '13:10 - 13:15', roomName: '學校洗手間',      label: '🚻 飯後去校廁（5分鐘・去完準時上堂）' },
-      { start: 795,  end: 870,  time: '13:15 - 14:30', roomName: '課室 / 醫院藥房', label: '📚 下午上堂・哥哥藥房工作' },
+      { start: 795,  end: 870,  time: '13:15 - 14:30', roomName: '學校課室',        label: '📚 下午上堂' },
       { start: 870,  end: 890,  time: '14:30 - 14:50', roomName: '走廊 / 小食部',   label: '🔔 午堂小息（可買小食）' },
-      { start: 890,  end: 945,  time: '14:50 - 15:45', roomName: '課室 / 醫院藥房', label: '📚 放學前最後一堂' },
+      { start: 890,  end: 945,  time: '14:50 - 15:45', roomName: '學校課室',        label: '📚 放學前最後一堂' },
       { start: 945,  end: 975,  time: '15:45 - 16:15', roomName: '室內排球場',      label: '🏐 放學社團練波（上半節）' },
       { start: 975,  end: 990,  time: '16:15 - 16:30', roomName: '學校飲水處',      label: '💧 練波飲水休息（精力+30）' },
       { start: 990,  end: 1020, time: '16:30 - 17:00', roomName: '室內排球場',      label: '🏐 放學社團練波（下半節）' },
-      { start: 1020, end: 1050, time: '17:00 - 17:30', roomName: '十字路→小巷→街道', label: '🏠 17:05 十字路口會合・17:30 到家' },
+      { start: 1020, end: 1050, time: '17:00 - 17:30', roomName: '十字路→小巷→街道', label: '🏠 放學返屋企（17:30 到家）' },
       { start: 1050, end: 1095, time: '17:30 - 18:15', roomName: '玄關→房→客廳→後院', label: '🎒 除鞋15秒→房5分→客廳休15分→後院練球' },
-      { start: 1095, end: 1125, time: '18:15 - 18:45', roomName: '1F 廚房',         label: '🍽️ 二人一齊食晚餐' },
-      { start: 1125, end: 1160, time: '18:45 - 19:20', roomName: '1F 廁所浴室',     label: '🫧 二人一齊浸浴' },
-      { start: 1160, end: 1215, time: '19:20 - 20:15', roomName: '2F 哥哥房間',     label: '🎮 與哥哥玩樂時間' },
-      { start: 1215, end: 1260, time: '20:15 - 21:00', roomName: '日向房 / 屋企',   label: '📖 溫書做功課・哥哥間中教導' },
+      { start: 1095, end: 1125, time: '18:15 - 18:45', roomName: '1F 廚房',         label: '🍽️ 食晚餐' },
+      { start: 1125, end: 1160, time: '18:45 - 19:20', roomName: '1F 廁所浴室',     label: '🫧 沖涼浸浴' },
+      { start: 1160, end: 1215, time: '19:20 - 20:15', roomName: '2F 哥哥房間',     label: '🎮 打機玩樂時間' },
+      { start: 1215, end: 1260, time: '20:15 - 21:00', roomName: '2F 日向房',       label: '📖 溫書做功課' },
       { start: 1260, end: 1380, time: '21:00 - 23:00', roomName: '1F 客廳',         label: '📺 睇電視・偶爾去便利店/公園' },
       { start: 1380, end: 1440, time: '23:00 - 24:00', roomName: '客廳 / 廚房',     label: '🌙 睇電視・50% 宵夜時段' }
     ];
     const WEEKEND_SCHEDULE_ITEMS = [
-      { start: 0,    end: 600,  time: '00:00 - 10:00', roomName: '各自房間',        label: '😴 假日瞓懶覺（10:00 起身）' },
+      { start: 0,    end: 600,  time: '00:00 - 10:00', roomName: '2F 日向房',       label: '😴 假日瞓懶覺（10:00 起身）' },
       { start: 600,  end: 620,  time: '10:00 - 10:20', roomName: '1F 浴室',         label: '🪥 起身刷牙洗臉' },
-      { start: 620,  end: 640,  time: '10:20 - 10:40', roomName: '1F 廚房',         label: '🍳 哥哥煮假日早餐' },
-      { start: 640,  end: 670,  time: '10:40 - 11:10', roomName: '1F 廚房',         label: '🍚 二人一齊食早餐' },
-      { start: 670,  end: 750,  time: '11:10 - 12:30', roomName: '屋企／街外',      label: '🌟 假日自由陪伴時間' },
-      { start: 750,  end: 780,  time: '12:30 - 13:00', roomName: '1F 廚房',         label: '🍳 哥哥煮假日午餐' },
-      { start: 780,  end: 815,  time: '13:00 - 13:35', roomName: '1F 廚房',         label: '🍱 二人一齊食午餐' },
-      { start: 815,  end: 1115, time: '13:35 - 18:35', roomName: '屋企／街外',      label: '🌟 假日自由陪伴（可去商場/公園）' },
-      { start: 1115, end: 1145, time: '18:35 - 19:05', roomName: '1F 廚房',         label: '🍳 哥哥煮假日晚餐' },
-      { start: 1145, end: 1185, time: '19:05 - 19:45', roomName: '1F 廚房',         label: '🍽️ 二人一齊食晚餐' },
+      { start: 620,  end: 640,  time: '10:20 - 10:40', roomName: '1F 客廳',         label: '🍵 客廳抖下等食早餐' },
+      { start: 640,  end: 670,  time: '10:40 - 11:10', roomName: '1F 廚房',         label: '🍚 食假日早餐' },
+      { start: 670,  end: 750,  time: '11:10 - 12:30', roomName: '屋企／街外',      label: '🌟 假日自由活動' },
+      { start: 750,  end: 780,  time: '12:30 - 13:00', roomName: '1F 客廳',         label: '📺 客廳睇電視等食午餐' },
+      { start: 780,  end: 815,  time: '13:00 - 13:35', roomName: '1F 廚房',         label: '🍱 食假日午餐' },
+      { start: 815,  end: 1115, time: '13:35 - 18:35', roomName: '屋企／街外',      label: '🌟 假日自由活動（可去商場/公園）' },
+      { start: 1115, end: 1145, time: '18:35 - 19:05', roomName: '1F 客廳',         label: '📺 客廳睇電視等食晚餐' },
+      { start: 1145, end: 1185, time: '19:05 - 19:45', roomName: '1F 廚房',         label: '🍽️ 食假日晚餐' },
       { start: 1185, end: 1295, time: '19:45 - 21:35', roomName: '屋企／街外',      label: '🌟 夜間自由活動' },
-      { start: 1295, end: 1330, time: '21:35 - 22:10', roomName: '1F 浴室',         label: '🫧 二人一齊浸浴' },
+      { start: 1295, end: 1330, time: '21:35 - 22:10', roomName: '1F 浴室',         label: '🫧 沖涼浸浴' },
       { start: 1330, end: 1380, time: '22:10 - 23:00', roomName: '1F 客廳',         label: '🌟 睡前自由活動' },
       { start: 1380, end: 1440, time: '23:00 - 24:00', roomName: '客廳 / 廚房',     label: '🌙 自由活動・宵夜時段（00:00 睡）' }
     ];
@@ -4557,10 +4556,9 @@ html, body {
     }
 
     const BRO_WEEKDAY_SCHEDULE_ITEMS = [
-      { start: 0,    end: 450,  time: '00:00 - 07:30', roomName: '2F 哥哥房',       label: '😴 熟睡中（07:30 起身）' },
-      { start: 450,  end: 470,  time: '07:30 - 07:50', roomName: '1F 廚房',         label: '🍳 早起煮早餐' },
-      { start: 470,  end: 480,  time: '07:50 - 08:00', roomName: '1F 浴室',         label: '🪥 刷牙洗臉' },
-      { start: 480,  end: 495,  time: '08:00 - 08:15', roomName: '1F 廚房',         label: '🍳 準備早餐擺枱' },
+      { start: 0,    end: 470,  time: '00:00 - 07:50', roomName: '2F 哥哥房',       label: '😴 熟睡中（07:50 起身）' },
+      { start: 470,  end: 475,  time: '07:50 - 07:55', roomName: '1F 浴室',         label: '🪥 刷牙洗臉（5分鐘）' },
+      { start: 475,  end: 495,  time: '07:55 - 08:15', roomName: '1F 廚房',         label: '🍳 煮早餐' },
       { start: 495,  end: 515,  time: '08:15 - 08:35', roomName: '1F 廚房',         label: '🍚 與翔陽一齊食早餐' },
       { start: 515,  end: 530,  time: '08:35 - 08:50', roomName: '街道→小巷→十字路', label: '🚶 陪翔陽行去十字路 (08:50 返工)' },
       { start: 530,  end: 750,  time: '08:50 - 12:30', roomName: '醫院藥房',        label: '💊 上午藥房工作' },
@@ -4734,7 +4732,7 @@ html, body {
     }
 
     const ACTIVITY_LABELS = {
-      sleep: '😴 熟睡中', waking: '🥱 剛被叫醒', brush: '🪥 刷牙洗臉', breakfast: '🍚 食早餐中',
+      sleep: '😴 熟睡中', waking: '🥱 起身賴床中', brush: '🪥 刷牙洗臉', breakfast: '🍚 食早餐中',
       street: '🚶 行路中', walking: '🚶 移動中', school_class: '📚 上堂中', lunch: '🍱 食午餐中', dinner: '🍽️ 食晚餐中',
       school_court: '🏐 社團練波', backyard: '🏐 後院練波', bath: '🫧 浸熱水浴',
       gaming: '🎮 打機休息中', homework: '📖 溫書做功課', asking_hw: '🙋‍♂️ 問哥哥功課',
@@ -5184,7 +5182,7 @@ html, body {
         return;
       }
 
-      if (pet.currentActivity === 'waking' && idleSec > 10) {
+      if (pet.currentActivity === 'waking' && pet.scheduleSlotKey !== 'wd_waking' && idleSec > 10) {
         pet.currentActivity = 'sleep';
         if (viewRoomId === pet.currentRoom) speakAndShow(char.dialogues.backToSleep[0]);
         updateHUD();
@@ -9450,7 +9448,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           const parsed = JSON.parse(raw);
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v142';
+          if (el) el.textContent = '☁️ 雲端已同步 · v143';
         } catch (e) {}
       };
       window.__cloudSave = () => {
@@ -9490,7 +9488,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v142';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v143';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
