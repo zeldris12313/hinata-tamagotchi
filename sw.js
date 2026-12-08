@@ -60,6 +60,21 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+
+  // Cache Tailwind CDN in ASSET_CACHE for instant zero-network-wait styling on iOS PWA reload
+  if (url.hostname === 'cdn.tailwindcss.com') {
+    event.respondWith(
+      caches.open(ASSET_CACHE).then(async (cache) => {
+        const cached = await cache.match(req);
+        if (cached) return cached;
+        const fresh = await fetch(req);
+        if (fresh && fresh.ok) cache.put(req, fresh.clone());
+        return fresh;
+      })
+    );
+    return;
+  }
+
   if (url.origin !== self.location.origin) return;
 
   if (url.pathname.includes('/assets/') || /\.(png|jpg|jpeg|webp|gif)$/i.test(url.pathname)) {
@@ -87,16 +102,38 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('.html')) {
+    const baseUrl = url.origin + url.pathname;
+    const isForceRefresh = url.searchParams.has('v');
+    if (isForceRefresh) {
+      event.respondWith(
+        fetch(req, { cache: 'no-store' })
+          .then((fresh) => {
+            if (fresh && fresh.ok) {
+              const copy = fresh.clone();
+              caches.open(HTML_CACHE).then((c) => c.put(baseUrl, copy));
+            }
+            return fresh;
+          })
+          .catch(() => caches.open(HTML_CACHE).then((c) => c.match(baseUrl)))
+      );
+      return;
+    }
+    // Stale-While-Revalidate: return cached HTML in <5ms (prevents iOS white flash on background reload) and update in background
     event.respondWith(
-      fetch(req, { cache: 'no-store' })
-        .then((fresh) => {
-          if (fresh && fresh.ok) {
-            const copy = fresh.clone();
-            caches.open(HTML_CACHE).then((c) => c.put(req, copy));
-          }
-          return fresh;
-        })
-        .catch(() => caches.match(req))
+      caches.open(HTML_CACHE).then(async (cache) => {
+        const cached = (await cache.match(baseUrl)) || (await cache.match(req));
+        const netPromise = fetch(baseUrl, { cache: 'no-store' })
+          .then((fresh) => {
+            if (fresh && fresh.ok) cache.put(baseUrl, fresh.clone());
+            return fresh;
+          })
+          .catch(() => null);
+        if (cached) {
+          event.waitUntil(netPromise);
+          return cached;
+        }
+        return (await netPromise) || cached;
+      })
     );
   }
 });
