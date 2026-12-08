@@ -1,16 +1,15 @@
 <!DOCTYPE html>
 <html lang="zh-HK">
 <head>
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta http-equiv="Pragma" content="no-cache" />
-  <meta http-equiv="Expires" content="0" />
   <meta charset="UTF-8" />
+  <style>html,body{background:#ffd8be !important;margin:0;}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <link rel="icon" type="image/png" href="./icon.png?v=69">
   <link rel="apple-touch-icon" href="./icon.png?v=69">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="theme-color" content="#ff7524">
-  <link rel="manifest" href="./manifest.json?v=121">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#ffd8be">
+  <link rel="manifest" href="./manifest.json?v=146">
   <title>Q版動漫電子雞｜日向翔陽生活養成記</title>
   <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
@@ -44,7 +43,7 @@ html, body {
       box-shadow: 0 24px 50px rgba(217, 72, 15, 0.35), inset 0 6px 14px rgba(255, 255, 255, 0.5), inset 0 -10px 20px rgba(124, 35, 0, 0.35);
       border: 5px solid #fff7f0;
     }
-    .hd-canvas { touch-action: none; }
+    .hd-canvas { touch-action: none; transform: translateZ(0); will-change: transform; }
     .ui-card { border: 2.5px solid #2d1e12; box-shadow: 0 4px 0 rgba(45, 30, 18, 0.85); }
     .dock-chip, .ctrl-pill { border: 2px solid #2d1e12; box-shadow: 0 3px 0 rgba(45, 30, 18, 0.85); touch-action: none; transition: transform 0.1s ease, opacity 0.15s ease; }
     .dock-chip:active, .ctrl-pill:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(45, 30, 18, 0.85); }
@@ -261,7 +260,7 @@ html, body {
 
     <!-- Footer -->
     <div class="mt-2.5 flex items-center justify-between text-[11px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v145</span>
+      <span id="save-status">💾 已自動儲存 · v147</span>
       
     </div>
 
@@ -384,6 +383,8 @@ html, body {
       portraitSchoolHappy: "./assets/portraitSchoolHappy.png?v=69",
       portraitPajama: "./assets/portraitPajama.png?v=69",
       portraitPajamaHappy: "./assets/portraitPajamaHappy.png?v=69",
+      portraitBath: "./assets/portraitBath.png?v=69",
+      portraitBathHappy: "./assets/portraitBathHappy.png?v=69",
       portraitSleepy: "./assets/portraitSleepy.jpg?v=69",
       bg_living: "./assets/bg_living.jpg?v=69",
       bg_room_hinata: "./assets/bg_room_hinata.jpg?v=69",
@@ -1945,7 +1946,7 @@ html, body {
       const m = info.totalMin;
       const today = getTodayStr();
       const promises = (state.msgLog && state.msgLog.date === today && state.msgLog.promises) ? state.msgLog.promises : {};
-      const skipDinner = (state.skipDinnerDate === today || promises.dinner === 'restaurant');
+      const skipDinner = (state.skipDinnerDate === today || promises.dinner === 'restaurant' || promises.dinner === 'done');
       if (!info.isWeekend) {
         if (m < 470)  return { key: 'br_sleep',      room: 'room_aniki', act: 'sleep',         px: 440, py: 365 };
         if (m < 475)  return { key: 'br_brush',      room: 'bath',       act: 'brush',         px: 200, py: 435 };
@@ -1966,12 +1967,19 @@ html, body {
         }
         if (m < 1050) return { key: 'br_sm_ret',     room: 'street',       act: 'street',        px: 375, py: 445 };
         if (m < 1055) return { key: 'br_hall_tidy',  room: 'hallway',    act: 'aniki_hall_tidy', px: 310, py: 440 };
-        if (m < 1095) return { key: 'br_cook_din',   room: 'kitchen',    act: 'cook_dinner',   px: 255, py: 435 };
+        if (m < 1095) {
+          if (skipDinner) return { key: 'br_pre_eatout', room: 'living', act: 'tea', px: 360, py: 440, broFree: true };
+          return { key: 'br_cook_din', room: 'kitchen', act: 'cook_dinner', px: 255, py: 435 };
+        }
         if (m < 1125) {
+          if (promises.dinner === 'restaurant' || promises.dinner === 'done') return { key: 'br_rest_dinner', room: 'restaurant', act: 'restaurant', px: 370, py: 440 };
           if (skipDinner) return { key: 'br_bath_early', room: 'bath', act: 'bath', px: 475, py: 332 };
           return { key: 'br_dinner', room: 'kitchen', act: 'dinner', px: 505, py: 440 };
         }
-        if (m < 1135) return { key: 'br_wash_din',   room: 'kitchen',    act: 'washing_dishes',px: 280, py: 400 };
+        if (m < 1135) {
+          if (skipDinner) return { key: 'br_bath', room: 'bath', act: 'bath', px: 475, py: 332 };
+          return { key: 'br_wash_din', room: 'kitchen', act: 'washing_dishes', px: 280, py: 400 };
+        }
         if (m < 1160) return { key: 'br_bath',       room: 'bath',       act: 'bath',          px: 475, py: 332 };
         if (m < 1215) {
           if (promises.play_mode === 'study' || promises.play_mode === 'done') return { key: 'br_study_promise', room: 'room_hinata', act: 'tutoring', px: 255, py: 430 };
@@ -4303,7 +4311,7 @@ html, body {
     }
     function saveState() {
       state.savedAt = Date.now();
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); document.getElementById('save-status').textContent = '💾 已自動儲存 · v145'; if (window.__cloudSave) window.__cloudSave(); } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); document.getElementById('save-status').textContent = '💾 已自動儲存 · v147'; if (window.__cloudSave) window.__cloudSave(); } catch (e) {}
     }
 
     // =========================================================================
@@ -4780,6 +4788,13 @@ html, body {
         const isCurrent = mins >= item.start && mins < item.end;
         let rName = item.roomName, rLabel = item.label, promiseTag = item.isDateSlot ? '<span class="whitespace-nowrap px-1.5 py-0.5 rounded bg-rose-500 text-white text-[9px] font-black">❤️ 約會優先</span>' : '';
         if (!isWeekend) {
+          const ateOutWd = (promises.dinner === 'restaurant' || promises.dinner === 'done' || state.skipDinnerDate === todayS);
+          if (isBroTab && item.start === 1055 && ateOutWd) {
+            rName = '1F 客廳'; rLabel = '🍵 外出食晚餐免煮飯（休息準備出門）';
+          }
+          if (isBroTab && item.start === 1125 && ateOutWd) {
+            rName = '1F 浴室'; rLabel = '🫧 外出食完免收拾・直接一齊沖涼浸浴';
+          }
           if (item.start === 1095 && (promises.dinner === 'restaurant' || promises.dinner === 'done')) {
             rName = '家庭餐廳'; rLabel = '🍽️ 已約定：去家庭餐廳食大餐！';
             promiseTag = '<span class="whitespace-nowrap px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[9px] font-black">🌟 今晚會去</span>';
@@ -9229,7 +9244,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       if (isZoomed) {
         const pZ = ensurePetState(state.activeCharId);
         const oZ = OUTFITS[pZ.outfitIdx || 0] || OUTFITS[0];
-        ensureAsset(oZ.portraitKey); ensureAsset(oZ.happyKey); ensureAsset('portraitSleepy');
+        ensureAsset(oZ.portraitKey); ensureAsset(oZ.happyKey); ensureAsset('portraitBath'); ensureAsset('portraitBathHappy'); ensureAsset('portraitSleepy');
       }
       playSFX('pat'); updateHUD();
     });
@@ -9854,7 +9869,15 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       }
     }
     setInterval(catchUpElapsedStats, 3000);
-    const _onResumeNow = () => { catchUpElapsedStats(); if (typeof checkBreakfastLowAlert === 'function') checkBreakfastLowAlert(); if (typeof renderSingleFrame === 'function') renderSingleFrame(); };
+    const _onResumeNow = () => {
+      catchUpElapsedStats();
+      if (typeof checkBreakfastLowAlert === 'function') checkBreakfastLowAlert();
+      if (typeof renderSingleFrame === 'function') {
+        renderSingleFrame();
+        requestAnimationFrame(() => { try { renderSingleFrame(); } catch(_) {} });
+        setTimeout(() => { try { renderSingleFrame(); } catch(_) {} }, 120);
+      }
+    };
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') _onResumeNow(); });
     window.addEventListener('pageshow', _onResumeNow);
     window.addEventListener('focus', _onResumeNow);
@@ -9925,7 +9948,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           const parsed = JSON.parse(raw);
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v145';
+          if (el) el.textContent = '☁️ 雲端已同步 · v147';
         } catch (e) {}
       };
       window.__cloudSave = () => {
@@ -9969,7 +9992,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v145';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v147';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
