@@ -153,6 +153,7 @@ html, body {
 
         <!-- Visible Room Buttons: Kitchen Fridge / Toilet Cabinet / Bath Supplies -->
         <button id="btn-kitchen-fridge" type="button" style="left:16%;top:62%;transform:translate(-50%,-50%)" class="hidden absolute px-2 py-1 rounded-xl bg-cyan-100/95 hover:bg-cyan-200 border-2 border-[#2d1e12] text-[10px] font-black shadow z-[15]">🧊 雪櫃</button>
+        <button id="btn-kitchen-pantry" type="button" style="left:38%;top:65%;transform:translate(-50%,-50%)" class="hidden absolute px-2 py-1 rounded-xl bg-amber-100/95 hover:bg-amber-200 border-2 border-[#2d1e12] text-[10px] font-black shadow z-[15]">🥫 儲物櫃</button>
         <button id="btn-toilet-cabinet" type="button" class="hidden absolute top-10 right-2.5 px-2 py-1 rounded-xl bg-rose-100/95 hover:bg-rose-200 border-2 border-[#2d1e12] text-[10px] font-black shadow z-[15]">🧻 廁櫃</button>
         <button id="btn-bath-supplies" type="button" style="left:24%;top:66%;transform:translate(-50%,-50%)" class="hidden absolute px-2 py-1 rounded-xl bg-purple-100/95 hover:bg-purple-200 border-2 border-[#2d1e12] text-[10px] font-black shadow z-[15]">🧴 沐浴用品</button>
         <button id="btn-2f-to-1f" type="button" style="left:62%;top:44%;transform:translate(-50%,-50%)" class="hidden absolute px-2.5 py-1 rounded-xl bg-amber-100/95 hover:bg-amber-200 border-2 border-[#2d1e12] text-[10px] font-black shadow-md z-[15]">🪜 1F 玄關</button>
@@ -222,21 +223,22 @@ html, body {
     </div>
 
     <!-- Quick Controls -->
-    <div class="mt-1.5 grid grid-cols-3 gap-1.5">
-      <button id="btn-zoom" type="button" class="ctrl-pill bg-white hover:bg-orange-50 rounded-xl py-1 px-2 text-[11px] font-black flex items-center justify-center gap-1">
-        <span id="zoom-icon">🔍</span><span id="zoom-label">放大特寫</span>
+    <div class="mt-1.5 grid grid-cols-5 gap-1">
+      <button id="btn-zoom" type="button" class="ctrl-pill bg-white hover:bg-orange-50 rounded-xl py-1 px-1 text-[10px] font-black flex items-center justify-center gap-0.5 whitespace-nowrap">
+        <span id="zoom-icon">🔍</span><span id="zoom-label">特寫</span>
       </button>
-      <button id="btn-outfit" type="button" class="ctrl-pill bg-white hover:bg-orange-50 rounded-xl py-1 px-2 text-[11px] font-black flex items-center justify-center gap-1">
-        <span>👕</span><span id="outfit-name">烏野隊服</span>
+      <button id="btn-outfit" type="button" class="ctrl-pill bg-white hover:bg-orange-50 rounded-xl py-1 px-1 text-[10px] font-black flex items-center justify-center gap-0.5 truncate">
+        <span>👕</span><span id="outfit-name" class="truncate">隊服</span>
       </button>
-      <div class="grid grid-cols-2 gap-1">
-        <button id="btn-find-pet" type="button" class="ctrl-pill bg-amber-100 hover:bg-amber-200 rounded-xl py-1 px-1 text-[10px] font-black flex items-center justify-center gap-0.5">
-          <span>🧭</span><span>搵翔陽</span>
-        </button>
-        <button id="btn-find-bro" type="button" class="ctrl-pill bg-sky-100 hover:bg-sky-200 rounded-xl py-1 px-1 text-[10px] font-black flex items-center justify-center gap-0.5">
-          <span>🧭</span><span>搵哥哥</span>
-        </button>
-      </div>
+      <button id="btn-quick-map" type="button" class="ctrl-pill bg-emerald-100 hover:bg-emerald-200 rounded-xl py-1 px-1 text-[10px] font-black flex items-center justify-center gap-0.5 whitespace-nowrap">
+        <span>🗺️</span><span>地圖</span>
+      </button>
+      <button id="btn-find-pet" type="button" class="ctrl-pill bg-amber-100 hover:bg-amber-200 rounded-xl py-1 px-1 text-[10px] font-black flex items-center justify-center gap-0.5 whitespace-nowrap">
+        <span>🧭</span><span>搵翔陽</span>
+      </button>
+      <button id="btn-find-bro" type="button" class="ctrl-pill bg-sky-100 hover:bg-sky-200 rounded-xl py-1 px-1 text-[10px] font-black flex items-center justify-center gap-0.5 whitespace-nowrap">
+        <span>🧭</span><span>搵哥哥</span>
+      </button>
     </div>
 
     <!-- Bottom Interactive Dock -->
@@ -259,7 +261,7 @@ html, body {
 
     <!-- Footer -->
     <div class="mt-2.5 flex items-center justify-between text-[11px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v144</span>
+      <span id="save-status">💾 已自動儲存 · v145</span>
       
     </div>
 
@@ -1133,7 +1135,7 @@ html, body {
         petWindowMins: 60,
         petMaxMood: 20,
         dailyExpCap: 100,
-        feedMaxPer8h: 3,
+        feedMaxPer8h: 3, fridgeDrinkProb: 50, fridgeDrinkHungerMax: 50, fridgeDrinkMaxPerDay: 2, mealCanProb: 45, autoSnackThreshold: 30, breakfastLowThreshold: 2, detentionMins: 10,
         bladderAutoThreshold: 70,
         bladderCryThreshold: 90,
         givePocketCoins: 30,
@@ -1145,7 +1147,11 @@ html, body {
       autoEvents: { toilet: { prob: 10, maxPerDay: 0 }, konbiniAsk: { prob: 20, maxPerDay: 1 }, parkAsk: { prob: 15, maxPerDay: 1 }, backyardAsk: { prob: 13, maxPerDay: 0, mins: 15 }, freeRoam: { prob: 50, mins: 1 }, schoolMail: { prob: 5, maxPerDay: 1 }, snackBuy: { prob: 20, maxPerDay: 2 }, snackEat: { prob: 35 }, dateInvite: { prob: 20 }, dateAccept: { prob: 90 }, sneakEat: { prob: 14, caughtProb: 42 }, cleanReward: { prob: 14 } }, broSoloMode: false,
       cart: {},
       supplies: { tpSheets: 180, shampooUses: 90, bodywashUses: 90 },
-      supplyCfg: { tpSheetsPerRoll: 180, tpUseSheets: 3, bathUsesPerBottle: 90, bathUsePerPerson: 3 },
+      pantry: { sm_spam: 2, sm_ham: 2, riceScoops: 200 },
+      dailyMeals: {},
+      afterworkSmPaidDate: null,
+      afterworkSmWalkDate: null,
+      supplyCfg: { tpSheetsPerRoll: 180, tpUseSheets: 3, bathUsesPerBottle: 90, bathUsePerPerson: 3, riceScoopsPerBag: 200, riceScoopsPerMeal: 2 },
       supermarketAccompanyProb: 90,
       supperProb: 50,
       supperSiumaiProb: 50,
@@ -1610,6 +1616,12 @@ html, body {
           if (schedMealChk && schedMealChk.act === 'breakfast' && typeof consumeDailyBreakfastFromFridge === 'function') {
             consumeDailyBreakfastFromFridge(evalToday, false);
           }
+          if (evalInfo && !evalInfo.isWeekend && evalInfo.totalMin >= 1030 && evalInfo.totalMin < 1095 && state.afterworkSmPaidDate !== evalToday && typeof runAfterworkSupermarketAutoCheckout === 'function') {
+            runAfterworkSupermarketAutoCheckout(evalToday, false);
+          }
+          if (schedMealChk && ((evalInfo && evalInfo.isWeekend && schedMealChk.act === 'lunch') || schedMealChk.act === 'dinner') && typeof prepareHomeMealFromKitchen === 'function') {
+            prepareHomeMealFromKitchen(evalToday, schedMealChk.act, false);
+          }
           if (schedMealChk && schedMealChk.act === 'bath' && pet.lastBathDeductKey !== (evalToday + '_' + schedMealChk.key)) {
             const supB = state.supplies || {};
             const scfgB = state.supplyCfg || { bathUsePerPerson: 3 };
@@ -1625,10 +1637,14 @@ html, body {
             const trigProb = ((evalInfo.isWeekend ? state.weSupperProb : state.supperProb) ?? 50) / 100;
             if (Math.random() < trigProb && state.fridge) {
               const sProb = ((evalInfo.isWeekend ? state.weSupperSiumaiProb : state.supperSiumaiProb) ?? 50) / 100;
-              let pickId = Math.random() < sProb ? 'sm_siumai' : 'sm_fishball';
-              if ((state.fridge[pickId] || 0) <= 0) {
-                const altId = pickId === 'sm_siumai' ? 'sm_fishball' : 'sm_siumai';
-                pickId = (state.fridge[altId] || 0) > 0 ? altId : null;
+              const supCands = ['sm_siumai', 'sm_fishball', 'sm_skewer'].filter(id => (state.fridge[id] || 0) > 0);
+              let pickId = null;
+              if (supCands.length > 0) {
+                if (supCands.includes('sm_siumai') && Math.random() < sProb) pickId = 'sm_siumai';
+                else {
+                  const others = supCands.filter(id => id !== 'sm_siumai');
+                  pickId = others.length ? others[Math.floor(Math.random() * others.length)] : supCands[0];
+                }
               }
               if (pickId) {
                 state.fridge[pickId] -= 1;
@@ -1639,7 +1655,7 @@ html, body {
                 pet.energy = Math.min(100, pet.energy + (icS.energy ?? 15));
                 pet.mood = Math.min(100, pet.mood + (sbS.mood ?? 10));
                 pet.bladder = Math.min(100, (pet.bladder || 0) + (sbS.bladder ?? 10));
-                const sNm = pickId === 'sm_siumai' ? '🥟 雪藏燒賣' : '🍢 雪藏魚蛋';
+                const sNm = pickId === 'sm_siumai' ? '🥟 雪藏燒賣' : (pickId === 'sm_skewer' ? '🍡 串燒' : '🍢 雪藏魚蛋');
                 recordStatLog(pet, 'hunger', `🌙 宵夜 (${sNm})`, h0, pet.hunger);
                 recordStatLog(pet, 'energy', `🌙 宵夜 (${sNm})`, e0, pet.energy);
                 recordStatLog(pet, 'mood',   `🌙 宵夜 (${sNm})`, m0, pet.mood);
@@ -1888,10 +1904,13 @@ html, body {
         if (m < 975)  return { key: 'wd_club1',  room: 'school_court', act: 'school_court', outfit: 0, px: 300, py: 435, label: '放學練波' };
         if (m < 990)  return { key: 'wd_water',  room: 'school_water', act: 'water_break',  outfit: 0, px: 390, py: 445, label: '練波飲水休息' };
         if (m < 1020) return { key: 'wd_club2',  room: 'school_court', act: 'school_court', outfit: 0, px: 300, py: 435, label: '放學練波' };
-        if (m < 1025) return { key: 'wd_meet_cr', room: 'street_cross', act: 'street',      outfit: 1, px: 265, py: 445, label: '放學行去十字路口會合' };
-        if (m < 1033) return { key: 'wd_hw_cr',   room: 'street_cross', act: 'street',      outfit: 1, px: 265, py: 445, label: '十字路口會合哥哥' };
-        if (m < 1041) return { key: 'wd_hw_ln',   room: 'street_lane',  act: 'street',      outfit: 1, px: 270, py: 445, label: '同哥哥行小巷返屋企' };
-        if (m < 1050) return { key: 'wd_hw_st',   room: 'street',       act: 'street',      outfit: 1, px: 270, py: 445, label: '行經室外街道就到家' };
+        if (m < 1025) return { key: 'wd_meet_cr', room: 'street_cross', act: 'street',      outfit: 1, px: 265, py: 445, label: '17:05 十字路口會合哥哥' };
+        if (m < 1030) return { key: 'wd_sm_go',   room: 'street2',      act: 'street',      outfit: 1, px: 265, py: 445, label: '同哥哥行去超級市場' };
+        if (m < 1045) {
+          if (state.afterworkSmPaidDate === today) return { key: 'wd_sm_early', room: 'street_lane', act: 'street', outfit: 1, px: 270, py: 445, label: '買完超市提早行返屋企' };
+          return { key: 'wd_sm_shop', room: 'supermarket', act: 'supermarket', outfit: 1, px: 240, py: 445, label: '放工同哥哥逛超市買餸' };
+        }
+        if (m < 1050) return { key: 'wd_sm_ret',  room: 'street',       act: 'street',      outfit: 1, px: 270, py: 445, label: '買完超市慢慢行返屋企' };
         if (m < 1095) return { key: 'wd_home_seq', room: 'hallway',   act: 'hallway',      outfit: 1, px: 215, py: 440, label: '返屋企放書包休息', isHomeSeq: true };
         if (m < 1125) {
           if (promises.dinner === 'restaurant' || promises.dinner === 'done') return { key: 'wd_rest_dinner', room: 'restaurant', act: 'restaurant', outfit: 0, px: 290, py: 440, label: '家庭餐廳食大餐' };
@@ -1940,9 +1959,12 @@ html, body {
         if (m < 795)  return { key: 'br_canteen',    room: 'canteen',    act: 'canteen_lunch', px: 300, py: 440 };
         if (m < 1020) return { key: 'br_work2',      room: 'pharmacy',   act: 'pharmacy_work', px: 360, py: 440 };
         if (m < 1025) return { key: 'br_meet_cr',    room: 'street_cross', act: 'street',        px: 375, py: 445 };
-        if (m < 1033) return { key: 'br_hw_cr',      room: 'street_cross', act: 'street',        px: 375, py: 445 };
-        if (m < 1041) return { key: 'br_hw_ln',      room: 'street_lane',  act: 'street',        px: 375, py: 445 };
-        if (m < 1050) return { key: 'br_hw_st',      room: 'street',       act: 'street',        px: 375, py: 445 };
+        if (m < 1030) return { key: 'br_sm_go',      room: 'street2',      act: 'street',        px: 375, py: 445 };
+        if (m < 1045) {
+          if (state.afterworkSmPaidDate === today) return { key: 'br_sm_early', room: 'street_lane', act: 'street', px: 375, py: 445 };
+          return { key: 'br_sm_shop', room: 'supermarket', act: 'supermarket', px: 340, py: 445 };
+        }
+        if (m < 1050) return { key: 'br_sm_ret',     room: 'street',       act: 'street',        px: 375, py: 445 };
         if (m < 1055) return { key: 'br_hall_tidy',  room: 'hallway',    act: 'aniki_hall_tidy', px: 310, py: 440 };
         if (m < 1095) return { key: 'br_cook_din',   room: 'kitchen',    act: 'cook_dinner',   px: 255, py: 435 };
         if (m < 1125) {
@@ -3429,6 +3451,37 @@ html, body {
         if (!hadBf) saveState();
       }
 
+      // 3b3. Home lunch (weekend) / dinner (daily) menu cooking & ingredient/rice deduction
+      if (((info.isWeekend && sched.act === 'lunch') || sched.act === 'dinner') && typeof prepareHomeMealFromKitchen === 'function') {
+        const mKey = `${getTodayStr()}_${sched.act}`;
+        const hadM = Boolean(state.dailyMeals && state.dailyMeals[mKey]);
+        const mealRes = prepareHomeMealFromKitchen(getTodayStr(), sched.act, animateTransition && !hadM);
+        if (!hadM && mealRes) saveState();
+      }
+
+      // 3b4. Weekday 17:05-17:30 After-work Supermarket smooth walk & 17:25 forced checkout
+      if (!info.isWeekend && info.totalMin >= 1025 && info.totalMin < 1050 && !pet.fainted && !pet.recoverStage && !pet.toiletState) {
+        const tdSm = getTodayStr();
+        if (info.totalMin < 1045 && state.afterworkSmPaidDate !== tdSm) {
+          if (!duoWalk && !broWalk && pet.currentRoom !== 'supermarket') {
+            if (state.afterworkSmWalkDate !== tdSm) {
+              state.afterworkSmWalkDate = tdSm;
+              startDuoJourney('supermarket', 'supermarket', '「17:05 會合哥哥！一齊慢慢行去超級市場買餸啦～🛒✨」', null, () => { updateHUD(); saveState(); });
+              saveState();
+            } else if (info.totalMin >= 1030 && !transitionState) {
+              startDuoJourney('supermarket', 'supermarket', null, null, () => { updateHUD(); });
+            }
+          }
+        } else if (info.totalMin >= 1045 && state.afterworkSmPaidDate !== tdSm) {
+          if (typeof runAfterworkSupermarketAutoCheckout === 'function') {
+            runAfterworkSupermarketAutoCheckout(tdSm, true);
+          }
+          if (!duoWalk && !broWalk) {
+            startDuoJourney('street', 'street', '「17:25 自動結算完成！買齊食材慢慢行返屋企（17:30 到家）！🛒🏠」', null, () => { updateHUD(); saveState(); });
+          }
+        }
+      }
+
       // 3c. Bath supplies check & deduction (shampoo / bodywash)
       const sup = state.supplies || { tpSheets: 180, shampooUses: 90, bodywashUses: 90 };
       const scfg = state.supplyCfg || { tpSheetsPerRoll: 180, tpUseSheets: 3, bathUsesPerBottle: 90, bathUsePerPerson: 3 };
@@ -3505,20 +3558,23 @@ html, body {
           }
           if (ss.stage === 'bro_asking' && Date.now() >= ss.until) {
             const sProb = ((info.isWeekend ? state.weSupperSiumaiProb : state.supperSiumaiProb) ?? 50) / 100;
-            let pickId = Math.random() < sProb ? 'sm_siumai' : 'sm_fishball';
-            if ((state.fridge[pickId] || 0) <= 0) {
-              const altId = pickId === 'sm_siumai' ? 'sm_fishball' : 'sm_siumai';
-              if ((state.fridge[altId] || 0) > 0) pickId = altId;
-              else pickId = null;
+            const supCands = ['sm_siumai', 'sm_fishball', 'sm_skewer'].filter(id => (state.fridge[id] || 0) > 0);
+            let pickId = null;
+            if (supCands.length > 0) {
+              if (supCands.includes('sm_siumai') && Math.random() < sProb) pickId = 'sm_siumai';
+              else {
+                const others = supCands.filter(id => id !== 'sm_siumai');
+                pickId = others.length ? others[Math.floor(Math.random() * others.length)] : supCands[0];
+              }
             }
             if (!pickId) {
               state.supperState = null;
-              speakAndShow('「雪櫃上層冰格冇雪藏燒賣同魚蛋喇…聽日再去超市買啦 😢」');
+              speakAndShow('「雪櫃上層冰格冇燒賣、魚蛋同串燒喇…聽日再去超市買啦 😢」');
               startDuoJourney('living', 'tv', '「冇宵夜食住，返客廳休息啦～🏠」', null, () => { syncScheduleActivity(pet, false); });
             } else {
               state.fridge[pickId] -= 1;
               ss.pickId = pickId;
-              ss.pickName = pickId === 'sm_siumai' ? '🥟 雪藏燒賣' : '🍢 雪藏魚蛋';
+              ss.pickName = pickId === 'sm_siumai' ? '🥟 雪藏燒賣' : (pickId === 'sm_skewer' ? '🍡 串燒' : '🍢 雪藏魚蛋');
               ss.stage = 'cooking';
               ss.until = Date.now() + 210000; // 3m 30s
               bro.currentRoom = 'kitchen'; bro.currentActivity = 'supper_cook'; bro.tx = 265; bro.ty = 400;
@@ -3885,45 +3941,38 @@ html, body {
         }
       }
 
-      // 6a-2. Hinata Fridge Self-Service (hunger <= 50 in 17:30 living15m / 21:00 TV / Weekend 12:00-01:30)
+      // 6a-2. Hinata Fridge Self-Service (DRINKS ONLY: sm_apple_juice / sm_soda / sm_tea; configurable prob, hunger threshold & daily limit)
       const frMap = state.fridge || {};
-      const lowerSm = SUPERMARKET_ITEMS.filter(it => it.tier === 'lower' && (frMap[it.id] || 0) > 0);
-      const lowerLegacy = SHOP_ITEMS.filter(it => !['siumai','fishball'].includes(it.id) && (frMap[it.id] || 0) > 0);
-      const frKeys = [...lowerSm, ...lowerLegacy];
+      const lowerSm = SUPERMARKET_ITEMS.filter(it => it.tier === 'lower' && it.isDrink && (frMap[it.id] || 0) > 0);
+      const frKeys = [...lowerSm];
       if (pet.fridgeStage === 'choosing') {
         if (Date.now() >= (pet.fridgeUntil || 0)) {
           pet.fridgeStage = null;
           if (frKeys.length > 0) {
             const pickIt = frKeys[Math.floor(Math.random() * frKeys.length)];
             frMap[pickIt.id] -= 1;
-            let addH = 3, addE = 3, addM = 0;
-            if (pickIt.dept) {
-              const icfg = getSmItemCfg(pickIt.id);
-              addH = icfg.hunger; addE = icfg.energy;
-            } else {
-              const sr = (state.balance && state.balance.shopRate) || { hunger: 3, energy: 3, mood: 0 };
-              addH = pickIt.cost * (sr.hunger ?? 3); addE = pickIt.cost * (sr.energy ?? 3); addM = pickIt.cost * (sr.mood ?? 0);
-            }
+            const icfg = getSmItemCfg(pickIt.id);
+            const addH = icfg.hunger, addE = icfg.energy, addM = 0;
             const fh0=pet.hunger, fe0=pet.energy, fm0=pet.mood;
             pet.hunger = Math.min(100, pet.hunger + addH);
             pet.energy = Math.min(100, pet.energy + addE);
             pet.mood   = Math.min(100, pet.mood   + addM);
-            recordStatLog(pet,'hunger',`🧊 雪櫃 ${pickIt.name}`,fh0,pet.hunger);
-            recordStatLog(pet,'energy',`🧊 雪櫃 ${pickIt.name}`,fe0,pet.energy);
-            recordStatLog(pet,'mood',`🧊 雪櫃 ${pickIt.name}`,fm0,pet.mood);
-            addBladderFromConsume(pet, ['juice','tea_soda','sm_apple_juice','sm_soda','sm_tea'].includes(pickIt.id));
+            recordStatLog(pet,'hunger',`🧊 雪櫃飲品 ${pickIt.name}`,fh0,pet.hunger);
+            recordStatLog(pet,'energy',`🧊 雪櫃飲品 ${pickIt.name}`,fe0,pet.energy);
+            recordStatLog(pet,'mood',`🧊 雪櫃飲品 ${pickIt.name}`,fm0,pet.mood);
+            addBladderFromConsume(pet, true);
             pet.fridgeWaitingEmpty = false;
             pet.currentRoom = 'living'; pet.currentActivity = 'tea'; targetX = 280; targetY = 440;
             if (viewRoomId === 'kitchen' || viewRoomId === 'living') {
               viewRoomId = 'living';
-              speakAndShow(`「喺雪櫃下層揀咗 ${pickIt.emoji}${pickIt.name} 返客廳食！好味！（飽食+${addH}% 精力+${addE}%）😋」`);
+              speakAndShow(`「喺雪櫃下層攞咗 ${pickIt.emoji}${pickIt.name} 返客廳飲！好爽！（飽食+${addH}% 精力+${addE}%）😋」`);
             }
           } else {
             pet.fridgeWaitingEmpty = true;
             pet.currentRoom = 'living'; pet.currentActivity = 'tea'; targetX = 280; targetY = 440;
             if (viewRoomId === 'kitchen' || viewRoomId === 'living') {
               viewRoomId = 'living';
-              speakAndShow('「雪櫃入面全部都係 0 冇嘢食喇…😢」');
+              speakAndShow('「雪櫃入面啲飲品已經飲晒喇…😢」');
             }
           }
           updateHUD(); saveState();
@@ -3932,17 +3981,23 @@ html, body {
       }
 
       const tdF = getTodayStr();
-      const canFridge17 = (!info.isWeekend && pet.homeSeqStage === 'living15m' && pet.fridge17Date !== tdF);
-      const canFridge21 = (!info.isWeekend && info.totalMin >= 1260 && info.totalMin < 1440 && pet.fridge21Date !== tdF);
-      const canFridgeWe = (info.isWeekend && (info.totalMin >= 720 || info.totalMin < 90) && ((pet.fridgeWeDate !== tdF ? 0 : (pet.fridgeWeCount || 0)) < 2));
-      if (!['breakfast','lunch','dinner','bath','brush','sleep'].includes(sched.act) && !['breakfast','lunch','dinner','bath','brush','sleep'].includes(pet.currentActivity) && !pet.fridgeWaitingEmpty && pet.hunger <= 50 && (canFridge17 || canFridge21 || canFridgeWe) && ['living', 'kitchen', 'room_hinata', 'room_aniki'].includes(pet.currentRoom)) {
-        if (canFridge17) pet.fridge17Date = tdF;
-        else if (canFridge21) pet.fridge21Date = tdF;
-        else { if (pet.fridgeWeDate !== tdF) { pet.fridgeWeDate = tdF; pet.fridgeWeCount = 0; } pet.fridgeWeCount += 1; }
-        pet.fridgeStage = 'choosing';
-        pet.fridgeUntil = Date.now() + 30000;
-        pet.currentRoom = 'kitchen'; pet.currentActivity = 'fridge'; targetX = 145; targetY = 440;
-        if (viewRoomId === 'living' || viewRoomId === 'kitchen') { viewRoomId = 'kitchen'; speakAndShow('「有啲肚餓…去雪櫃睇下有咩食先！（揀緊食物 30 秒）🧊」'); }
+      const fProb = (state.balance && state.balance.fridgeDrinkProb !== undefined) ? state.balance.fridgeDrinkProb : 50;
+      const fHungMax = (state.balance && state.balance.fridgeDrinkHungerMax !== undefined) ? state.balance.fridgeDrinkHungerMax : 50;
+      const fMaxDay = (state.balance && state.balance.fridgeDrinkMaxPerDay !== undefined) ? state.balance.fridgeDrinkMaxPerDay : 2;
+      const fUsedToday = (pet.fridgeDrinkDate === tdF) ? (pet.fridgeDrinkCount || 0) : 0;
+      const canFridgeSlot = (!info.isWeekend && (pet.homeSeqStage === 'living15m' || (info.totalMin >= 1260 && info.totalMin < 1440))) || (info.isWeekend && (info.totalMin >= 720 || info.totalMin < 90));
+      if (!['breakfast','lunch','dinner','bath','brush','sleep'].includes(sched.act) && !['breakfast','lunch','dinner','bath','brush','sleep'].includes(pet.currentActivity) && !pet.fridgeWaitingEmpty && pet.hunger <= fHungMax && fMaxDay > 0 && fUsedToday < fMaxDay && canFridgeSlot && ['living', 'kitchen', 'room_hinata', 'room_aniki'].includes(pet.currentRoom)) {
+        if (!window.__lastFridgeRollAt || (Date.now() - window.__lastFridgeRollAt > 120000)) {
+          window.__lastFridgeRollAt = Date.now();
+          if (Math.random() < (fProb / 100)) {
+            if (pet.fridgeDrinkDate !== tdF) { pet.fridgeDrinkDate = tdF; pet.fridgeDrinkCount = 0; }
+            pet.fridgeDrinkCount += 1;
+            pet.fridgeStage = 'choosing';
+            pet.fridgeUntil = Date.now() + 30000;
+            pet.currentRoom = 'kitchen'; pet.currentActivity = 'fridge'; targetX = 145; targetY = 440;
+            if (viewRoomId === 'living' || viewRoomId === 'kitchen') { viewRoomId = 'kitchen'; speakAndShow('「有啲口渴肚餓…去雪櫃睇下有咩飲品先！（揀緊飲品 30 秒）🧊」'); }
+          }
+        }
       }
 
       // 6a-3. Street 17:00-17:30 walk home vending machine interaction (pause 15s to buy then resume walking)
@@ -4016,9 +4071,10 @@ html, body {
         }
       }
 
-      // Auto-eat held snack when < 30% (NEVER during sleep, waking, brush, bath, meals, toilet, class, or detention!)
+      // Auto-eat held snack when < threshold (NEVER during sleep, waking, brush, bath, meals, toilet, class, or detention!)
+      const autoSnkThr = (state.balance && state.balance.autoSnackThreshold !== undefined) ? state.balance.autoSnackThreshold : 30;
       const NO_AUTO_SNACK_ACTS = ['sleep', 'waking', 'brush', 'bath', 'breakfast', 'lunch', 'dinner', 'toilet_use', 'toilet_wash', 'toilet_urinal', 'toilet_wait', 'school_class', 'detention'];
-      if (!sched.isRecess && !NO_AUTO_SNACK_ACTS.includes(pet.currentActivity) && !NO_AUTO_SNACK_ACTS.includes(sched.act) && (pet.hunger < 30 || pet.energy < 30)) {
+      if (!sched.isRecess && !NO_AUTO_SNACK_ACTS.includes(pet.currentActivity) && !NO_AUTO_SNACK_ACTS.includes(sched.act) && (pet.hunger < autoSnkThr || pet.energy < autoSnkThr)) {
         tryEatOwnedSnack('「好餓／好攰呀！即刻食返自己身上嘅 {item} 補返 +{val}% 飽食同精力！😋」');
       }
 
@@ -4083,12 +4139,13 @@ html, body {
         const aeSnk = (state.autoEvents && state.autoEvents.sneakEat) || { prob: 14, caughtProb: 42 };
         if (hasAny && Math.random() < ((aeSnk.prob ?? 14) / 100)) {
           if (Math.random() < ((aeSnk.caughtProb ?? 42) / 100)) {
-            pet.detentionUntil = Date.now() + 10 * 60 * 1000;
+            const detM = (state.balance && state.balance.detentionMins !== undefined) ? state.balance.detentionMins : 10;
+            pet.detentionUntil = Date.now() + detM * 60 * 1000;
             pet.currentRoom = 'school_hall'; pet.currentActivity = 'detention';
             targetX = 260; targetY = 440;
             viewRoomId = 'school_hall';
-            speakAndShow('「慘啦！！上堂偷食小食畀老師發現，要罰企走廊 10 分鐘呀！！😳💦」');
-            showToast('上堂偷食被老師發現，罰企走廊 10 分鐘！');
+            speakAndShow(`「慘啦！！上堂偷食小食畀老師發現，要罰企走廊 ${detM} 分鐘呀！！😳💦」`);
+            showToast(`上堂偷食被老師發現，罰企走廊 ${detM} 分鐘！`);
           } else {
             tryEatOwnedSnack('「（細聲）趁老師轉身寫黑板偷偷食咗 {item}…補返 +{val}%！🤫」');
           }
@@ -4246,7 +4303,7 @@ html, body {
     }
     function saveState() {
       state.savedAt = Date.now();
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); document.getElementById('save-status').textContent = '💾 已自動儲存 · v144'; if (window.__cloudSave) window.__cloudSave(); } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); document.getElementById('save-status').textContent = '💾 已自動儲存 · v145'; if (window.__cloudSave) window.__cloudSave(); } catch (e) {}
     }
 
     // =========================================================================
@@ -4465,7 +4522,7 @@ html, body {
         spriteKey = outfit.cryKey || 'chibiCry';
         cx += Math.sin(frame * 0.95) * 2.0;
       }
-      else if (expr === 'sad_rest' || (curPet.mood < 40 && expr !== 'sleep' && expr !== 'waking' && expr !== 'happy' && !isPetting)) {
+      else if (expr === 'sad_rest' || expr === 'detention' || (curPet.mood < 40 && expr !== 'sleep' && expr !== 'waking' && expr !== 'happy' && !isPetting)) {
         spriteKey = outfit.sadKey || 'chibiPajamaSad';
       }
       if (!sprites[spriteKey]) ensureAsset(spriteKey);
@@ -4524,7 +4581,9 @@ html, body {
       { start: 945,  end: 975,  time: '15:45 - 16:15', roomName: '室內排球場',      label: '🏐 放學社團練波（上半節）' },
       { start: 975,  end: 990,  time: '16:15 - 16:30', roomName: '學校飲水處',      label: '💧 練波飲水休息（精力+30）' },
       { start: 990,  end: 1020, time: '16:30 - 17:00', roomName: '室內排球場',      label: '🏐 放學社團練波（下半節）' },
-      { start: 1020, end: 1050, time: '17:00 - 17:30', roomName: '十字路→小巷→街道', label: '🏠 放學返屋企（17:30 到家）' },
+      { start: 1020, end: 1030, time: '17:00 - 17:10', roomName: '十字路→超級市場', label: '🛒 17:05 會合哥哥行去超市' },
+      { start: 1030, end: 1045, time: '17:10 - 17:25', roomName: '超級市場',        label: '🛒 放工逛超市（付款後提早返家）' },
+      { start: 1045, end: 1050, time: '17:25 - 17:30', roomName: '街道→屋企',       label: '🏠 17:25 結算慢慢行返屋企（17:30 到家）' },
       { start: 1050, end: 1095, time: '17:30 - 18:15', roomName: '玄關→房→客廳→後院', label: '🎒 除鞋15秒→房5分→客廳休15分→後院練球' },
       { start: 1095, end: 1125, time: '18:15 - 18:45', roomName: '1F 廚房',         label: '🍽️ 食晚餐' },
       { start: 1125, end: 1160, time: '18:45 - 19:20', roomName: '1F 廁所浴室',     label: '🫧 沖涼浸浴' },
@@ -4578,7 +4637,9 @@ html, body {
       { start: 530,  end: 750,  time: '08:50 - 12:30', roomName: '醫院藥房',        label: '💊 上午藥房工作' },
       { start: 750,  end: 795,  time: '12:30 - 13:15', roomName: '醫院 Canteen',    label: '🍱 Canteen 食午餐' },
       { start: 795,  end: 1020, time: '13:15 - 17:00', roomName: '醫院藥房',        label: '💊 下午藥房工作' },
-      { start: 1020, end: 1050, time: '17:00 - 17:30', roomName: '十字路→小巷→街道', label: '🏠 收工 (+200元) 17:05 會合・17:30 到家' },
+      { start: 1020, end: 1030, time: '17:00 - 17:10', roomName: '十字路→超級市場', label: '🛒 收工 (+200元) 17:05 會合行去超市' },
+      { start: 1030, end: 1045, time: '17:10 - 17:25', roomName: '超級市場',        label: '🛒 放工超市買餸（17:25 自動結算）' },
+      { start: 1045, end: 1050, time: '17:25 - 17:30', roomName: '街道→屋企',       label: '🏠 買齊食材慢慢行返屋企（17:30 到家）' },
       { start: 1050, end: 1055, time: '17:30 - 17:35', roomName: '1F 玄關',         label: '🔑 放低鎖匙整好鞋' },
       { start: 1055, end: 1095, time: '17:35 - 18:15', roomName: '1F 廚房',         label: '🍳 煮晚餐' },
       { start: 1095, end: 1125, time: '18:15 - 18:45', roomName: '1F 廚房',         label: '🍽️ 與翔陽一齊食晚餐' },
@@ -4852,7 +4913,17 @@ html, body {
 
     function drawOverheadBadge(cx, cy, act, frame) {
       if (act === 'sleep') return;
-      const label = ACTIVITY_LABELS[act];
+      let label = ACTIVITY_LABELS[act];
+      const _pDet = typeof ensurePetState === 'function' ? ensurePetState(state.activeCharId) : null;
+      if (act === 'detention' && _pDet && _pDet.detentionUntil) {
+        const remS = Math.max(0, Math.ceil((_pDet.detentionUntil - Date.now()) / 1000));
+        const mm = String(Math.floor(remS / 60)).padStart(2, '0');
+        const ss = String(remS % 60).padStart(2, '0');
+        label = `😳 偷食被罰中 (${mm}:${ss})`;
+      } else if ((act === 'lunch' || act === 'dinner') && state.dailyMeals) {
+        const dm = state.dailyMeals[`${getTodayStr()}_${act}`];
+        if (dm && !dm.failed && dm.fullLabel) label = `🍽️ 食緊：${dm.fullLabel}`;
+      }
       let text = label;
       if (!text) {
         const nowB = Date.now();
@@ -4937,7 +5008,9 @@ html, body {
       ctx.drawImage(img, -drawW / 2, -drawH / 2 - 22, drawW, drawH);
       if (isEating && !isWalking) {
         const bfBroIcon = (act === 'breakfast' && state.dailyBreakfast && state.dailyBreakfast.date === getTodayStr() && state.dailyBreakfast.bro) ? state.dailyBreakfast.bro.emoji : null;
-        const bIcon = bfBroIcon || (act === 'promenade_cafe' ? '☕' : (act === 'eating_ice_cream' ? '🍦' : (act === 'rest_drinkbar' ? '🥤' : (act === 'restaurant' ? '🍽️' : (act === 'supper_eat' ? '🍢' : '🍱')))));
+        const dmBro = ((act === 'lunch' || act === 'dinner') && state.dailyMeals) ? state.dailyMeals[`${getTodayStr()}_${act}`] : null;
+        const dmBroIcon = (dmBro && !dmBro.failed && dmBro.emoji) ? dmBro.emoji : null;
+        const bIcon = bfBroIcon || dmBroIcon || (act === 'promenade_cafe' ? '☕' : (act === 'eating_ice_cream' ? '🍦' : (act === 'rest_drinkbar' ? '🥤' : (act === 'restaurant' ? '🍽️' : (act === 'supper_eat' ? '🍢' : '🍱')))));
         ctx.font = '25px sans-serif';
         ctx.fillText(bIcon, -48, 30 + Math.sin(frame * 0.22) * 3);
       }
@@ -4947,6 +5020,10 @@ html, body {
 
     function drawBrotherBadge(cx, cy, act) {
       let text = BROTHER_ACTIVITY_LABELS[act] || '✨ 哥哥喺度';
+      if ((act === 'lunch' || act === 'dinner') && state.dailyMeals) {
+        const dmB = state.dailyMeals[`${getTodayStr()}_${act}`];
+        if (dmB && !dmB.failed && dmB.fullLabel) text = `🍽️ 一齊食：${dmB.fullLabel}`;
+      }
       const _pChk = state.pets && state.pets[state.activeCharId];
       if (state.brother && _pChk && state.brother.currentRoom !== _pChk.currentRoom) {
         text = text.replace(/陪/g, '').replace(/一齊/g, '');
@@ -5013,7 +5090,11 @@ html, body {
       if (act === 'water_break' && !isWalking) { ctx.font = '24px sans-serif'; ctx.fillText('💧', cx + 40, cy + 16); }
       if (act === 'brush' && !isWalking) { ctx.font = '24px sans-serif'; ctx.fillText('🪥', cx + 38, cy + 10); }
       const bfPetIcon = (state.dailyBreakfast && state.dailyBreakfast.date === getTodayStr() && state.dailyBreakfast.hinata) ? state.dailyBreakfast.hinata.emoji : '🍚';
-      const eatIcons = { breakfast: bfPetIcon, lunch: '🍱', dinner: '🍱', restaurant: '🍽️', supper_eat: '🥟', eating_ice_cream: '🍦', promenade_cafe: '🍮', rest_drinkbar: '🥤' };
+      const dmLunch = state.dailyMeals ? state.dailyMeals[`${getTodayStr()}_lunch`] : null;
+      const dmDinner = state.dailyMeals ? state.dailyMeals[`${getTodayStr()}_dinner`] : null;
+      const lunchIcon = (dmLunch && !dmLunch.failed && dmLunch.emoji) ? dmLunch.emoji : '🍱';
+      const dinnerIcon = (dmDinner && !dmDinner.failed && dmDinner.emoji) ? dmDinner.emoji : '🍱';
+      const eatIcons = { breakfast: bfPetIcon, lunch: lunchIcon, dinner: dinnerIcon, restaurant: '🍽️', supper_eat: '🥟', eating_ice_cream: '🍦', promenade_cafe: '🍮', rest_drinkbar: '🥤' };
       if (eatIcons[act] && !isWalking) {
         const chewY = Math.sin(frame * 0.22) * 3.5;
         ctx.font = '25px sans-serif';
@@ -5780,10 +5861,13 @@ html, body {
               badge: '今晚約定去餐廳食晚餐'
             };
           }
+          const pickMenu = (typeof HOME_MEAL_MENUS !== 'undefined' && HOME_MEAL_MENUS.length)
+            ? HOME_MEAL_MENUS[Math.floor(Math.random() * HOME_MEAL_MENUS.length)]
+            : { id: 'menu_hamburg_miso', emoji: '🥩', name: '漢堡扒麵豉湯定食' };
           return {
-            promised: { dinner: 'home' },
-            reply: '「今晚想食哥哥親手煮嘅晚餐多啲，返屋企食啦❤️」',
-            badge: '今晚喺屋企食哥哥煮飯'
+            promised: { dinner: 'home', dinnerMenuId: pickMenu.id, dinnerMenuName: `${pickMenu.emoji}${pickMenu.name}` },
+            reply: `「今晚想食哥哥親手煮嘅 ${pickMenu.emoji}${pickMenu.name}，放工記得去超市買材料呀❤️」`,
+            badge: `今晚屋企食：${pickMenu.emoji}${pickMenu.name}`
           };
         }
       },
@@ -6310,6 +6394,16 @@ html, body {
       }
       const smPay = e.target.closest('[data-sm-pay]');
       if (smPay) { completeSupermarketPayment(); return; }
+      const qmBtn = e.target.closest('[data-qmap-room]');
+      if (qmBtn) {
+        const rid = qmBtn.dataset.qmapRoom;
+        if (MAP_ROOMS[rid]) {
+          followTarget = null; isZoomed = false; viewRoomId = rid;
+          document.getElementById('choice-overlay').classList.add('hidden');
+          playSFX('pat'); renderDock(); updateHUD();
+        }
+        return;
+      }
       const smsClose = e.target.closest('[data-sms-close]');
       if (smsClose) { lastSmsReplyText = ''; document.getElementById('choice-overlay').classList.add('hidden'); return; }
       const smsBtn = e.target.closest('[data-sms-id]');
@@ -6478,21 +6572,260 @@ html, body {
     }
 
     const SUPERMARKET_ITEMS = [
-      { id: 'sm_bread',       dept: 'sm_dry',     tier: 'lower', name: '麵包',     emoji: '🍞', unit: '個', isDrink: false },
-      { id: 'sm_sandwich',    dept: 'sm_dry',     tier: 'lower', name: '三文治',   emoji: '🥪', unit: '份', isDrink: false },
-      { id: 'sm_apple_juice', dept: 'sm_drink',   tier: 'lower', name: '蘋果汁',   emoji: '🍎', unit: '支', isDrink: true },
-      { id: 'sm_soda',        dept: 'sm_drink',   tier: 'lower', name: '汽水',     emoji: '🥤', unit: '罐', isDrink: true },
-      { id: 'sm_tea',         dept: 'sm_drink',   tier: 'lower', name: '茶',       emoji: '🍵', unit: '支', isDrink: true },
-      { id: 'sm_siumai',      dept: 'sm_freezer', tier: 'upper', name: '雪藏燒賣', emoji: '🥟', unit: '份', isDrink: false },
-      { id: 'sm_fishball',    dept: 'sm_freezer', tier: 'upper', name: '雪藏魚蛋', emoji: '🍢', unit: '份', isDrink: false },
-      { id: 'sm_tp',          dept: 'sm_tissue',  tier: 'supply',name: '廁紙',     emoji: '🧻', unit: '卷', isSupply: true },
-      { id: 'sm_shampoo',     dept: 'sm_bath',    tier: 'supply',name: '洗頭水',   emoji: '🧴', unit: '支', isSupply: true },
-      { id: 'sm_bodywash',    dept: 'sm_bath',    tier: 'supply',name: '沐浴露',   emoji: '🧼', unit: '支', isSupply: true }
+      { id: 'sm_bread',       dept: 'sm_dry',     tier: 'lower',  name: '麵包',       emoji: '🍞', unit: '個', isDrink: false, defPrice: 5,  defH: 15, defE: 8 },
+      { id: 'sm_sandwich',    dept: 'sm_dry',     tier: 'lower',  name: '三文治',     emoji: '🥪', unit: '份', isDrink: false, defPrice: 8,  defH: 20, defE: 10 },
+      { id: 'sm_spam',        dept: 'sm_dry',     tier: 'pantry', name: '午餐肉罐頭', emoji: '🥫', unit: '罐', isDrink: false, defPrice: 12, defH: 18, defE: 10 },
+      { id: 'sm_ham',         dept: 'sm_dry',     tier: 'pantry', name: '火腿罐頭',   emoji: '🍖', unit: '罐', isDrink: false, defPrice: 12, defH: 16, defE: 10 },
+      { id: 'sm_rice',        dept: 'sm_dry',     tier: 'pantry', name: '白米(8kg)',  emoji: '🍚', unit: '包', isDrink: false, isRice: true, defPrice: 40, defH: 0, defE: 0 },
+      { id: 'sm_apple_juice', dept: 'sm_drink',   tier: 'lower',  name: '蘋果汁',     emoji: '🍎', unit: '支', isDrink: true,  defPrice: 6,  defH: 8,  defE: 10 },
+      { id: 'sm_soda',        dept: 'sm_drink',   tier: 'lower',  name: '汽水',       emoji: '🥤', unit: '罐', isDrink: true,  defPrice: 6,  defH: 8,  defE: 10 },
+      { id: 'sm_tea',         dept: 'sm_drink',   tier: 'lower',  name: '茶',         emoji: '🍵', unit: '支', isDrink: true,  defPrice: 5,  defH: 6,  defE: 12 },
+      { id: 'sm_siumai',      dept: 'sm_freezer', tier: 'upper',  name: '雪藏燒賣',   emoji: '🥟', unit: '份', isDrink: false, supperOk: true,  defPrice: 10, defH: 20, defE: 15 },
+      { id: 'sm_fishball',    dept: 'sm_freezer', tier: 'upper',  name: '雪藏魚蛋',   emoji: '🍢', unit: '份', isDrink: false, supperOk: true,  defPrice: 10, defH: 20, defE: 15 },
+      { id: 'sm_skewer',      dept: 'sm_freezer', tier: 'upper',  name: '串燒',       emoji: '🍡', unit: '份', isDrink: false, supperOk: true,  defPrice: 12, defH: 22, defE: 15 },
+      { id: 'sm_hamburg',     dept: 'sm_freezer', tier: 'upper',  name: '漢堡扒',     emoji: '🥩', unit: '份', isDrink: false, supperOk: false, defPrice: 15, defH: 28, defE: 16 },
+      { id: 'sm_egg',         dept: 'sm_freezer', tier: 'lower',  name: '雞蛋',       emoji: '🥚', unit: '份', isDrink: false, defPrice: 6,  defH: 12, defE: 8 },
+      { id: 'sm_chicken',     dept: 'sm_freezer', tier: 'lower',  name: '雞肉',       emoji: '🍗', unit: '份', isDrink: false, defPrice: 14, defH: 26, defE: 16 },
+      { id: 'sm_miso_soup',   dept: 'sm_freezer', tier: 'lower',  name: '麵豉湯',     emoji: '🥣', unit: '份', isDrink: false, defPrice: 8,  defH: 10, defE: 12 },
+      { id: 'sm_tp',          dept: 'sm_tissue',  tier: 'supply', name: '廁紙',       emoji: '🧻', unit: '卷', isSupply: true, defPrice: 10, defH: 0, defE: 0 },
+      { id: 'sm_shampoo',     dept: 'sm_bath',    tier: 'supply', name: '洗頭水',     emoji: '🧴', unit: '支', isSupply: true, defPrice: 18, defH: 0, defE: 0 },
+      { id: 'sm_bodywash',    dept: 'sm_bath',    tier: 'supply', name: '沐浴露',     emoji: '🧼', unit: '支', isSupply: true, defPrice: 18, defH: 0, defE: 0 }
     ];
+
+    const HOME_MEAL_MENUS = [
+      { id: 'menu_hamburg_miso',    name: '漢堡扒麵豉湯定食', emoji: '🥩', req: { sm_hamburg: 1, sm_miso_soup: 1 } },
+      { id: 'menu_chicken_egg',     name: '親子雞肉滑蛋飯',   emoji: '🍗', req: { sm_chicken: 1, sm_egg: 1 } },
+      { id: 'menu_skewer_miso',     name: '炭燒串燒麵豉湯餐', emoji: '🍡', req: { sm_skewer: 1, sm_miso_soup: 1 } },
+      { id: 'menu_hamburg_egg',     name: '太陽蛋漢堡扒飯',   emoji: '🍳', req: { sm_hamburg: 1, sm_egg: 1 } },
+      { id: 'menu_chicken_miso',    name: '照燒雞肉麵豉湯飯', emoji: '🍗', req: { sm_chicken: 1, sm_miso_soup: 1 } },
+      { id: 'menu_siumai_skewer',   name: '燒賣串燒和風套餐', emoji: '🥟', req: { sm_siumai: 1, sm_skewer: 1 } },
+      { id: 'menu_fishball_chicken',name: '魚蛋嫩雞湯飯',     emoji: '🍢', req: { sm_fishball: 1, sm_chicken: 1 } },
+      { id: 'menu_spam_egg',        name: '餐蛋和風定食',     emoji: '🥫', req: { sm_spam: 1, sm_egg: 1 } }
+    ];
+
+    function ensurePantryState() {
+      if (!state.pantry) state.pantry = { sm_spam: 2, sm_ham: 2, riceScoops: 200 };
+      if (state.pantry.sm_spam === undefined) state.pantry.sm_spam = 2;
+      if (state.pantry.sm_ham === undefined) state.pantry.sm_ham = 2;
+      if (state.pantry.riceScoops === undefined) state.pantry.riceScoops = 200;
+      return state.pantry;
+    }
+
+    function getItemStock(id) {
+      const it = SUPERMARKET_ITEMS.find(x => x.id === id);
+      if (!it) return 0;
+      if (it.tier === 'pantry') {
+        const p = ensurePantryState();
+        return it.isRice ? (p.riceScoops || 0) : (p[id] || 0);
+      }
+      return (state.fridge && state.fridge[id]) || 0;
+    }
+
+    function deductItemStock(id, qty) {
+      const it = SUPERMARKET_ITEMS.find(x => x.id === id);
+      if (!it) return;
+      if (it.tier === 'pantry') {
+        const p = ensurePantryState();
+        if (!it.isRice) p[id] = Math.max(0, (p[id] || 0) - qty);
+      } else {
+        if (!state.fridge) state.fridge = {};
+        state.fridge[id] = Math.max(0, (state.fridge[id] || 0) - qty);
+      }
+    }
+
+    function prepareHomeMealFromKitchen(evalToday, mealType, notifyOnline = false) {
+      if (!state.dailyMeals) state.dailyMeals = {};
+      const key = `${evalToday}_${mealType}`;
+      if (state.dailyMeals[key]) return state.dailyMeals[key];
+      const pantry = ensurePantryState();
+      const scfg = state.supplyCfg || {};
+      const needRice = scfg.riceScoopsPerMeal || 2;
+      if ((pantry.riceScoops || 0) < needRice) {
+        const failObj = { date: evalToday, mealType, failed: true, reason: 'rice' };
+        state.dailyMeals[key] = failObj;
+        if (notifyOnline) showDepletionAlert('meal', '🍚 儲物櫃嘅白米唔夠 2 勺，哥哥煮唔到飯呀！快啲去超市買白米補貨！🛒');
+        return failObj;
+      }
+      const promises = (state.msgLog && state.msgLog.date === evalToday && state.msgLog.promises) ? state.msgLog.promises : {};
+      const canCook = (m) => Object.entries(m.req).every(([id, q]) => getItemStock(id) >= q);
+      let chosen = null;
+      if (mealType === 'dinner' && promises.dinner === 'home' && promises.dinnerMenuId) {
+        const pm = HOME_MEAL_MENUS.find(x => x.id === promises.dinnerMenuId);
+        if (pm && canCook(pm)) chosen = pm;
+      }
+      if (!chosen) {
+        const avail = HOME_MEAL_MENUS.filter(canCook);
+        if (avail.length > 0) chosen = avail[Math.floor(Math.random() * avail.length)];
+      }
+      if (!chosen) {
+        const failObj = { date: evalToday, mealType, failed: true, reason: 'ingredients' };
+        state.dailyMeals[key] = failObj;
+        if (notifyOnline) showDepletionAlert('meal', '🍳 雪櫃／儲物櫃唔夠對應食材煮正餐，哥哥暫時煮唔到飯呀！記得去超市買餸補貨！🛒');
+        return failObj;
+      }
+      Object.entries(chosen.req).forEach(([id, q]) => deductItemStock(id, q));
+      pantry.riceScoops = Math.max(0, (pantry.riceScoops || 0) - needRice);
+      // Optional canned side by probability
+      const canProb = ((state.balance && state.balance.mealCanProb !== undefined) ? state.balance.mealCanProb : 45) / 100;
+      let sideText = '';
+      if (Math.random() < canProb) {
+        const canCands = ['sm_spam', 'sm_ham'].filter(cid => !chosen.req[cid] && (pantry[cid] || 0) > 0);
+        if (canCands.length > 0) {
+          const cPick = canCands[Math.floor(Math.random() * canCands.length)];
+          pantry[cPick] = Math.max(0, (pantry[cPick] || 0) - 1);
+          sideText = cPick === 'sm_spam' ? '＋🥫午餐肉' : '＋🍖火腿';
+        }
+      }
+      // Optional drink from fridge
+      let drinkText = '';
+      const fr = state.fridge || {};
+      const drinkCands = ['sm_apple_juice', 'sm_soda', 'sm_tea'].filter(did => (fr[did] || 0) > 0);
+      if (drinkCands.length > 0) {
+        const dPick = drinkCands[Math.floor(Math.random() * drinkCands.length)];
+        fr[dPick] = Math.max(0, (fr[dPick] || 0) - 1);
+        const dIt = SUPERMARKET_ITEMS.find(x => x.id === dPick);
+        if (dIt) drinkText = `＋${dIt.emoji}${dIt.name}`;
+      }
+      const fullLabel = `${chosen.emoji}${chosen.name}${sideText}${drinkText}`;
+      const res = { date: evalToday, mealType, failed: false, menuId: chosen.id, name: chosen.name, emoji: chosen.emoji, sideText, drinkText, fullLabel };
+      state.dailyMeals[key] = res;
+      if (notifyOnline && viewRoomId === 'kitchen') {
+        speakAndShow(`「哥哥煮好咗 ${fullLabel} 啦！！好香呀，一齊開飯！🍚✨」`);
+      }
+      return res;
+    }
+
+    function getAfterworkRequiredItems(evalToday) {
+      const req = { sm_bread: 1, sm_sandwich: 1, sm_chicken: 2, sm_hamburg: 2 };
+      const promises = (state.msgLog && state.msgLog.date === evalToday && state.msgLog.promises) ? state.msgLog.promises : {};
+      if (promises.dinner === 'home' && promises.dinnerMenuId) {
+        const pm = HOME_MEAL_MENUS.find(x => x.id === promises.dinnerMenuId);
+        if (pm) {
+          Object.entries(pm.req).forEach(([id, q]) => {
+            req[id] = Math.max(req[id] || 0, q);
+          });
+        }
+      }
+      const pantry = ensurePantryState();
+      if ((pantry.riceScoops || 0) < 10) req.sm_rice = 1;
+      return req;
+    }
+
+    function runAfterworkSupermarketAutoCheckout(evalToday, isForcedOnline = false) {
+      if (state.afterworkSmPaidDate === evalToday) return;
+      const pet = ensurePetState(state.activeCharId);
+      const buyMap = isForcedOnline ? { ...(state.cart || {}) } : {};
+      const req = getAfterworkRequiredItems(evalToday);
+      Object.entries(req).forEach(([id, minQty]) => {
+        if ((buyMap[id] || 0) < minQty) buyMap[id] = minQty;
+      });
+      let totalCost = 0;
+      const scfg = state.supplyCfg || { tpSheetsPerRoll: 180, bathUsesPerBottle: 90, riceScoopsPerBag: 200 };
+      if (!state.fridge) state.fridge = {};
+      if (!state.supplies) state.supplies = { tpSheets: 180, shampooUses: 90, bodywashUses: 90 };
+      const pantry = ensurePantryState();
+      Object.entries(buyMap).forEach(([id, qty]) => {
+        if (!qty || qty <= 0) return;
+        const it = SUPERMARKET_ITEMS.find(x => x.id === id);
+        if (!it) return;
+        totalCost += qty * getSmItemCfg(id).price;
+        if (it.id === 'sm_tp') state.supplies.tpSheets = (state.supplies.tpSheets || 0) + qty * (scfg.tpSheetsPerRoll || 180);
+        else if (it.id === 'sm_shampoo') state.supplies.shampooUses = (state.supplies.shampooUses || 0) + qty * (scfg.bathUsesPerBottle || 90);
+        else if (it.id === 'sm_bodywash') state.supplies.bodywashUses = (state.supplies.bodywashUses || 0) + qty * (scfg.bathUsesPerBottle || 90);
+        else if (it.isRice) pantry.riceScoops = (pantry.riceScoops || 0) + qty * (scfg.riceScoopsPerBag || 200);
+        else if (it.tier === 'pantry') pantry[it.id] = (pantry[it.id] || 0) + qty;
+        else state.fridge[it.id] = (state.fridge[it.id] || 0) + qty;
+      });
+      if (totalCost > 0) {
+        pet.coins = Math.max(0, (pet.coins || 0) - totalCost);
+        recordCoinLog(pet, '🛒 放工超市購物', -totalCost, pet.coins);
+      }
+      if (isForcedOnline) {
+        state.cart = {};
+        document.getElementById('choice-overlay')?.classList.add('hidden');
+      }
+      state.afterworkSmPaidDate = evalToday;
+      pet.fridgeWaitingEmpty = false;
+    }
+
+    function openPantryModal() {
+      const p = ensurePantryState();
+      const scfg = state.supplyCfg || { riceScoopsPerBag: 200, riceScoopsPerMeal: 2 };
+      const perBag = scfg.riceScoopsPerBag || 200;
+      const perMeal = scfg.riceScoopsPerMeal || 2;
+      const scoops = Math.max(0, Math.round(p.riceScoops || 0));
+      const kgTxt = ((scoops / perBag) * 8).toFixed(1);
+      const mealsLeft = Math.floor(scoops / perMeal);
+      const canItems = SUPERMARKET_ITEMS.filter(it => it.tier === 'pantry' && !it.isRice);
+      const box = document.getElementById('choice-overlay');
+      const canRows = canItems.map(it => {
+        const cnt = p[it.id] || 0;
+        return `<div class="flex items-center justify-between px-2 py-1 rounded-lg border border-amber-300 bg-amber-50/80 text-[11px] font-bold"><span>${it.emoji} ${it.name}</span><span class="${cnt > 0 ? 'text-emerald-700 font-black' : 'text-slate-400'}">x${cnt} 罐</span></div>`;
+      }).join('');
+      const menuRows = HOME_MEAL_MENUS.map(m => {
+        const reqTxt = Object.entries(m.req).map(([id, q]) => {
+          const it = SUPERMARKET_ITEMS.find(x => x.id === id);
+          const have = getItemStock(id);
+          return `<span class="${have >= q ? 'text-emerald-700' : 'text-rose-500'}">${it ? it.emoji + it.name : id}(${have}/${q})</span>`;
+        }).join(' + ');
+        return `<div class="px-2 py-1 rounded-lg border border-orange-200 bg-white text-[10px] font-bold flex flex-col gap-0.5"><div class="text-[#2d1e12] font-black">${m.emoji} ${m.name}</div><div class="text-[9px]">${reqTxt} + 🍚${perMeal}勺</div></div>`;
+      }).join('');
+      box.innerHTML = `<div class="sticky top-0 bg-white/95 pb-1 border-b border-amber-200 flex items-center justify-between z-10">
+        <span class="text-xs font-black text-[#2d1e12]">🥫 廚房儲物櫃（罐頭＆白米）</span>
+        <button type="button" data-sms-close="1" class="px-2.5 py-0.5 rounded-lg bg-orange-500 text-white border border-[#2d1e12] text-[10px] font-black">關上櫃門</button>
+      </div>
+      <div class="text-[11px] font-black text-amber-800 mt-1">🍚 白米存量（每餐固定用 ${perMeal} 勺）</div>
+      <div class="px-2.5 py-1.5 rounded-xl border border-amber-300 bg-amber-50 flex items-center justify-between text-[11px] font-black">
+        <span>🍚 白米（剩餘約 ${kgTxt} kg）</span>
+        <span class="${scoops >= perMeal ? 'text-emerald-700' : 'text-rose-600'}">${scoops} 勺（可煮 ${mealsLeft} 餐）</span>
+      </div>
+      <div class="text-[11px] font-black text-amber-800 mt-1.5">🥫 罐頭儲備（正餐機率加配／菜單用）</div>
+      <div class="grid grid-cols-2 gap-1">${canRows}</div>
+      <div class="text-[11px] font-black text-orange-700 mt-2">📖 哥哥家常菜單（共 8 款・午／晚餐用）</div>
+      <div class="grid grid-cols-1 gap-1">${menuRows}</div>`;
+      box.classList.remove('hidden'); box.scrollTop = 0;
+      speakAndShow('「打開廚房儲物櫃！入面放咗白米同罐頭，仲可以睇哥哥嘅 8 款菜單～🥫🍚」');
+    }
+
+    function openQuickMapModal() {
+      const pet = ensurePetState(state.activeCharId);
+      const bro = state.brother;
+      const groups = [
+        { title: '🏠 屋企', ids: ['room_hinata','room_aniki','hallway_2f','living','hallway','kitchen','backyard','wash_hall','toilet','bath'] },
+        { title: '🛣️ 街道與商店', ids: ['street','street_lane','street_cross','street_mid','street2','street3','supermarket','konbini','ice_cream'] },
+        { title: '🏫 烏野高校', ids: ['school_gate','school_hall','school_class','school_tuckshop','school_infirmary','school_court','school_water','school_toilet'] },
+        { title: '🏥 醫院與大街', ids: ['main_street','main_street2','pharmacy','canteen','hospital'] },
+        { title: '🌳 海濱公園', ids: ['park_entrance','park','park2','park3','park4','park_toilet'] },
+        { title: '🛍️ 商場與餐廳', ids: ['mall_gate','mall','mall2','clothing_store','toy_store','mall_promenade','mall_cafe','mall_park1','mall_park2','mall_park3','mall_toilet','restaurant','rest_toilet'] },
+        { title: '🎡 巴士與主題樂園', ids: ['bus_interior','theme_park_gate','theme_park1','theme_park2','theme_park3','theme_park4'] },
+        { title: '🚇 輕米町站與池袋', ids: ['subway_entrance','subway_gate','subway_platform','train_interior','ikebukuro_platform','ikebukuro_gate','ikebukuro_exit','ikebukuro_animate_ext','ikebukuro_animate_manga','ikebukuro_animate_goods','ikebukuro_sunshine_ext','ikebukuro_sunshine_in','ikebukuro_pokemon','ikebukuro_hotel_ext','ikebukuro_hotel_lobby','ikebukuro_hotel_lift','ikebukuro_hotel_room'] }
+      ];
+      const sectionsHtml = groups.map(g => {
+        const btns = g.ids.filter(id => MAP_ROOMS[id]).map(id => {
+          const r = MAP_ROOMS[id];
+          const hasH = pet && pet.currentRoom === id;
+          const hasB = bro && bro.currentRoom === id;
+          const isCur = viewRoomId === id;
+          const cls = isCur ? 'bg-orange-500 text-white border-[#2d1e12]' : 'bg-white hover:bg-emerald-50 text-[#2d1e12] border-emerald-300';
+          const tags = (hasH ? '🧡' : '') + (hasB ? '💜' : '');
+          return `<button type="button" data-qmap-room="${id}" class="px-2 py-1 rounded-lg border text-[10px] font-black text-left flex items-center justify-between gap-1 ${cls}"><span class="truncate">${r.icon} ${r.short || r.name}</span>${tags ? `<span class="shrink-0 text-[10px]">${tags}</span>` : ''}</button>`;
+        }).join('');
+        return `<div class="mt-1.5"><div class="text-[11px] font-black text-emerald-800 mb-1">${g.title}</div><div class="grid grid-cols-3 gap-1">${btns}</div></div>`;
+      }).join('');
+      const box = document.getElementById('choice-overlay');
+      box.innerHTML = `<div class="sticky top-0 bg-white/95 pb-1 border-b border-emerald-200 flex items-center justify-between z-10">
+        <span class="text-xs font-black text-[#2d1e12]">🗺️ 快速傳送地圖（🧡翔陽・💜哥哥）</span>
+        <button type="button" data-sms-close="1" class="px-2.5 py-0.5 rounded-lg bg-orange-500 text-white border border-[#2d1e12] text-[10px] font-black">關閉</button>
+      </div>${sectionsHtml}`;
+      box.classList.remove('hidden'); box.scrollTop = 0;
+    }
+
     function ensureSupermarketCfg() {
       if (!state.supermarketItemsCfg) state.supermarketItemsCfg = {};
       SUPERMARKET_ITEMS.forEach(it => {
-        if (!state.supermarketItemsCfg[it.id]) state.supermarketItemsCfg[it.id] = { price: 3, hunger: 3, energy: 3 };
+        if (!state.supermarketItemsCfg[it.id]) {
+          state.supermarketItemsCfg[it.id] = { price: it.defPrice ?? 3, hunger: it.defH ?? 3, energy: it.defE ?? 3 };
+        }
       });
     }
     function getSmItemCfg(id) {
@@ -6518,9 +6851,9 @@ html, body {
         <span class="text-xs font-black text-[#2d1e12]">🧊 雙層雪櫃存量</span>
         <button type="button" data-sms-close="1" class="px-2.5 py-0.5 rounded-lg bg-orange-500 text-white border border-[#2d1e12] text-[10px] font-black">關上雪櫃</button>
       </div>
-      <div class="text-[11px] font-black text-sky-700 mt-1">❄️ 上層冰格（宵夜專用）</div>
+      <div class="text-[11px] font-black text-sky-700 mt-1">❄️ 上層冰格（宵夜可抽燒賣/魚蛋/串燒；漢堡扒正餐用）</div>
       <div class="grid grid-cols-2 gap-1">${upperItems.map(mkRow).join('')}</div>
-      <div class="text-[11px] font-black text-emerald-700 mt-1.5">🧊 下層普通格（翔陽肚餓會自己嚟攞）</div>
+      <div class="text-[11px] font-black text-emerald-700 mt-1.5">🧊 下層普通格（翔陽只自取飲品；麵包早餐用；肉蛋湯煮飯用）</div>
       <div class="grid grid-cols-2 gap-1">${lowerItems.map(mkRow).join('')}</div>`;
       box.classList.remove('hidden'); box.scrollTop = 0;
       speakAndShow('「打開雪櫃！上層係冰格，下層放即食嘢食同飲品～🧊」');
@@ -6595,7 +6928,8 @@ html, body {
     function checkBreakfastLowAlert() {
       const fr = state.fridge || {};
       const total = (fr.sm_bread || 0) + (fr.sm_sandwich || 0);
-      if (total <= 2) {
+      const thr = (state.balance && state.balance.breakfastLowThreshold !== undefined) ? state.balance.breakfastLowThreshold : 2;
+      if (total <= thr) {
         if (window.__breakfastLowAlertedTotal === total) return;
         window.__breakfastLowAlertedTotal = total;
         const msg = total === 0
@@ -6826,7 +7160,7 @@ html, body {
         const inCart = cart[it.id] || 0;
         const desc = it.isSupply
           ? (it.id === 'sm_tp' ? `1卷=${scfg.tpSheetsPerRoll || 180}格` : `1支=${scfg.bathUsesPerBottle || 90}次`)
-          : `飽食+${cfg.hunger}%・精力+${cfg.energy}%`;
+          : (it.isRice ? `1包8kg=${scfg.riceScoopsPerBag || 200}勺` : `飽食+${cfg.hunger}%・精力+${cfg.energy}%`);
         return `<div class="flex items-center justify-between bg-amber-50 border border-amber-300 rounded-xl px-2.5 py-1.5 text-[11px] font-bold">
           <div>
             <div class="text-[#2d1e12]">${it.emoji} ${it.name} <span class="text-amber-700 font-black">🪙${cfg.price}元/${it.unit}</span></div>
@@ -6887,19 +7221,37 @@ html, body {
       if (pet.coins < totalCost) {
         playSFX('miss'); showToast(`哥哥金幣唔夠 🪙${totalCost}！請減少購物籃物品！`); return;
       }
-      pet.coins -= totalCost; recordCoinLog(pet, '🛒 超級市場購物', -totalCost, pet.coins);
+      const infoPay = getCurrentHourInfo();
+      const tdPay = getTodayStr();
+      const isAfterworkSm = (!infoPay.isWeekend && infoPay.totalMin >= 1025 && infoPay.totalMin < 1050 && state.afterworkSmPaidDate !== tdPay);
+      if (isAfterworkSm) {
+        const reqAw = getAfterworkRequiredItems(tdPay);
+        Object.entries(reqAw).forEach(([rid, rqty]) => {
+          if ((cart[rid] || 0) < rqty) {
+            const diff = rqty - (cart[rid] || 0);
+            cart[rid] = rqty;
+            totalCost += diff * getSmItemCfg(rid).price;
+          }
+        });
+      }
+      const payEntries = SUPERMARKET_ITEMS.filter(it => (cart[it.id] || 0) > 0);
+      pet.coins = Math.max(0, pet.coins - totalCost); recordCoinLog(pet, isAfterworkSm ? '🛒 放工超市購物' : '🛒 超級市場購物', -totalCost, pet.coins);
       if (!state.fridge) state.fridge = {};
       if (!state.supplies) state.supplies = { tpSheets: 180, shampooUses: 90, bodywashUses: 90 };
-      const scfg = state.supplyCfg || { tpSheetsPerRoll: 180, bathUsesPerBottle: 90 };
+      const pantry = ensurePantryState();
+      const scfg = state.supplyCfg || { tpSheetsPerRoll: 180, bathUsesPerBottle: 90, riceScoopsPerBag: 200 };
       const summaryParts = [];
-      entries.forEach(it => {
+      payEntries.forEach(it => {
         const qty = cart[it.id];
         summaryParts.push(`${it.emoji}${it.name}x${qty}`);
         if (it.id === 'sm_tp') state.supplies.tpSheets = (state.supplies.tpSheets || 0) + qty * (scfg.tpSheetsPerRoll || 180);
         else if (it.id === 'sm_shampoo') state.supplies.shampooUses = (state.supplies.shampooUses || 0) + qty * (scfg.bathUsesPerBottle || 90);
         else if (it.id === 'sm_bodywash') state.supplies.bodywashUses = (state.supplies.bodywashUses || 0) + qty * (scfg.bathUsesPerBottle || 90);
+        else if (it.isRice) pantry.riceScoops = (pantry.riceScoops || 0) + qty * (scfg.riceScoopsPerBag || 200);
+        else if (it.tier === 'pantry') pantry[it.id] = (pantry[it.id] || 0) + qty;
         else state.fridge[it.id] = (state.fridge[it.id] || 0) + qty;
       });
+      if (isAfterworkSm) state.afterworkSmPaidDate = tdPay;
       state.cart = {};
       pet.fridgeWaitingEmpty = false;
       if ((pendingDepletionType === 'tp' && state.supplies.tpSheets > 0) || (pendingDepletionType === 'bath' && state.supplies.shampooUses > 0 && state.supplies.bodywashUses > 0)) {
@@ -6913,7 +7265,12 @@ html, body {
       const trip = state.supermarketTrip;
       const hadTpBlock = pet.tpBlockedPending && (state.supplies.tpSheets > 0);
       pet.tpBlockedPending = false;
-      if (trip && trip.withHinata) {
+      if (isAfterworkSm && !trip) {
+        startDuoJourney('street', 'street', '「買完嘢付好錢啦！提早離開超市同哥哥慢慢行返屋企（17:30 到家）！🛒🏠」', null, () => {
+          syncScheduleActivity(pet, false);
+          updateHUD(); saveState();
+        });
+      } else if (trip && trip.withHinata) {
         const ph = trip.prevHinata || { room: 'living', act: 'tv', px: 330, py: 420 };
         startDuoJourney(ph.room, ph.act, '「買完嘢返到屋企放好雪櫃同儲物櫃啦！🛒🏠」', null, () => {
           state.supermarketTrip = null;
@@ -7137,7 +7494,7 @@ html, body {
                   <button type="button" data-smi-id="${it.id}" data-smi-field="price" data-smi-delta="-1" class="w-4 h-4 rounded bg-slate-200 font-black">-</button>
                   <span id="smi-${it.id}-price">${ic.price}元</span>
                   <button type="button" data-smi-id="${it.id}" data-smi-field="price" data-smi-delta="1" class="w-4 h-4 rounded bg-amber-300 font-black">+</button>
-                  ${!it.isSupply ? `<span>🍙</span>
+                  ${(!it.isSupply && !it.isRice) ? `<span>🍙</span>
                   <button type="button" data-smi-id="${it.id}" data-smi-field="hunger" data-smi-delta="-1" class="w-4 h-4 rounded bg-slate-200 font-black">-</button>
                   <span id="smi-${it.id}-hunger">+${ic.hunger}%</span>
                   <button type="button" data-smi-id="${it.id}" data-smi-field="hunger" data-smi-delta="1" class="w-4 h-4 rounded bg-amber-300 font-black">+</button>
@@ -7323,7 +7680,79 @@ html, body {
             </div>
           </div>
         </div>`;
-        bodyHtml = aeHtml + smSupHtml;
+        const scfgR = state.supplyCfg || { riceScoopsPerBag: 200, riceScoopsPerMeal: 2 };
+        const homeMiscHtml = `<div class="bg-amber-50 border border-amber-300 rounded-xl p-1.5 mt-1.5">
+          <div class="text-[11px] font-black text-[#2d1e12] mb-1">🏠 屋企雪櫃、菜單、白米與課堂設定</div>
+          <div class="space-y-1 text-[10px] font-bold">
+            <div class="flex flex-wrap items-center justify-between bg-white border border-amber-300 rounded px-1.5 py-1 gap-1">
+              <span>🧊 雪櫃自取飲品（機率 / 飽食 / 每日）</span>
+              <div class="flex items-center gap-1">
+                <button type="button" data-num-key="fridgeDrinkProb" data-num-delta="-5" data-num-min="0" data-num-suf="%" class="w-4 h-4 rounded bg-slate-200 font-black">-</button>
+                <span id="num-val-fridgeDrinkProb">${bal.fridgeDrinkProb ?? 50}%</span>
+                <button type="button" data-num-key="fridgeDrinkProb" data-num-delta="5" data-num-min="0" data-num-suf="%" class="w-4 h-4 rounded bg-amber-300 font-black">+</button>
+                <span class="text-slate-400">/</span>
+                <button type="button" data-num-key="fridgeDrinkHungerMax" data-num-delta="-5" data-num-min="10" data-num-suf="%" class="w-4 h-4 rounded bg-slate-200 font-black">-</button>
+                <span id="num-val-fridgeDrinkHungerMax">${bal.fridgeDrinkHungerMax ?? 50}%</span>
+                <button type="button" data-num-key="fridgeDrinkHungerMax" data-num-delta="5" data-num-min="10" data-num-suf="%" class="w-4 h-4 rounded bg-amber-300 font-black">+</button>
+                <span class="text-slate-400">/</span>
+                <button type="button" data-num-key="fridgeDrinkMaxPerDay" data-num-delta="-1" data-num-min="0" data-num-suf="次" class="w-4 h-4 rounded bg-slate-200 font-black">-</button>
+                <span id="num-val-fridgeDrinkMaxPerDay">${bal.fridgeDrinkMaxPerDay ?? 2}次</span>
+                <button type="button" data-num-key="fridgeDrinkMaxPerDay" data-num-delta="1" data-num-min="0" data-num-suf="次" class="w-4 h-4 rounded bg-amber-300 font-black">+</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-1">
+              <div class="flex items-center justify-between bg-white border border-amber-300 rounded px-1.5 py-0.5">
+                <span>🥫 正餐加配罐頭</span>
+                <div class="flex items-center gap-0.5">
+                  <button type="button" data-num-key="mealCanProb" data-num-delta="-5" data-num-min="0" data-num-suf="%" class="w-4 h-4 rounded bg-slate-200 font-black">-</button>
+                  <span id="num-val-mealCanProb">${bal.mealCanProb ?? 45}%</span>
+                  <button type="button" data-num-key="mealCanProb" data-num-delta="5" data-num-min="0" data-num-suf="%" class="w-4 h-4 rounded bg-amber-300 font-black">+</button>
+                </div>
+              </div>
+              <div class="flex items-center justify-between bg-white border border-amber-300 rounded px-1.5 py-0.5">
+                <span>🎒 小食自動食門檻</span>
+                <div class="flex items-center gap-0.5">
+                  <button type="button" data-num-key="autoSnackThreshold" data-num-delta="-5" data-num-min="5" data-num-suf="%" class="w-4 h-4 rounded bg-slate-200 font-black">-</button>
+                  <span id="num-val-autoSnackThreshold">${bal.autoSnackThreshold ?? 30}%</span>
+                  <button type="button" data-num-key="autoSnackThreshold" data-num-delta="5" data-num-min="5" data-num-suf="%" class="w-4 h-4 rounded bg-amber-300 font-black">+</button>
+                </div>
+              </div>
+              <div class="flex items-center justify-between bg-white border border-amber-300 rounded px-1.5 py-0.5">
+                <span>🍚 1包米(8kg)勺數</span>
+                <div class="flex items-center gap-0.5">
+                  <button type="button" data-supcfg-key="riceScoopsPerBag" data-supcfg-delta="-10" class="w-4 h-4 rounded bg-slate-200 font-black">-</button>
+                  <span id="supcfg-val-riceScoopsPerBag">${scfgR.riceScoopsPerBag || 200}勺</span>
+                  <button type="button" data-supcfg-key="riceScoopsPerBag" data-supcfg-delta="10" class="w-4 h-4 rounded bg-amber-300 font-black">+</button>
+                </div>
+              </div>
+              <div class="flex items-center justify-between bg-white border border-amber-300 rounded px-1.5 py-0.5">
+                <span>🍚 每餐固定用米</span>
+                <div class="flex items-center gap-0.5">
+                  <button type="button" data-supcfg-key="riceScoopsPerMeal" data-supcfg-delta="-1" class="w-4 h-4 rounded bg-slate-200 font-black">-</button>
+                  <span id="supcfg-val-riceScoopsPerMeal">-${scfgR.riceScoopsPerMeal || 2}勺</span>
+                  <button type="button" data-supcfg-key="riceScoopsPerMeal" data-supcfg-delta="1" class="w-4 h-4 rounded bg-amber-300 font-black">+</button>
+                </div>
+              </div>
+              <div class="flex items-center justify-between bg-white border border-amber-300 rounded px-1.5 py-0.5">
+                <span>🍞 早餐低庫存提醒</span>
+                <div class="flex items-center gap-0.5">
+                  <button type="button" data-num-key="breakfastLowThreshold" data-num-delta="-1" data-num-min="0" data-num-suf="份" class="w-4 h-4 rounded bg-slate-200 font-black">-</button>
+                  <span id="num-val-breakfastLowThreshold">${bal.breakfastLowThreshold ?? 2}份</span>
+                  <button type="button" data-num-key="breakfastLowThreshold" data-num-delta="1" data-num-min="0" data-num-suf="份" class="w-4 h-4 rounded bg-amber-300 font-black">+</button>
+                </div>
+              </div>
+              <div class="flex items-center justify-between bg-white border border-amber-300 rounded px-1.5 py-0.5">
+                <span>😳 上堂偷食罰企</span>
+                <div class="flex items-center gap-0.5">
+                  <button type="button" data-num-key="detentionMins" data-num-delta="-1" data-num-min="1" data-num-suf="分" class="w-4 h-4 rounded bg-slate-200 font-black">-</button>
+                  <span id="num-val-detentionMins">${bal.detentionMins ?? 10}分</span>
+                  <button type="button" data-num-key="detentionMins" data-num-delta="1" data-num-min="1" data-num-suf="分" class="w-4 h-4 rounded bg-amber-300 font-black">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>`;
+        bodyHtml = aeHtml + homeMiscHtml + smSupHtml;
       } else if (settingsTab === 'weekend') {
         const weRows = [
           ['weFreeRoam','🚶 假日自由換房漫遊',false,true],
@@ -8576,6 +9005,8 @@ html, body {
       if (bskBtn) bskBtn.textContent = `🧺 購物籃 (${getCartTotalQty()})`;
       const kfBtn = document.getElementById('btn-kitchen-fridge');
       if (kfBtn) kfBtn.classList.toggle('hidden', viewRoomId !== 'kitchen' || isZoomed);
+      const kpBtn = document.getElementById('btn-kitchen-pantry');
+      if (kpBtn) kpBtn.classList.toggle('hidden', viewRoomId !== 'kitchen' || isZoomed);
       const tcBtn = document.getElementById('btn-toilet-cabinet');
       if (tcBtn) {
         tcBtn.classList.toggle('hidden', viewRoomId !== 'toilet' || isZoomed);
@@ -8659,7 +9090,14 @@ html, body {
       document.getElementById('bond-level').textContent = `${lvNum} (${lvPct}%)`;
       document.getElementById('coins-count').textContent = pet.coins;
       const hsEl = document.getElementById('header-sub');
-      if (hsEl) hsEl.textContent = `📍 目前行程：${sched.label}`;
+      if (hsEl) {
+        if (pet.detentionUntil && Date.now() < pet.detentionUntil) {
+          const remS = Math.max(0, Math.ceil((pet.detentionUntil - Date.now()) / 1000));
+          hsEl.textContent = `📍 目前行程：😳 偷食被罰中 (${String(Math.floor(remS/60)).padStart(2,'0')}:${String(remS%60).padStart(2,'0')})`;
+        } else {
+          hsEl.textContent = `📍 目前行程：${sched.label}`;
+        }
+      }
       const pmEl = document.getElementById('pocket-money'); if (pmEl) pmEl.textContent = pet.pocketMoney || 0;
       const sbEl = document.getElementById('snack-bag-display');
       if (sbEl) {
@@ -8704,6 +9142,8 @@ html, body {
       if (e.target.closest('#btn-sm-basket')) { openSupermarketCheckoutModal(false); return; }
     });
     document.getElementById('btn-kitchen-fridge')?.addEventListener('click', openFridgeModal);
+    document.getElementById('btn-kitchen-pantry')?.addEventListener('click', openPantryModal);
+    document.getElementById('btn-quick-map')?.addEventListener('click', openQuickMapModal);
     document.getElementById('btn-toilet-cabinet')?.addEventListener('click', openToiletCabinetModal);
     document.getElementById('btn-bath-supplies')?.addEventListener('click', openBathSuppliesModal);
     document.getElementById('btn-2f-to-1f')?.addEventListener('click', () => {
@@ -8914,6 +9354,12 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           while (nv >= 1 && nv <= tot && tot % nv !== 0) nv += (d > 0 ? 1 : -1);
           if (nv >= 1 && nv <= tot && tot % nv === 0) sc.bathUsePerPerson = nv;
           document.getElementById('supcfg-val-bathUsePerPerson').textContent = `-${sc.bathUsePerPerson}次`;
+        } else if (k === 'riceScoopsPerBag') {
+          sc.riceScoopsPerBag = Math.max(20, Math.min(500, (sc.riceScoopsPerBag || 200) + d));
+          document.getElementById('supcfg-val-riceScoopsPerBag').textContent = `${sc.riceScoopsPerBag}勺`;
+        } else if (k === 'riceScoopsPerMeal') {
+          sc.riceScoopsPerMeal = Math.max(1, Math.min(10, (sc.riceScoopsPerMeal || 2) + d));
+          document.getElementById('supcfg-val-riceScoopsPerMeal').textContent = `-${sc.riceScoopsPerMeal}勺`;
         }
         saveState(); return;
       }
@@ -8940,7 +9386,9 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       const numBtn = e.target.closest('[data-num-key]');
       if (numBtn) {
         const { numKey, numDelta, numMin, numSuf, numSign } = numBtn.dataset;
-        const nv = Math.max(Number(numMin ?? 0), (state.balance[numKey] ?? 0) + Number(numDelta));
+        const curV = (state.balance[numKey] !== undefined) ? state.balance[numKey] : ((defaultState.balance && defaultState.balance[numKey] !== undefined) ? defaultState.balance[numKey] : 0);
+        let nv = Math.max(Number(numMin ?? 0), curV + Number(numDelta));
+        if (numSuf === "%") nv = Math.min(100, nv);
         state.balance[numKey] = nv;
         const sp = document.getElementById(`num-val-${numKey}`);
         if (sp) sp.textContent = `${numSign && nv > 0 ? '+'+nv : nv}${numSuf || ''}`;
@@ -9477,7 +9925,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           const parsed = JSON.parse(raw);
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v144';
+          if (el) el.textContent = '☁️ 雲端已同步 · v145';
         } catch (e) {}
       };
       window.__cloudSave = () => {
@@ -9521,7 +9969,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v144';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v145';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
