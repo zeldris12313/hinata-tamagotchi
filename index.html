@@ -154,7 +154,7 @@ html, body {
         <button id="btn-kitchen-fridge" type="button" style="left:16%;top:62%;transform:translate(-50%,-50%)" class="hidden absolute px-2 py-1 rounded-xl bg-cyan-100/95 hover:bg-cyan-200 border-2 border-[#2d1e12] text-[10px] font-black shadow z-[15]">🧊 雪櫃</button>
         <button id="btn-kitchen-pantry" type="button" style="left:38%;top:65%;transform:translate(-50%,-50%)" class="hidden absolute px-2 py-1 rounded-xl bg-amber-100/95 hover:bg-amber-200 border-2 border-[#2d1e12] text-[10px] font-black shadow z-[15]">🥫 儲物櫃</button>
         <button id="btn-toilet-cabinet" type="button" class="hidden absolute top-10 right-2.5 px-2 py-1 rounded-xl bg-rose-100/95 hover:bg-rose-200 border-2 border-[#2d1e12] text-[10px] font-black shadow z-[15]">🧻 廁櫃</button>
-        <button id="btn-bath-supplies" type="button" style="left:24%;top:66%;transform:translate(-50%,-50%)" class="hidden absolute px-2 py-1 rounded-xl bg-purple-100/95 hover:bg-purple-200 border-2 border-[#2d1e12] text-[10px] font-black shadow z-[15]">🧴 沐浴用品</button>
+        <button id="btn-bath-supplies" type="button" style="left:14%;top:91%;transform:translate(-50%,-50%)" class="hidden absolute px-2 py-1 rounded-xl bg-purple-100/95 hover:bg-purple-200 border-2 border-[#2d1e12] text-[10px] font-black shadow z-[15]">🧴 沐浴用品</button>
         <button id="btn-2f-to-1f" type="button" style="left:62%;top:44%;transform:translate(-50%,-50%)" class="hidden absolute px-2.5 py-1 rounded-xl bg-amber-100/95 hover:bg-amber-200 border-2 border-[#2d1e12] text-[10px] font-black shadow-md z-[15]">🪜 1F 玄關</button>
         <div id="main-street2-btns" class="hidden pointer-events-none absolute inset-0 z-[15]">
           <button type="button" data-door-room="pharmacy" style="left:55%;top:54%;transform:translate(-50%,-50%)" class="pointer-events-auto absolute px-2.5 py-1 rounded-xl bg-emerald-50/95 hover:bg-emerald-100 border-2 border-[#2d1e12] text-[10px] font-black shadow-md">🏥 醫院藥房</button>
@@ -260,7 +260,7 @@ html, body {
 
     <!-- Footer -->
     <div class="mt-2.5 flex items-center justify-between text-[11px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v147</span>
+      <span id="save-status">💾 已自動儲存 · v148</span>
       
     </div>
 
@@ -715,7 +715,7 @@ html, body {
       room_hinata:  { id: 'room_hinata',  name: '2F 日向房',       short: '日向房',   icon: '🛏️', gx: 0, gy: 1,  up: null, down: 'hallway_2f', left: null, right: null },
       room_aniki:   { id: 'room_aniki',   name: '2F 哥哥房間',     short: '哥哥房',   icon: '🎮', gx: 2, gy: 1,  up: null, down: 'hallway_2f', left: null, right: null },
       hallway_2f:   { id: 'hallway_2f',   name: '2F 走廊',         short: '2F走廊',   icon: '🪜', gx: 1, gy: 1,  up: null, down: null, left: null, right: null, doors: ['room_hinata', 'room_aniki', 'hallway'] },
-      wash_hall:    { id: 'wash_hall',    name: '1F 洗漱走廊',     short: '洗漱間',   icon: '🚰', gx: 2, gy: 1,  up: null, down: 'hallway', left: 'toilet', right: 'bath' },
+      wash_hall:    { id: 'wash_hall',    name: '1F 洗漱走廊',     short: '洗漱間',   icon: '🚰', gx: 2, gy: 1,  up: null, down: 'hallway', left: null, right: null, doors: ['toilet', 'bath'] },
       toilet:       { id: 'toilet',       name: '1F 廁所',         short: '廁所',     icon: '🚽', gx: 1, gy: 1,  up: null, down: 'wash_hall', left: null, right: null },
       bath:         { id: 'bath',         name: '1F 浴室',         short: '浴室',     icon: '🛁', gx: 3, gy: 1,  up: null, down: 'wash_hall', left: null, right: null },
       living:       { id: 'living',       name: '1F 客廳',         short: '客廳',     icon: '🏠', gx: 1, gy: 2,  up: null, down: null, left: 'backyard', right: 'hallway' },
@@ -1917,6 +1917,11 @@ html, body {
           if (promises.dinner === 'restaurant' || promises.dinner === 'done') return { key: 'wd_rest_dinner', room: 'restaurant', act: 'restaurant', outfit: 0, px: 290, py: 440, label: '家庭餐廳食大餐' };
           if (skipDinner) return { key: 'wd_bath_early', room: 'bath', act: 'bath', outfit: 2, px: 405, py: 332, label: '提前一齊浸浴' };
           return { key: 'wd_dinner', room: 'kitchen', act: 'dinner', outfit: 0, px: 435, py: 455, label: '一齊食晚餐' };
+        }
+        if (m < 1135) {
+          const ateOutH = (promises.dinner === 'restaurant' || promises.dinner === 'done' || skipDinner);
+          if (ateOutH) return { key: 'wd_bath', room: 'bath', act: 'bath', outfit: 2, px: 405, py: 332, label: '一齊沖涼浸浴' };
+          return { key: 'wd_laundry', room: 'bath', act: 'laundry', outfit: 2, px: 285, py: 420, label: '去浴室洗衫（入洗衣機）' };
         }
         if (m < 1160) return { key: 'wd_bath',   room: 'bath',         act: 'bath',         outfit: 2, px: 405, py: 332, label: '一齊沖涼浸浴' };
         if (m < 1215) {
@@ -4311,7 +4316,7 @@ html, body {
     }
     function saveState() {
       state.savedAt = Date.now();
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); document.getElementById('save-status').textContent = '💾 已自動儲存 · v147'; if (window.__cloudSave) window.__cloudSave(); } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); document.getElementById('save-status').textContent = '💾 已自動儲存 · v148'; if (window.__cloudSave) window.__cloudSave(); } catch (e) {}
     }
 
     // =========================================================================
@@ -4471,6 +4476,56 @@ html, body {
 
     function drawAnimeRoomForeground(roomId, frame, pet) {
       const act = tempOverrideMode || pet.currentActivity;
+      if (roomId === 'bath' && pet.currentRoom === 'bath' && act === 'laundry') {
+        // Woven laundry basket overflowing with colorful clothes beside the washing machine
+        ctx.save();
+        const lx = 198, ly = 456;
+        // Shadow
+        ctx.fillStyle = 'rgba(0,0,0,0.22)';
+        ctx.beginPath(); ctx.ellipse(lx, ly + 26, 38, 10, 0, 0, Math.PI * 2); ctx.fill();
+        // Clothes piled on top inside basket
+        ctx.fillStyle = '#f97316'; // Orange jersey
+        ctx.beginPath(); ctx.ellipse(lx - 10, ly - 18, 22, 13, -0.25, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#7c2d12'; ctx.lineWidth = 1.6; ctx.stroke();
+        ctx.fillStyle = '#f8fafc'; // White tee
+        ctx.beginPath(); ctx.ellipse(lx + 11, ly - 17, 20, 12, 0.22, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.6; ctx.stroke();
+        ctx.fillStyle = '#1e293b'; // Dark shorts
+        ctx.beginPath(); ctx.ellipse(lx + 2, ly - 24, 15, 9, 0.05, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.4; ctx.stroke();
+        ctx.fillStyle = '#fde047'; // Sock/towel corner
+        ctx.beginPath(); ctx.ellipse(lx - 20, ly - 12, 9, 6, -0.4, 0, Math.PI * 2); ctx.fill();
+        // Woven rattan basket body
+        ctx.fillStyle = '#c8955c';
+        ctx.strokeStyle = '#4a2e14';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(lx - 34, ly - 12);
+        ctx.lineTo(lx + 34, ly - 12);
+        ctx.lineTo(lx + 26, ly + 24);
+        ctx.lineTo(lx - 26, ly + 24);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        // Woven texture stripes
+        ctx.strokeStyle = 'rgba(92, 54, 20, 0.55)';
+        ctx.lineWidth = 1.5;
+        for (let wy = -3; wy <= 16; wy += 9) {
+          ctx.beginPath(); ctx.moveTo(lx - 31 + (wy + 12) * 0.2, ly + wy); ctx.lineTo(lx + 31 - (wy + 12) * 0.2, ly + wy); ctx.stroke();
+        }
+        for (let wx = -18; wx <= 18; wx += 12) {
+          ctx.beginPath(); ctx.moveTo(lx + wx, ly - 11); ctx.lineTo(lx + wx * 0.8, ly + 23); ctx.stroke();
+        }
+        // Basket rim
+        roundRect(lx - 37, ly - 16, 74, 8, 4, '#d9a86c', '#4a2e14', 2);
+        // Animated clothes going into washing machine + bubbles
+        const bob = Math.sin(frame * 0.14) * 5;
+        ctx.font = '24px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('👕', 256, 368 + bob);
+        ctx.font = '16px sans-serif';
+        ctx.fillText('🫧', 240 + Math.sin(frame * 0.09) * 6, 342 - (frame * 0.4) % 24);
+        ctx.fillText('🫧', 274 + Math.cos(frame * 0.08) * 5, 336 - ((frame * 0.4 + 12) % 24));
+        ctx.restore();
+      }
       if (roomId === 'bath' && pet.currentRoom === 'bath' && act === 'bath') {
         // Subtle water ripple & steam right on the background tub surface (no opaque blue box!)
         ctx.save();
@@ -4594,7 +4649,8 @@ html, body {
       { start: 1045, end: 1050, time: '17:25 - 17:30', roomName: '街道→屋企',       label: '🏠 17:25 結算慢慢行返屋企（17:30 到家）' },
       { start: 1050, end: 1095, time: '17:30 - 18:15', roomName: '玄關→房→客廳→後院', label: '🎒 除鞋15秒→房5分→客廳休15分→後院練球' },
       { start: 1095, end: 1125, time: '18:15 - 18:45', roomName: '1F 廚房',         label: '🍽️ 食晚餐' },
-      { start: 1125, end: 1160, time: '18:45 - 19:20', roomName: '1F 廁所浴室',     label: '🫧 沖涼浸浴' },
+      { start: 1125, end: 1135, time: '18:45 - 18:55', roomName: '1F 浴室洗衣機',   label: '🧺 放衫入洗衣機洗衫' },
+      { start: 1135, end: 1160, time: '18:55 - 19:20', roomName: '1F 廁所浴室',     label: '🫧 沖涼浸浴' },
       { start: 1160, end: 1215, time: '19:20 - 20:15', roomName: '2F 哥哥房間',     label: '🎮 打機玩樂時間' },
       { start: 1215, end: 1260, time: '20:15 - 21:00', roomName: '2F 日向房',       label: '📖 溫書做功課' },
       { start: 1260, end: 1380, time: '21:00 - 23:00', roomName: '1F 客廳',         label: '📺 睇電視・偶爾去便利店/公園' },
@@ -4792,8 +4848,8 @@ html, body {
           if (isBroTab && item.start === 1055 && ateOutWd) {
             rName = '1F 客廳'; rLabel = '🍵 外出食晚餐免煮飯（休息準備出門）';
           }
-          if (isBroTab && item.start === 1125 && ateOutWd) {
-            rName = '1F 浴室'; rLabel = '🫧 外出食完免收拾・直接一齊沖涼浸浴';
+          if (item.start === 1125 && ateOutWd) {
+            rName = '1F 浴室'; rLabel = isBroTab ? '🫧 外出食完免收拾・直接一齊沖涼浸浴' : '🫧 外出食完・直接一齊沖涼浸浴';
           }
           if (item.start === 1095 && (promises.dinner === 'restaurant' || promises.dinner === 'done')) {
             rName = '家庭餐廳'; rLabel = '🍽️ 已約定：去家庭餐廳食大餐！';
@@ -4824,7 +4880,7 @@ html, body {
     const ACTIVITY_LABELS = {
       sleep: '😴 熟睡中', waking: '🥱 起身賴床中', brush: '🪥 刷牙洗臉', breakfast: '🍚 食早餐中',
       street: '🚶 行路中', walking: '🚶 移動中', school_class: '📚 上堂中', lunch: '🍱 食午餐中', dinner: '🍽️ 食晚餐中',
-      school_court: '🏐 社團練波', backyard: '🏐 後院練波', bath: '🫧 浸熱水浴',
+      school_court: '🏐 社團練波', backyard: '🏐 後院練波', bath: '🫧 浸熱水浴', laundry: '🧺 放衫入洗衣機洗衫',
       gaming: '🎮 打機休息中', homework: '📖 溫書做功課', asking_hw: '🙋‍♂️ 問哥哥功課',
       tv: '📺 睇電視中', tea: '🍵 飲茶休息', fridge: '🧊 睇雪櫃', cook: '🍳 幫手煮飯', kitchen_tidy: '🧼 執拾廚房中',
       happy: '✨ 好開心', jump: '🏐 練球特訓', konbini: '🏪 行便利店', konbini_mag: '📖 睇雜誌中', konbini_snack: '🍡 睇零食中', konbini_drink: '🥤 睇飲品中',
@@ -6805,25 +6861,32 @@ html, body {
     function openQuickMapModal() {
       const pet = ensurePetState(state.activeCharId);
       const bro = state.brother;
+      const AREA_ROOMS = {
+        hallway: ['hallway','hallway_2f','room_hinata','room_aniki','living','kitchen','backyard','wash_hall','toilet','bath'],
+        school_gate: ['school_gate','school_hall','school_class','school_tuckshop','school_infirmary','school_court','school_water','school_toilet'],
+        park_entrance: ['park_entrance','park','park2','park3','park4','park_toilet'],
+        mall_gate: ['mall_gate','mall','mall2','clothing_store','toy_store','mall_promenade','mall_cafe','mall_park1','mall_park2','mall_park3','mall_toilet'],
+        restaurant: ['restaurant','rest_toilet'],
+        pharmacy: ['pharmacy','canteen','hospital'],
+        theme_park_gate: ['theme_park_gate','theme_park1','theme_park2','theme_park3','theme_park4','bus_interior'],
+        subway_entrance: ['subway_entrance','subway_gate','subway_platform','train_interior'],
+        ikebukuro_exit: ['ikebukuro_exit','ikebukuro_gate','ikebukuro_platform','ikebukuro_animate_ext','ikebukuro_animate_manga','ikebukuro_animate_goods','ikebukuro_sunshine_ext','ikebukuro_sunshine_in','ikebukuro_pokemon','ikebukuro_hotel_ext','ikebukuro_hotel_lobby','ikebukuro_hotel_lift','ikebukuro_hotel_room']
+      };
       const groups = [
-        { title: '🏠 屋企', ids: ['room_hinata','room_aniki','hallway_2f','living','hallway','kitchen','backyard','wash_hall','toilet','bath'] },
-        { title: '🛣️ 街道與商店', ids: ['street','street_lane','street_cross','street_mid','street2','street3','supermarket','konbini','ice_cream'] },
-        { title: '🏫 烏野高校', ids: ['school_gate','school_hall','school_class','school_tuckshop','school_infirmary','school_court','school_water','school_toilet'] },
-        { title: '🏥 醫院與大街', ids: ['main_street','main_street2','pharmacy','canteen','hospital'] },
-        { title: '🌳 海濱公園', ids: ['park_entrance','park','park2','park3','park4','park_toilet'] },
-        { title: '🛍️ 商場與餐廳', ids: ['mall_gate','mall','mall2','clothing_store','toy_store','mall_promenade','mall_cafe','mall_park1','mall_park2','mall_park3','mall_toilet','restaurant','rest_toilet'] },
-        { title: '🎡 巴士與主題樂園', ids: ['bus_interior','theme_park_gate','theme_park1','theme_park2','theme_park3','theme_park4'] },
-        { title: '🚇 輕米町站與池袋', ids: ['subway_entrance','subway_gate','subway_platform','train_interior','ikebukuro_platform','ikebukuro_gate','ikebukuro_exit','ikebukuro_animate_ext','ikebukuro_animate_manga','ikebukuro_animate_goods','ikebukuro_sunshine_ext','ikebukuro_sunshine_in','ikebukuro_pokemon','ikebukuro_hotel_ext','ikebukuro_hotel_lobby','ikebukuro_hotel_lift','ikebukuro_hotel_room'] }
+        { title: '🏠 屋企與大街', ids: ['hallway','street','street_cross','main_street','main_street2'] },
+        { title: '📍 各場所門口', ids: ['school_gate','supermarket','konbini','ice_cream','park_entrance','mall_gate','restaurant','pharmacy','theme_park_gate','subway_entrance','ikebukuro_exit'] }
       ];
       const sectionsHtml = groups.map(g => {
         const btns = g.ids.filter(id => MAP_ROOMS[id]).map(id => {
           const r = MAP_ROOMS[id];
-          const hasH = pet && pet.currentRoom === id;
-          const hasB = bro && bro.currentRoom === id;
+          const areaList = AREA_ROOMS[id] || [id];
+          const hasH = pet && areaList.includes(pet.currentRoom);
+          const hasB = bro && areaList.includes(bro.currentRoom);
           const isCur = viewRoomId === id;
           const cls = isCur ? 'bg-orange-500 text-white border-[#2d1e12]' : 'bg-white hover:bg-emerald-50 text-[#2d1e12] border-emerald-300';
           const tags = (hasH ? '🧡' : '') + (hasB ? '💜' : '');
-          return `<button type="button" data-qmap-room="${id}" class="px-2 py-1 rounded-lg border text-[10px] font-black text-left flex items-center justify-between gap-1 ${cls}"><span class="truncate">${r.icon} ${r.short || r.name}</span>${tags ? `<span class="shrink-0 text-[10px]">${tags}</span>` : ''}</button>`;
+          const dispName = id === 'hallway' ? '屋企門口' : (r.short || r.name);
+          return `<button type="button" data-qmap-room="${id}" class="px-2 py-1.5 rounded-lg border text-[10px] font-black text-left flex items-center justify-between gap-1 ${cls}"><span class="truncate">${r.icon} ${dispName}</span>${tags ? `<span class="shrink-0 text-[10px]">${tags}</span>` : ''}</button>`;
         }).join('');
         return `<div class="mt-1.5"><div class="text-[11px] font-black text-emerald-800 mb-1">${g.title}</div><div class="grid grid-cols-3 gap-1">${btns}</div></div>`;
       }).join('');
@@ -9948,7 +10011,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           const parsed = JSON.parse(raw);
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v147';
+          if (el) el.textContent = '☁️ 雲端已同步 · v148';
         } catch (e) {}
       };
       window.__cloudSave = () => {
@@ -9992,7 +10055,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v147';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v148';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
