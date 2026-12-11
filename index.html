@@ -260,7 +260,7 @@ html, body {
 
     <!-- Footer -->
     <div class="mt-2.5 flex items-center justify-between text-[11px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v149</span>
+      <span id="save-status">💾 已自動儲存 · v151</span>
       
     </div>
 
@@ -406,6 +406,7 @@ html, body {
       bg_mall: "./assets/bg_mall.jpg?v=69",
       bg_park: "./assets/bg_park.jpg?v=69",
       bg_restaurant: "./assets/bg_restaurant.jpg?v=83",
+      bg_restaurant_dining: "./assets/bg_restaurant_dining.jpg?v=151",
       chibiJerseyFaint: "./assets/chibiJerseyFaint.png?v=69",
       chibiSchoolFaint: "./assets/chibiSchoolFaint.png?v=69",
       chibiPajamaFaint: "./assets/chibiPajamaFaint.png?v=69",
@@ -431,6 +432,7 @@ html, body {
       bg_bath_night: "./assets/bg_bath_night.jpg?v=69",
       bg_mall_night: "./assets/bg_mall_night.jpg?v=69",
       bg_restaurant_night: "./assets/bg_restaurant_night.jpg?v=83",
+      bg_restaurant_dining_night: "./assets/bg_restaurant_dining_night.jpg?v=151",
       bg_room_hinata_morning: "./assets/bg_room_hinata_morning.jpg?v=69",
       bg_room_aniki_morning: "./assets/bg_room_aniki_morning.jpg?v=69",
       bg_living_morning: "./assets/bg_living_morning.jpg?v=69",
@@ -443,6 +445,7 @@ html, body {
       bg_park_morning: "./assets/bg_park_morning.jpg?v=69",
       bg_mall_morning: "./assets/bg_mall_morning.jpg?v=69",
       bg_restaurant_morning: "./assets/bg_restaurant_morning.jpg?v=83",
+      bg_restaurant_dining_morning: "./assets/bg_restaurant_dining_morning.jpg?v=151",
       bg_rest_toilet: "./assets/bg_mall_toilet.jpg?v=102",
       bg_rest_toilet_morning: "./assets/bg_mall_toilet_morning.jpg?v=102",
       bg_rest_toilet_night: "./assets/bg_mall_toilet_night.jpg?v=102",
@@ -710,8 +713,9 @@ html, body {
       mall_park2:   { id: 'mall_park2',   name: '湖畔木棧道公園2', short: '湖畔公園2',icon: '🌳', gx: 4, gy: -4, up: null, down: 'mall_park1', left: 'mall_park3', right: null },
       mall_park3:   { id: 'mall_park3',   name: '湖畔涼亭公園3',   short: '湖畔涼亭', icon: '⛩️', gx: 3.5, gy: -4, up: null, down: 'mall_gate', left: null, right: 'mall_park2' },
       mall_toilet:  { id: 'mall_toilet',  name: '商場廁所',        short: '商場廁所', icon: '🚻', gx: 4, gy: 1,  up: 'mall', down: null, left: null, right: null },
-      restaurant:   { id: 'restaurant',   name: '家庭餐廳',        short: '餐廳',     icon: '🍽️', gx: 5, gy: 0,  up: null, down: null, left: 'mall', right: 'rest_toilet' },
-      rest_toilet:  { id: 'rest_toilet',  name: '餐廳廁所',        short: '餐廳廁所', icon: '🚻', gx: 6, gy: 0,  up: null, down: null, left: 'restaurant', right: null },
+      restaurant:        { id: 'restaurant',        name: '家庭餐廳入口',    short: '餐廳入口',   icon: '🍽️', gx: 5, gy: 0,  up: null, down: null, left: 'mall', right: 'restaurant_dining' },
+      restaurant_dining: { id: 'restaurant_dining', name: '家庭餐廳・用餐區', short: '餐廳用餐區', icon: '🍽️', gx: 5.5, gy: 0, up: null, down: null, left: 'restaurant', right: 'rest_toilet' },
+      rest_toilet:       { id: 'rest_toilet',       name: '餐廳廁所',        short: '餐廳廁所',   icon: '🚻', gx: 6, gy: 0,  up: null, down: null, left: 'restaurant_dining', right: null },
       room_hinata:  { id: 'room_hinata',  name: '2F 日向房',       short: '日向房',   icon: '🛏️', gx: 0, gy: 1,  up: null, down: 'hallway_2f', left: null, right: null },
       room_aniki:   { id: 'room_aniki',   name: '2F 哥哥房間',     short: '哥哥房',   icon: '🎮', gx: 2, gy: 1,  up: null, down: 'hallway_2f', left: null, right: null },
       hallway_2f:   { id: 'hallway_2f',   name: '2F 走廊',         short: '2F走廊',   icon: '🪜', gx: 1, gy: 1,  up: null, down: null, left: null, right: null, doors: ['room_hinata', 'room_aniki', 'hallway'] },
@@ -1025,11 +1029,11 @@ html, body {
         { id: 'hosp_bed', label: '醫院病床', hx: 260, hy: 400, hr: 120, px: 255, py: 420, act: 'faint', line: '「喺醫院吊鹽水休息緊…好快回復到 10% 就可以返屋企！🏥」' }
       ],
 
-      restaurant: [
-        { id: 'rest_booth', label: '餐廳卡位', hx: 300, hy: 390, hr: 110, px: 290, py: 440, act: 'restaurant', line: '「同哥哥坐卡位食大餐！漢堡扒加蛋包飯！🍽️✨」' },
-        { id: 'rest_menu',  label: '睇餐牌揀嘢食', hx: 170, hy: 390, hr: 90, px: 185, py: 440, act: 'rest_menu', line: '「餐牌每樣都好想食！哥哥你幫我揀吖～📖😋」' },
-        { id: 'rest_water', label: '飲凍水傾計', hx: 430, hy: 390, hr: 90, px: 410, py: 440, act: 'tea', line: '「一邊飲住凍檸檬水一邊等上菜，好香呀！🥤✨」' },
-        { id: 'rest_drinkbar', label: '飲品吧斟嘢飲', hx: 375, hy: 290, hr: 90, px: 380, py: 420, act: 'rest_drinkbar', line: '「去飲品吧斟杯冰凍橙汁同綠茶返嚟飲！🧃✨」' }
+      restaurant: [],
+      restaurant_dining: [
+        { id: 'rest_booth', label: '雙人卡位用餐', hx: 190, hy: 375, hr: 115, px: 135, py: 445, act: 'restaurant', line: '「同哥哥坐雙人卡位食大餐！漢堡扒加蛋包飯！🍽️✨」' },
+        { id: 'rest_menu',  label: '睇餐牌揀嘢食', hx: 185, hy: 315, hr: 85,  px: 135, py: 445, act: 'rest_menu', line: '「餐牌每樣都好想食！哥哥你幫我揀吖～📖😋」' },
+        { id: 'rest_drinkbar', label: '飲品自助區斟嘢飲', hx: 485, hy: 330, hr: 105, px: 470, py: 425, act: 'rest_drinkbar', line: '「去右邊飲品自助區斟杯冰凍橙汁同汽水返嚟飲！🧃🥤✨」' }
       ]
     };
 
@@ -1390,7 +1394,7 @@ html, body {
       const bal = state.balance || {};
       const act = pet.currentActivity;
       const schedOsl = getScheduledState(getCurrentHourInfo());
-      const isRestMeal = (pet.currentRoom === 'restaurant' || (state.outing && state.outing.type === 'restaurant'));
+      const isRestMeal = (pet.currentRoom === 'restaurant_dining' || pet.currentRoom === 'restaurant' || (state.outing && state.outing.type === 'restaurant'));
       const mealActOsl = isRestMeal ? 'restaurant' : ((['breakfast', 'lunch', 'dinner'].includes(act) && (schedOsl.act === act || pet.currentRoom === 'kitchen')) ? act : ((['breakfast', 'lunch', 'dinner'].includes(schedOsl.act) && (pet.currentRoom === 'kitchen' || (pet.gradualAcc && pet.gradualAcc.slotKey === schedOsl.key))) ? schedOsl.act : null));
       const isSupperEat = (act === 'supper_eat');
       const isMeal = !!mealActOsl;
@@ -1523,7 +1527,7 @@ html, body {
         }
         const dateRestSlot = (simAtMs && evalInfo && state.dates && state.dates[evalToday] && state.dates[evalToday].confirmed && state.dates[evalToday].slots && state.dates[evalToday].slots['18:35-19:35'] === 'restaurant' && evalInfo.totalMin >= 1115 && evalInfo.totalMin < 1175 && !(state.outing && state.outing.type && state.outing.type !== 'restaurant')) || (simAtMs && wdPromRest);
         if (dateRestSlot) { state.skipDinnerDate = evalToday; _isRestSlotEval = true; }
-        const isRestMealAts = (!simAtMs && (pet.currentRoom === 'restaurant' || (state.outing && state.outing.type === 'restaurant'))) || (simAtMs && ((state.outing && state.outing.type === 'restaurant' && (!state.outing.returnAt || nowEval <= state.outing.returnAt)) || dateRestSlot));
+        const isRestMealAts = (!simAtMs && (pet.currentRoom === 'restaurant_dining' || pet.currentRoom === 'restaurant' || (state.outing && state.outing.type === 'restaurant'))) || (simAtMs && ((state.outing && state.outing.type === 'restaurant' && (!state.outing.returnAt || nowEval <= state.outing.returnAt)) || dateRestSlot));
         const effectiveMealAct = isRestMealAts ? 'restaurant' : ((['breakfast', 'lunch', 'dinner'].includes(effAct) && (!schedMealChk || schedMealChk.act === effAct || pet.currentRoom === 'kitchen')) ? effAct : ((!simAtMs && pet.currentRoom === 'kitchen' && schedMealChk && ['breakfast', 'lunch', 'dinner'].includes(schedMealChk.act)) ? schedMealChk.act : null));
         if (isSupperEatAct) {
           const srSup = getActiveSupperRates();
@@ -1923,7 +1927,7 @@ html, body {
         if (m < 1050) return { key: 'wd_sm_ret',  room: 'street',       act: 'street',      outfit: 1, px: 270, py: 445, label: '買完超市慢慢行返屋企' };
         if (m < 1095) return { key: 'wd_home_seq', room: 'hallway',   act: 'hallway',      outfit: 1, px: 215, py: 440, label: '返屋企放書包休息', isHomeSeq: true };
         if (m < 1125) {
-          if (promises.dinner === 'restaurant' || promises.dinner === 'done') return { key: 'wd_rest_dinner', room: 'restaurant', act: 'restaurant', outfit: 0, px: 290, py: 440, label: '家庭餐廳食大餐' };
+          if (promises.dinner === 'restaurant' || promises.dinner === 'done') return { key: 'wd_rest_dinner', room: 'restaurant_dining', act: 'restaurant', outfit: 0, px: 135, py: 445, label: '家庭餐廳食大餐' };
           if (skipDinner) return { key: 'wd_bath_early', room: 'bath', act: 'bath', outfit: 2, px: 405, py: 332, label: '提前一齊浸浴' };
           return { key: 'wd_dinner', room: 'kitchen', act: 'dinner', outfit: 0, px: 435, py: 455, label: '一齊食晚餐' };
         }
@@ -1986,7 +1990,7 @@ html, body {
           return { key: 'br_cook_din', room: 'kitchen', act: 'cook_dinner', px: 255, py: 435 };
         }
         if (m < 1125) {
-          if (promises.dinner === 'restaurant' || promises.dinner === 'done') return { key: 'br_rest_dinner', room: 'restaurant', act: 'restaurant', px: 370, py: 440 };
+          if (promises.dinner === 'restaurant' || promises.dinner === 'done') return { key: 'br_rest_dinner', room: 'restaurant_dining', act: 'restaurant', px: 285, py: 440 };
           if (skipDinner) return { key: 'br_bath_early', room: 'bath', act: 'bath', px: 475, py: 332 };
           return { key: 'br_dinner', room: 'kitchen', act: 'dinner', px: 505, py: 440 };
         }
@@ -2274,7 +2278,14 @@ html, body {
       if (type === 'restaurant') {
         state.skipDinnerDate = getTodayStr();
       }
-      startDuoJourney(type, actName, speechMsg, toastMsg, () => { playSFX('levelup'); });
+      const destOutingRoom = (type === 'restaurant') ? 'restaurant_dining' : type;
+      startDuoJourney(destOutingRoom, actName, speechMsg, toastMsg, () => {
+        if (type === 'restaurant') {
+          targetX = 135; targetY = 445;
+          if (state.brother) { state.brother.tx = 285; state.brother.ty = 440; }
+        }
+        playSFX('levelup');
+      });
       saveState();
     }
 
@@ -2480,7 +2491,7 @@ html, body {
         playSFX('miss');
         showToast('📞 哥哥收到學校電話：翔陽暈倒送咗去醫療室（🪙-50）！10秒後出發去接佢');
         speakAndShow('「📞 喂？！咩話翔陽喺學校暈倒送咗去醫療室？！我即刻請假趕過嚟！！😰」');
-      } else if (['street', 'street_mid', 'street2', 'street3', 'supermarket', 'ice_cream', 'main_street', 'konbini', 'mall', 'park', 'restaurant', 'pharmacy', 'canteen'].includes(room)) {
+      } else if (['street', 'street_mid', 'street2', 'street3', 'supermarket', 'ice_cream', 'main_street', 'konbini', 'mall', 'park', 'restaurant', 'restaurant_dining', 'pharmacy', 'canteen'].includes(room)) {
         pet.coins = Math.max(0, pet.coins - 50); recordCoinLog(pet, '🏥 醫療室／醫院費用', -50, pet.coins);
         pet.recoverStage = 'phone_alert';
         pet.rescueRoom = 'hospital';
@@ -3054,26 +3065,26 @@ html, body {
             updateHUD();
           } else if (ts.stage === 'wash' && nowOutT >= ts.stageUntil) {
             pet.lastToiletAt = nowOutT; recordStatLog(pet, 'bladder', '🚻 外出如廁完成', pet.bladder || 0, 0); pet.bladder = 0;
-            const fallbackOutR = state.outing.type === 'restaurant' ? 'restaurant' : (state.outing.type === 'mall' ? 'mall' : 'park');
+            const fallbackOutR = state.outing.type === 'restaurant' ? 'restaurant_dining' : (state.outing.type === 'mall' ? 'mall' : 'park');
             const fallbackOutA = state.outing.type === 'restaurant' ? 'restaurant' : (state.outing.type === 'mall' ? 'mall' : 'park_walk');
             const retOutR = (ts.prevRoom && !['toilet', 'park_toilet', 'mall_toilet', 'rest_toilet', 'school_toilet'].includes(ts.prevRoom)) ? ts.prevRoom : fallbackOutR;
             const retOutA = ts.prevAct || fallbackOutA;
-            const retOutMsg = retOutR === 'restaurant' ? '「去完商場廁所返餐廳繼續食大餐啦！🍽️」' : '「去完商場廁所返上去繼續行街啦！🛍️」';
+            const retOutMsg = (retOutR === 'restaurant' || retOutR === 'restaurant_dining') ? '「去完餐廳廁所返卡位繼續食大餐啦！🍽️」' : '「去完商場廁所返上去繼續行街啦！🛍️」';
             if (state.brother && state.brother.currentRoom === 'mall_toilet') { startDuoJourney(retOutR, retOutA, retOutMsg, null, null); } else { startCharacterWalkTransition(pet, retOutR, retOutA, ts.prevX || 280, ts.prevY || 445, true); }
             pet.toiletState = null; updateHUD();
           }
           return;
         }
-        if ((pet.bladder || 0) > ((state.balance && state.balance.bladderAutoThreshold) ?? 70) && !duoWalk && !transitionState && (['park', 'park2', 'park3', 'park4', 'restaurant'].includes(pet.currentRoom) || MALL_AREA_SET.has(pet.currentRoom))) {
+        if ((pet.bladder || 0) > ((state.balance && state.balance.bladderAutoThreshold) ?? 70) && !duoWalk && !transitionState && (['park', 'park2', 'park3', 'park4', 'restaurant', 'restaurant_dining'].includes(pet.currentRoom) || MALL_AREA_SET.has(pet.currentRoom))) {
           const isPark = ['park', 'park2', 'park3', 'park4'].includes(pet.currentRoom);
-          const isRest = (pet.currentRoom === 'restaurant');
+          const isRest = (pet.currentRoom === 'restaurant' || pet.currentRoom === 'restaurant_dining');
           const tRoom = isPark ? 'park_toilet' : (isRest ? 'rest_toilet' : 'mall_toilet');
           const prev = { prevRoom: pet.currentRoom, prevAct: pet.currentActivity, prevX: targetX, prevY: targetY, fromSleep: false, sinkX: isRest ? 185 : 295 };
           pet.toiletState = { stage: 'use', stageUntil: Date.now() + 30000, ...prev };
           pet.currentRoom = tRoom; pet.currentActivity = 'toilet_urinal';
           petX = isRest ? 390 : 155; petY = 445; targetX = isRest ? 390 : 155; targetY = 445;
           if (!isPark && !isRest && state.brother) { state.brother.currentRoom = tRoom; state.brother.currentActivity = 'toilet_urinal'; state.brother.px = 230; state.brother.tx = 230; }
-          if (['park', 'park2', 'park3', 'park4', 'restaurant', 'mall', 'mall2', 'clothing_store', 'toy_store', 'mall_promenade'].includes(viewRoomId)) viewRoomId = tRoom;
+          if (['park', 'park2', 'park3', 'park4', 'restaurant', 'restaurant_dining', 'mall', 'mall2', 'clothing_store', 'toy_store', 'mall_promenade'].includes(viewRoomId)) viewRoomId = tRoom;
           if (viewRoomId === tRoom) speakAndShow(isPark ? '「好急呀！去公園公廁小便先再繼續～🚻💨」' : (isRest ? '「好急呀！去餐廳右邊洗手間先返埋位～🚻💨」' : '「好急呀！去商場廁所小便先～🚻💨」'));
           updateHUD(); return;
         }
@@ -3172,14 +3183,14 @@ html, body {
             }
           }
         }
-        // Restaurant occasional drink bar pour (max 2 times per visit, ~12s at drink bar then back to booth)
-        if (state.outing.type === 'restaurant' && pet.currentRoom === 'restaurant' && !duoWalk && !pet.toiletState) {
+        // Restaurant occasional drink bar pour inside restaurant_dining (max 2 times per visit, ~12s at right Drink Bar then back to 2-person booth)
+        if (state.outing.type === 'restaurant' && pet.currentRoom === 'restaurant_dining' && !duoWalk && !pet.toiletState) {
           if (state.restDrinkBarUntil) {
             if (Date.now() >= state.restDrinkBarUntil) {
               state.restDrinkBarUntil = null;
-              pet.currentActivity = 'restaurant'; targetX = 285; targetY = 445;
-              bro.currentActivity = 'restaurant'; bro.tx = 355; bro.ty = 445;
-              if (viewRoomId === 'restaurant') speakAndShow('「斟好冰凍飲品返埋位繼續食大餐！🍽️🥤」');
+              pet.currentActivity = 'restaurant'; targetX = 135; targetY = 445;
+              bro.currentActivity = 'restaurant'; bro.tx = 285; bro.ty = 440;
+              if (viewRoomId === 'restaurant_dining') speakAndShow('「斟好冰凍飲品返埋雙人卡位繼續食大餐！🍽️🥤」');
               updateHUD();
             }
           } else {
@@ -3191,11 +3202,11 @@ html, body {
                 state.restDrinkBarUntil = Date.now() + 12000;
                 const whoPour = Math.random() < 0.5 ? 'pet' : 'bro';
                 if (whoPour === 'pet') {
-                  pet.currentActivity = 'rest_drinkbar'; targetX = 380; targetY = 420;
-                  if (viewRoomId === 'restaurant') speakAndShow('「我去飲品吧斟杯汽水／果汁返嚟呀！🥤✨」');
+                  pet.currentActivity = 'rest_drinkbar'; targetX = 470; targetY = 425;
+                  if (viewRoomId === 'restaurant_dining') speakAndShow('「我去右邊飲品自助區斟杯汽水／果汁返嚟呀！🥤✨」');
                 } else {
-                  bro.currentActivity = 'rest_drinkbar'; bro.tx = 380; bro.ty = 420;
-                  if (viewRoomId === 'restaurant') speakAndShow('「哥哥去飲品吧幫我哋斟杯飲品先！🧃💛」');
+                  bro.currentActivity = 'rest_drinkbar'; bro.tx = 470; bro.ty = 425;
+                  if (viewRoomId === 'restaurant_dining') speakAndShow('「哥哥去右邊飲品自助區幫我哋斟杯飲品先！🧃💛」');
                 }
                 addBladderFromConsume(pet, true);
                 updateHUD(); saveState();
@@ -3674,8 +3685,39 @@ html, body {
         if (pet.currentRoom === 'school_class' && sched.act === 'school_class' && !['school_class', 'window_gaze'].includes(pet.currentActivity)) {
           pet.currentActivity = 'school_class';
         }
-        if (!sched.freeRoam && !sched.isRecess && !pet.toiletState && !pet.backyardUntil && !state.outing?.type && !duoWalk && !transitionState && !pet.homeSeqStage && !pet.detentionUntil && !pet.fridgeStage && ['street', 'main_street', 'konbini', 'mall', 'park', 'park2', 'restaurant'].includes(pet.currentRoom) && !['street', 'main_street'].includes(sched.room)) {
+        if (!sched.freeRoam && !sched.isRecess && !pet.toiletState && !pet.backyardUntil && !state.outing?.type && !duoWalk && !transitionState && !pet.homeSeqStage && !pet.detentionUntil && !pet.fridgeStage && pet.currentRoom !== sched.room && ['street', 'main_street', 'konbini', 'mall', 'park', 'park2', 'restaurant', 'restaurant_dining'].includes(pet.currentRoom) && !['street', 'main_street', 'restaurant', 'restaurant_dining'].includes(sched.room)) {
           startSoloWalk('pet', sched.room, sched.act, '「返到嚟啦！🏠✨」', null);
+        }
+        // Weekday promised restaurant dinner drink bar pour inside restaurant_dining
+        if (!state.outing?.type && sched.room === 'restaurant_dining' && pet.currentRoom === 'restaurant_dining' && !duoWalk && !pet.toiletState) {
+          if (state.restDrinkBarUntil) {
+            if (Date.now() >= state.restDrinkBarUntil) {
+              state.restDrinkBarUntil = null;
+              pet.currentActivity = 'restaurant'; targetX = 135; targetY = 445;
+              if (bro) { bro.currentActivity = 'restaurant'; bro.tx = 285; bro.ty = 440; }
+              if (viewRoomId === 'restaurant_dining') speakAndShow('「斟好冰凍飲品返埋雙人卡位繼續食大餐！🍽️🥤」');
+              updateHUD();
+            }
+          } else {
+            if (!window.__lastRestBarRollAt) window.__lastRestBarRollAt = Date.now();
+            if (Date.now() - window.__lastRestBarRollAt >= 45000 && (state.restDrinkBarCount || 0) < 2) {
+              window.__lastRestBarRollAt = Date.now();
+              if (Math.random() < 0.25) {
+                state.restDrinkBarCount = (state.restDrinkBarCount || 0) + 1;
+                state.restDrinkBarUntil = Date.now() + 12000;
+                const whoPour = Math.random() < 0.5 ? 'pet' : 'bro';
+                if (whoPour === 'pet') {
+                  pet.currentActivity = 'rest_drinkbar'; targetX = 470; targetY = 425;
+                  if (viewRoomId === 'restaurant_dining') speakAndShow('「我去右邊飲品自助區斟杯汽水／果汁返嚟呀！🥤✨」');
+                } else if (bro) {
+                  bro.currentActivity = 'rest_drinkbar'; bro.tx = 470; bro.ty = 425;
+                  if (viewRoomId === 'restaurant_dining') speakAndShow('「哥哥去右邊飲品自助區幫我哋斟杯飲品先！🧃💛」');
+                }
+                addBladderFromConsume(pet, true);
+                updateHUD(); saveState();
+              }
+            }
+          }
         }
         const frAe = (info.isWeekend ? (state.autoEvents && state.autoEvents.weFreeRoam) : (state.autoEvents && state.autoEvents.freeRoam)) || { prob: 50, mins: 1 };
         const frMs = Math.max(15000, (frAe.mins || 1) * 60000);
@@ -4325,7 +4367,7 @@ html, body {
     }
     function saveState() {
       state.savedAt = Date.now();
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); document.getElementById('save-status').textContent = '💾 已自動儲存 · v149'; if (window.__cloudSave) window.__cloudSave(); } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); document.getElementById('save-status').textContent = '💾 已自動儲存 · v151'; if (window.__cloudSave) window.__cloudSave(); } catch (e) {}
     }
 
     // =========================================================================
@@ -4379,7 +4421,7 @@ html, body {
     }
 
     const MALL_AREA_SET = new Set(['mall', 'mall2', 'clothing_store', 'toy_store', 'mall_promenade', 'mall_cafe', 'mall_park1', 'mall_park2', 'mall_park3']);
-    const NIGHT_BG_ROOMS = new Set(['room_hinata', 'room_aniki', 'living', 'kitchen', 'hallway', 'hallway_2f', 'wash_hall', 'bath', 'toilet', 'backyard', 'street', 'street_lane', 'subway_entrance', 'subway_platform', 'train_interior', 'ikebukuro_platform', 'ikebukuro_exit', 'ikebukuro_animate_ext', 'ikebukuro_animate_manga', 'ikebukuro_sunshine_ext', 'ikebukuro_sunshine_in', 'ikebukuro_hotel_ext', 'ikebukuro_hotel_lobby', 'ikebukuro_hotel_room', 'street_cross', 'street_mid', 'street2', 'street3', 'ice_cream', 'supermarket', 'main_street', 'main_street2', 'bus_interior', 'theme_park_gate', 'theme_park1', 'theme_park2', 'theme_park3', 'theme_park4', 'park_entrance', 'park', 'park2', 'park3', 'park4', 'mall_gate', 'mall', 'mall2', 'clothing_store', 'toy_store', 'mall_promenade', 'mall_cafe', 'mall_park1', 'mall_park2', 'mall_park3', 'restaurant', 'school_gate', 'school_class', 'school_court', 'school_water', 'school_hall', 'school_tuckshop', 'school_toilet', 'school_infirmary', 'pharmacy', 'hospital', 'canteen', 'park_toilet', 'mall_toilet', 'rest_toilet']);
+    const NIGHT_BG_ROOMS = new Set(['room_hinata', 'room_aniki', 'living', 'kitchen', 'hallway', 'hallway_2f', 'wash_hall', 'bath', 'toilet', 'backyard', 'street', 'street_lane', 'subway_entrance', 'subway_platform', 'train_interior', 'ikebukuro_platform', 'ikebukuro_exit', 'ikebukuro_animate_ext', 'ikebukuro_animate_manga', 'ikebukuro_sunshine_ext', 'ikebukuro_sunshine_in', 'ikebukuro_hotel_ext', 'ikebukuro_hotel_lobby', 'ikebukuro_hotel_room', 'street_cross', 'street_mid', 'street2', 'street3', 'ice_cream', 'supermarket', 'main_street', 'main_street2', 'bus_interior', 'theme_park_gate', 'theme_park1', 'theme_park2', 'theme_park3', 'theme_park4', 'park_entrance', 'park', 'park2', 'park3', 'park4', 'mall_gate', 'mall', 'mall2', 'clothing_store', 'toy_store', 'mall_promenade', 'mall_cafe', 'mall_park1', 'mall_park2', 'mall_park3', 'restaurant', 'restaurant_dining', 'school_gate', 'school_class', 'school_court', 'school_water', 'school_hall', 'school_tuckshop', 'school_toilet', 'school_infirmary', 'pharmacy', 'hospital', 'canteen', 'park_toilet', 'mall_toilet', 'rest_toilet']);
     function drawAnimeRoomBackground(roomId, timeInfo) {
       const h = new Date().getHours();
       const isNight = (h >= 18 || h < 6);
@@ -6875,7 +6917,7 @@ html, body {
         school_gate: ['school_gate','school_hall','school_class','school_tuckshop','school_infirmary','school_court','school_water','school_toilet'],
         park_entrance: ['park_entrance','park','park2','park3','park4','park_toilet'],
         mall_gate: ['mall_gate','mall','mall2','clothing_store','toy_store','mall_promenade','mall_cafe','mall_park1','mall_park2','mall_park3','mall_toilet'],
-        restaurant: ['restaurant','rest_toilet'],
+        restaurant: ['restaurant','restaurant_dining','rest_toilet'],
         pharmacy: ['pharmacy','canteen','hospital'],
         theme_park_gate: ['theme_park_gate','theme_park1','theme_park2','theme_park3','theme_park4','bus_interior'],
         subway_entrance: ['subway_entrance','subway_gate','subway_platform','train_interior'],
@@ -10020,7 +10062,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           const parsed = JSON.parse(raw);
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v149';
+          if (el) el.textContent = '☁️ 雲端已同步 · v151';
         } catch (e) {}
       };
       window.__cloudSave = () => {
@@ -10064,7 +10106,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v149';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v151';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
