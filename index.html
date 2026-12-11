@@ -260,7 +260,7 @@ html, body {
 
     <!-- Footer -->
     <div class="mt-2.5 flex items-center justify-between text-[11px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v148</span>
+      <span id="save-status">💾 已自動儲存 · v149</span>
       
     </div>
 
@@ -1617,7 +1617,7 @@ html, body {
           if (schedMealChk && schedMealChk.act === 'breakfast' && typeof consumeDailyBreakfastFromFridge === 'function') {
             consumeDailyBreakfastFromFridge(evalToday, false);
           }
-          if (evalInfo && !evalInfo.isWeekend && evalInfo.totalMin >= 1030 && evalInfo.totalMin < 1095 && state.afterworkSmPaidDate !== evalToday && typeof runAfterworkSupermarketAutoCheckout === 'function') {
+          if (evalInfo && !evalInfo.isWeekend && evalInfo.totalMin >= 1045 && evalInfo.totalMin < 1095 && state.afterworkSmPaidDate !== evalToday && typeof runAfterworkSupermarketAutoCheckout === 'function') {
             runAfterworkSupermarketAutoCheckout(evalToday, false);
           }
           if (schedMealChk && ((evalInfo && evalInfo.isWeekend && schedMealChk.act === 'lunch') || schedMealChk.act === 'dinner') && typeof prepareHomeMealFromKitchen === 'function') {
@@ -1684,20 +1684,29 @@ html, body {
               pet.dailyAutoCounts = { date: evalToday, toilet: 0, konbiniAsk: 0, parkAsk: 0, backyardAsk: 0, schoolMail: 0, snackBuy: 0 };
             }
             const offSlotTag = `${evalToday}_${schedMealChk.key}`;
-            // 2a. Offline snack buy during recess (tuckshop) or street commute (vending machine)
-            const canOffBuy = Boolean(schedMealChk.isRecess || ['wd_go_st', 'wd_go_cr', 'wd_hw_cr', 'wd_hw_st'].includes(schedMealChk.key));
-            if (canOffBuy && pet.lastOffSnackBuySlot !== offSlotTag) {
+            // 2a. Offline snack buy: guaranteed 1 buy per recess at school_tuckshop (matching online), probabilistic for commute vending machine
+            if (schedMealChk.isRecess && pet.recessBuySlot !== offSlotTag) {
+              pet.recessBuySlot = offSlotTag;
+              pet.lastOffSnackBuySlot = offSlotTag;
+              const mListR = (ensureShopMenus().school_tuckshop || []).filter(id => (pet.pocketMoney || 0) >= getSnackCfg(id).price);
+              if (mListR.length > 0) {
+                const pickIdR = mListR[Math.floor(Math.random() * mListR.length)];
+                const vCfgR = getSnackCfg(pickIdR);
+                pet.pocketMoney -= vCfgR.price;
+                recordPurchaseLog(pet, '學校小食部', `${vCfgR.emoji} ${vCfgR.name}`, vCfgR.price, '翔陽零用錢', nowEval);
+                pet.snacks[pickIdR] = (pet.snacks[pickIdR] || 0) + 1;
+              }
+            } else if (['wd_go_st', 'wd_go_cr', 'wd_sm_ret', 'wd_sm_early'].includes(schedMealChk.key) && pet.lastOffSnackBuySlot !== offSlotTag) {
               pet.lastOffSnackBuySlot = offSlotTag;
               const aeSbO = (state.autoEvents && state.autoEvents.snackBuy) || { prob: 20, maxPerDay: 2 };
               const sbCntO = pet.dailyAutoCounts.snackBuy || 0;
               if (aeSbO.prob > 0 && aeSbO.maxPerDay > 0 && sbCntO < aeSbO.maxPerDay && Math.random() < (aeSbO.prob / 100)) {
-                const mKeyO = schedMealChk.isRecess ? 'tuckshop' : (schedMealChk.room === 'street_cross' ? 'cross_vend' : 'street_vend');
+                const mKeyO = schedMealChk.room === 'street_cross' ? 'cross_vend' : 'street_vend';
                 const mListO = ensureShopMenus()[mKeyO] || [];
                 if (mListO.length > 0) {
                   const pickIdO = mListO[Math.floor(Math.random() * mListO.length)];
                   const vCfgO = getSnackCfg(pickIdO);
-                  const broWithO = ['wd_go_st', 'wd_go_cr', 'wd_hw_cr', 'wd_hw_st'].includes(schedMealChk.key);
-                  if (broWithO && pet.coins >= vCfgO.price) {
+                  if (pet.coins >= vCfgO.price) {
                     pet.dailyAutoCounts.snackBuy = sbCntO + 1;
                     pet.coins -= vCfgO.price;
                     recordCoinLog(pet, `🥤 汽水機代買${vCfgO.name}`, -vCfgO.price, pet.coins, nowEval);
@@ -1706,7 +1715,7 @@ html, body {
                   } else if ((pet.pocketMoney || 0) >= vCfgO.price) {
                     pet.dailyAutoCounts.snackBuy = sbCntO + 1;
                     pet.pocketMoney -= vCfgO.price;
-                    recordPurchaseLog(pet, schedMealChk.isRecess ? '學校小食部' : (MAP_ROOMS[schedMealChk.room]?.name || '街道'), `${vCfgO.emoji} ${vCfgO.name}`, vCfgO.price, '翔陽零用錢', nowEval);
+                    recordPurchaseLog(pet, MAP_ROOMS[schedMealChk.room]?.name || '街道', `${vCfgO.emoji} ${vCfgO.name}`, vCfgO.price, '翔陽零用錢', nowEval);
                     pet.snacks[pickIdO] = (pet.snacks[pickIdO] || 0) + 1;
                   }
                 }
@@ -4316,7 +4325,7 @@ html, body {
     }
     function saveState() {
       state.savedAt = Date.now();
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); document.getElementById('save-status').textContent = '💾 已自動儲存 · v148'; if (window.__cloudSave) window.__cloudSave(); } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); document.getElementById('save-status').textContent = '💾 已自動儲存 · v149'; if (window.__cloudSave) window.__cloudSave(); } catch (e) {}
     }
 
     // =========================================================================
@@ -10011,7 +10020,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           const parsed = JSON.parse(raw);
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v148';
+          if (el) el.textContent = '☁️ 雲端已同步 · v149';
         } catch (e) {}
       };
       window.__cloudSave = () => {
@@ -10055,7 +10064,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v148';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v149';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
