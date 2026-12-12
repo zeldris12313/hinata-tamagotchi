@@ -39,7 +39,7 @@ html, body {
       color: #2d1e12;
       overflow-x: hidden;
     }
-    .tama-shell { max-height: calc(100dvh - 16px); overflow-y: auto; scrollbar-width: none; 
+    .tama-shell { 
       background: linear-gradient(165deg, #ff8533 0%, #ff6314 52%, #e64900 100%);
       box-shadow: 0 24px 50px rgba(217, 72, 15, 0.35), inset 0 6px 14px rgba(255, 255, 255, 0.5), inset 0 -10px 20px rgba(124, 35, 0, 0.35);
       border: 5px solid #fff7f0;
@@ -63,17 +63,41 @@ html, body {
     .boot-badge { background: linear-gradient(165deg, #ff8533 0%, #ff6314 55%, #e64900 100%); border: 4px solid #fff7f0; border-radius: 28px; padding: 18px 28px; color: #fff; font-weight: 900; font-size: 16px; box-shadow: 0 18px 40px rgba(217,72,15,0.28); display: flex; align-items: center; gap: 10px; }
     .boot-ball { display: inline-block; animation: bootBounce 0.7s ease-in-out infinite alternate; font-size: 24px; }
     @keyframes bootBounce { from { transform: translateY(0); } to { transform: translateY(-7px); } }
+
+    /* v153: fit the whole game on one phone screen, locked like a real game */
+    body { height: 100dvh; padding: max(6px, env(safe-area-inset-top)) 8px max(6px, env(safe-area-inset-bottom)); touch-action: none; }
+    .tama-shell { height: 100%; max-height: 100%; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px 8px; border-radius: 2.2rem; touch-action: none; }
+    .app-header { flex: none; }
+    .app-header h1 { font-size: 15px; }
+    .app-header .grid { grid-template-columns: repeat(3, auto); }
+    .app-header button { padding: 2px 7px; font-size: 10px; line-height: 1.35; }
+    .screen-frame { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; padding: 8px; }
+    .canvas-wrap { flex: none; margin: 0 auto; }
+    .stat-bars { flex: none; }
+    .quick-controls { flex: none; }
+    .quick-controls button { padding-top: 4px; padding-bottom: 4px; }
+    .bottom-dock { flex: none; }
+    .dock-tray { height: clamp(98px, 16.5dvh, 132px); }
+    .app-footer { flex: none; line-height: 1.2; }
+    .overflow-y-auto { touch-action: pan-y; }
+    @media (max-height: 720px) {
+      .tama-shell { padding: 8px 10px 6px; gap: 4px; border-radius: 1.8rem; }
+      .app-header h1 { font-size: 14px; }
+      #header-sub { display: none; }
+      .dock-tray { height: clamp(84px, 15dvh, 104px); }
+      .screen-frame { padding: 6px; }
+    }
     html:not(.tw-ready) .tama-shell { opacity: 0; }
     html.tw-ready .tama-shell { opacity: 1; transition: opacity 0.18s ease; }
   </style>
 </head>
-<body class="flex flex-col items-center justify-center p-3 sm:p-5">
+<body class="flex flex-col items-center justify-center">
   <div id="boot-splash"><div class="boot-badge"><span class="boot-ball">🏐</span><span>日向翔陽載入中…</span></div></div>
 
-  <div class="tama-shell w-full max-w-md rounded-[3rem] p-4 sm:p-5 relative">
+  <div class="tama-shell w-full max-w-md relative">
 
     <!-- Top Bezel -->
-    <div class="flex items-center justify-between mb-2 px-1.5 text-white">
+    <div class="app-header flex items-center justify-between px-1 text-white">
       <div class="flex items-center gap-2">
         <span class="w-8 h-8 rounded-full bg-white/25 flex items-center justify-center text-base border-2 border-white/50">🏐</span>
         <div>
@@ -91,7 +115,7 @@ html, body {
     </div>
 
     <!-- Screen Frame -->
-    <div class="bg-[#2d1e12] p-2.5 rounded-[1.75rem] shadow-inner">
+    <div class="screen-frame bg-[#2d1e12] rounded-[1.5rem] shadow-inner">
       <!-- Top Mini HUD (現實時間已鎖定，不可手動調整) -->
       <div class="bg-[#fef3c7] border-b-2 border-[#2d1e12] rounded-t-2xl px-2.5 py-1.5 space-y-1 text-[11px] font-bold text-[#2d1e12]">
         <div class="flex items-center justify-between gap-1 whitespace-nowrap">
@@ -109,7 +133,7 @@ html, body {
       </div>
 
       <!-- 600x600 HD Anime Room Canvas -->
-      <div class="relative w-full aspect-square bg-[#2d1e12] overflow-hidden">
+      <div id="canvas-wrap" class="canvas-wrap relative bg-[#2d1e12] overflow-hidden">
         <img id="canvas-bg-backdrop" alt="" class="pointer-events-none absolute inset-0 w-full h-full object-cover" />
         <canvas id="game-canvas" width="600" height="600" class="hd-canvas relative z-[1] w-full h-full block cursor-pointer"></canvas>
 
@@ -200,7 +224,7 @@ html, body {
       </div>
 
       <!-- Stat Bars -->
-      <div class="bg-[#fff7ed] border-t-2 border-[#2d1e12] rounded-b-2xl px-3 py-1.5 grid grid-cols-3 gap-x-2 gap-y-1.5 text-[11px] font-bold">
+      <div class="stat-bars bg-[#fff7ed] border-t-2 border-[#2d1e12] rounded-b-2xl px-2 py-1 grid grid-cols-4 gap-x-2 text-[10px] font-bold">
         <div id="stat-box-hunger" class="cursor-pointer rounded-lg hover:bg-amber-100/70 px-0.5 transition">
           <div class="flex justify-between mb-0.5"><span>🍙 飽食</span><span id="val-hunger">80%</span></div>
           <div class="border border-[#2d1e12] bg-white h-2.5 rounded-full overflow-hidden"><div id="bar-hunger" class="h-full bg-amber-500 transition-all duration-300" style="width:80%"></div></div>
@@ -217,13 +241,11 @@ html, body {
           <div class="flex justify-between mb-0.5"><span>🚽 尿意</span><span id="val-bladder">0%</span></div>
           <div class="border border-[#2d1e12] bg-white h-2.5 rounded-full overflow-hidden"><div id="bar-bladder" class="h-full bg-sky-400 transition-all duration-300" style="width:0%"></div></div>
         </div>
-        <div></div>
-        <div></div>
       </div>
     </div>
 
     <!-- Quick Controls -->
-    <div class="mt-1.5 grid grid-cols-5 gap-1">
+    <div class="quick-controls grid grid-cols-5 gap-1">
       <button id="btn-zoom" type="button" class="ctrl-pill bg-white hover:bg-orange-50 rounded-xl py-1 px-1 text-[10px] font-black flex items-center justify-center gap-0.5 whitespace-nowrap">
         <span id="zoom-icon">🔍</span><span id="zoom-label">特寫</span>
       </button>
@@ -242,7 +264,7 @@ html, body {
     </div>
 
     <!-- Bottom Interactive Dock -->
-    <div class="mt-2.5 bg-[#fff7ed] ui-card rounded-2xl p-2">
+    <div class="bottom-dock bg-[#fff7ed] ui-card rounded-2xl p-2">
       <div class="flex items-center justify-between mb-1.5">
         <div class="flex gap-1 items-center">
           <button id="tab-food" type="button" class="px-2 py-0.5 rounded-lg text-[11px] font-black border-2 border-[#2d1e12] bg-orange-500 text-white">🍱 餵食</button>
@@ -256,12 +278,12 @@ html, body {
           <button id="btn-act-next" type="button" class="px-1.5 py-0.5 rounded bg-amber-100 hover:bg-amber-200 border border-[#2d1e12] text-[10px] font-black">▶</button>
         </div>
       </div>
-      <div id="dock-tray" class="grid grid-cols-4 grid-rows-2 gap-1.5 h-[132px]"></div>
+      <div id="dock-tray" class="dock-tray grid grid-cols-4 grid-rows-2 gap-1.5"></div>
     </div>
 
     <!-- Footer -->
-    <div class="mt-2.5 flex items-center justify-between text-[11px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v152</span>
+    <div class="app-footer flex items-center justify-between text-[10px] text-orange-100 px-2">
+      <span id="save-status">💾 已自動儲存 · v153</span>
       
     </div>
 
@@ -2376,8 +2398,9 @@ html, body {
                     state.iceCreamState = { stage: 'choosing', until: dtSlotStart.getTime() + 5 * 60 * 1000, hinataFlavor: null, broFlavor: null };
                   }
                 } else {
-                  const targetR = (loc === 'park' && elapsedMsSlot > 20 * 60 * 1000) ? 'park2' : loc;
+                  const targetR = loc === 'restaurant' ? 'restaurant_dining' : ((loc === 'park' && elapsedMsSlot > 20 * 60 * 1000) ? 'park2' : loc);
                   stepDuoIntoRoom(targetR, loc === 'park' ? 'park_walk' : loc, true, `「已經準時去咗【${MAP_ROOMS[targetR]?.name}】約會中！❤️」`);
+                  if (loc === 'restaurant') { targetX = 135; targetY = 445; petX = 135; petY = 445; if (state.brother) { state.brother.px = 285; state.brother.py = 440; state.brother.tx = 285; state.brother.ty = 440; } viewRoomId = 'restaurant_dining'; }
                   if (loc === 'mall' && elapsedMsSlot >= 30 * 60 * 1000 && pet.mallCafeDate !== today) {
                     pet.mallCafeDate = today;
                     const payC = Math.min(pet.coins, 30); pet.coins -= payC;
@@ -2793,8 +2816,9 @@ html, body {
                     state.iceCreamState = { stage: 'choosing', until: dtSlotStart.getTime() + 5 * 60 * 1000, hinataFlavor: null, broFlavor: null };
                   }
                 } else {
-                  const targetR = (loc === 'park' && elapsedMsSlot > 20 * 60 * 1000) ? 'park2' : loc;
+                  const targetR = loc === 'restaurant' ? 'restaurant_dining' : ((loc === 'park' && elapsedMsSlot > 20 * 60 * 1000) ? 'park2' : loc);
                   stepDuoIntoRoom(targetR, loc === 'park' ? 'park_walk' : loc, true, `「已經準時去咗【${MAP_ROOMS[targetR]?.name}】約會中！❤️」`);
+                  if (loc === 'restaurant') { targetX = 135; targetY = 445; petX = 135; petY = 445; if (state.brother) { state.brother.px = 285; state.brother.py = 440; state.brother.tx = 285; state.brother.ty = 440; } viewRoomId = 'restaurant_dining'; }
                   if (loc === 'mall' && elapsedMsSlot >= 30 * 60 * 1000 && pet.mallCafeDate !== today) {
                     pet.mallCafeDate = today;
                     const payC = Math.min(pet.coins, 30); pet.coins -= payC;
@@ -3168,7 +3192,18 @@ html, body {
             }
           }
         }
-        // Restaurant occasional drink bar pour inside restaurant_dining (max 2 times per visit, ~12s at right Drink Bar then back to 2-person booth)
+        // Restaurant meals belong in the dining area (right side), never the entrance.
+      if (state.outing && state.outing.type === 'restaurant' && pet.currentRoom === 'restaurant' && !duoWalk && !pet.toiletState) {
+        pet.currentRoom = 'restaurant_dining'; pet.currentActivity = 'restaurant';
+        petX = 135; petY = 445; targetX = 135; targetY = 445;
+        if (bro && bro.currentRoom === 'restaurant' && !bro.toiletState) {
+          bro.currentRoom = 'restaurant_dining'; bro.currentActivity = 'restaurant';
+          bro.px = 285; bro.py = 440; bro.tx = 285; bro.ty = 440;
+        }
+        if (viewRoomId === 'restaurant') viewRoomId = 'restaurant_dining';
+        updateHUD(); saveState();
+      }
+      // Restaurant occasional drink bar pour inside restaurant_dining (max 2 times per visit, ~12s at right Drink Bar then back to 2-person booth)
         if (state.outing.type === 'restaurant' && pet.currentRoom === 'restaurant_dining' && !duoWalk && !pet.toiletState) {
           if (state.restDrinkBarUntil) {
             if (Date.now() >= state.restDrinkBarUntil) {
@@ -4368,6 +4403,10 @@ html, body {
           const dest = state.outing.type === 'restaurant' ? 'restaurant_dining' : state.outing.type;
           if (MAP_ROOMS[dest] && pet.currentRoom !== dest) { pet.currentRoom = dest; }
           if (bro && MAP_ROOMS[dest] && bro.currentRoom !== dest) { bro.currentRoom = dest; }
+          if (state.outing.type === 'restaurant' && !state.restDrinkBarUntil) {
+            pet.currentActivity = 'restaurant'; targetX = 135; targetY = 445;
+            if (bro && !bro.toiletState) { bro.currentActivity = 'restaurant'; bro.tx = 285; bro.ty = 440; }
+          }
         }
         if (Number.isFinite(targetX)) petX = targetX;
         if (Number.isFinite(targetY)) petY = targetY;
@@ -4442,7 +4481,7 @@ html, body {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         _saveDirty = false; _lastSaveAt = Date.now();
         const el = document.getElementById('save-status');
-        if (el) el.textContent = '💾 已自動儲存 · v152';
+        if (el) el.textContent = '💾 已自動儲存 · v153';
         if (window.__cloudSave) window.__cloudSave();
       } catch (e) {
         const el = document.getElementById('save-status');
@@ -10108,6 +10147,39 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
     }
     updateHeaderDateTime();
     setInterval(updateHeaderDateTime, 10000);
+
+    // v153: size the square game screen to whatever height is left, so the
+    // whole interface always fits the phone with no up/down scrolling.
+    function fitGameLayout() {
+      const shell = document.querySelector('.tama-shell');
+      const wrap = document.getElementById('canvas-wrap');
+      if (!shell || !wrap) return;
+      const frame = shell.querySelector('.screen-frame');
+      const hud = frame ? frame.firstElementChild : null;
+      let used = 0;
+      for (const el of [shell.querySelector('.app-header'), hud,
+                        shell.querySelector('.stat-bars'),
+                        shell.querySelector('.quick-controls'),
+                        shell.querySelector('.bottom-dock'),
+                        shell.querySelector('.app-footer')]) {
+        if (el) used += el.offsetHeight;
+      }
+      const ss = getComputedStyle(shell);
+      const fs = frame ? getComputedStyle(frame) : null;
+      const padY = parseFloat(ss.paddingTop) + parseFloat(ss.paddingBottom) +
+                   (fs ? parseFloat(fs.paddingTop) + parseFloat(fs.paddingBottom) : 0);
+      const availH = shell.clientHeight - used - 30 - padY;
+      const availW = frame ? frame.clientWidth - (fs ? parseFloat(fs.paddingLeft) + parseFloat(fs.paddingRight) : 0) : shell.clientWidth;
+      const size = Math.max(170, Math.floor(Math.min(availW, availH)));
+      wrap.style.width = size + 'px';
+      wrap.style.height = size + 'px';
+    }
+    window.addEventListener('resize', fitGameLayout);
+    window.addEventListener('orientationchange', () => setTimeout(fitGameLayout, 60));
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', fitGameLayout);
+    document.addEventListener('touchmove', (e) => {
+      if (!e.target.closest('.overflow-y-auto, input, textarea')) e.preventDefault();
+    }, { passive: false });
     const _revealApp = () => {
       document.documentElement.classList.add('tw-ready');
       const sp = document.getElementById('boot-splash');
@@ -10115,6 +10187,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
     };
     setTimeout(_revealApp, 1500);
     try {
+      fitGameLayout();
       loadState();
       if (!MAP_ROOMS[viewRoomId]) viewRoomId = ensurePetState(state.activeCharId).currentRoom;
       loadAssets();
@@ -10122,6 +10195,8 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       updateHUD();
       if (typeof checkBreakfastLowAlert === 'function') checkBreakfastLowAlert();
       gameLoop();
+      requestAnimationFrame(fitGameLayout);
+      setTimeout(fitGameLayout, 300);
     } catch (bootErr) { console.error('Boot error:', bootErr); }
     const _revealWhenReady = () => {
       try { renderSingleFrame(); } catch (_) {}
@@ -10175,7 +10250,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           lastCloudAt = Date.now();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v152';
+          if (el) el.textContent = '☁️ 雲端已同步 · v153';
         } catch (e) {
           const el = document.getElementById('save-status');
           if (el) el.textContent = '⚠️ 雲端同步失敗，進度已存喺手機';
@@ -10223,7 +10298,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v152';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v153';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
