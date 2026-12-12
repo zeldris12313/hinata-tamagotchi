@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <style>html,body{background:#ffd8be !important;margin:0;}.tama-shell::-webkit-scrollbar { display: none; }
     </style>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <link rel="icon" type="image/png" href="./icon.png?v=69">
   <link rel="apple-touch-icon" href="./icon.png?v=69">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -28,7 +28,7 @@ html, body {
       inset: 0;
       width: 100%;
       height: 100dvh;
-      touch-action: manipulation;
+      touch-action: none;
       -webkit-overflow-scrolling: auto;
     }
     body {
@@ -64,27 +64,27 @@ html, body {
     .boot-ball { display: inline-block; animation: bootBounce 0.7s ease-in-out infinite alternate; font-size: 24px; }
     @keyframes bootBounce { from { transform: translateY(0); } to { transform: translateY(-7px); } }
 
-    /* v153: fit the whole game on one phone screen, locked like a real game */
+    /* v154: fit the whole game on one phone screen, locked like a real game */
     body { height: 100dvh; padding: max(6px, env(safe-area-inset-top)) 8px max(6px, env(safe-area-inset-bottom)); touch-action: none; }
     .tama-shell { height: 100%; max-height: 100%; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px 8px; border-radius: 2.2rem; touch-action: none; }
     .app-header { flex: none; }
     .app-header h1 { font-size: 15px; }
-    .app-header .grid { grid-template-columns: repeat(3, auto); }
+    .app-header .grid { grid-template-columns: repeat(2, auto); }
     .app-header button { padding: 2px 7px; font-size: 10px; line-height: 1.35; }
-    .screen-frame { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; padding: 8px; }
+    .screen-frame { flex: none; display: flex; flex-direction: column; padding: 8px; }
     .canvas-wrap { flex: none; margin: 0 auto; }
     .stat-bars { flex: none; }
     .quick-controls { flex: none; }
     .quick-controls button { padding-top: 4px; padding-bottom: 4px; }
     .bottom-dock { flex: none; }
-    .dock-tray { height: clamp(98px, 16.5dvh, 132px); }
+    .dock-tray { height: 132px; }
     .app-footer { flex: none; line-height: 1.2; }
     .overflow-y-auto { touch-action: pan-y; }
     @media (max-height: 720px) {
       .tama-shell { padding: 8px 10px 6px; gap: 4px; border-radius: 1.8rem; }
       .app-header h1 { font-size: 14px; }
       #header-sub { display: none; }
-      .dock-tray { height: clamp(84px, 15dvh, 104px); }
+      .dock-tray { height: 104px; }
       .screen-frame { padding: 6px; }
     }
     html:not(.tw-ready) .tama-shell { opacity: 0; }
@@ -224,7 +224,7 @@ html, body {
       </div>
 
       <!-- Stat Bars -->
-      <div class="stat-bars bg-[#fff7ed] border-t-2 border-[#2d1e12] rounded-b-2xl px-2 py-1 grid grid-cols-4 gap-x-2 text-[10px] font-bold">
+      <div class="stat-bars bg-[#fff7ed] border-t-2 border-[#2d1e12] rounded-b-2xl px-3 py-1.5 grid grid-cols-3 gap-x-2 gap-y-1.5 text-[11px] font-bold">
         <div id="stat-box-hunger" class="cursor-pointer rounded-lg hover:bg-amber-100/70 px-0.5 transition">
           <div class="flex justify-between mb-0.5"><span>🍙 飽食</span><span id="val-hunger">80%</span></div>
           <div class="border border-[#2d1e12] bg-white h-2.5 rounded-full overflow-hidden"><div id="bar-hunger" class="h-full bg-amber-500 transition-all duration-300" style="width:80%"></div></div>
@@ -241,6 +241,8 @@ html, body {
           <div class="flex justify-between mb-0.5"><span>🚽 尿意</span><span id="val-bladder">0%</span></div>
           <div class="border border-[#2d1e12] bg-white h-2.5 rounded-full overflow-hidden"><div id="bar-bladder" class="h-full bg-sky-400 transition-all duration-300" style="width:0%"></div></div>
         </div>
+        <div></div>
+        <div></div>
       </div>
     </div>
 
@@ -283,7 +285,7 @@ html, body {
 
     <!-- Footer -->
     <div class="app-footer flex items-center justify-between text-[10px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v153</span>
+      <span id="save-status">💾 已自動儲存 · v154</span>
       
     </div>
 
@@ -4481,7 +4483,7 @@ html, body {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         _saveDirty = false; _lastSaveAt = Date.now();
         const el = document.getElementById('save-status');
-        if (el) el.textContent = '💾 已自動儲存 · v153';
+        if (el) el.textContent = '💾 已自動儲存 · v154';
         if (window.__cloudSave) window.__cloudSave();
       } catch (e) {
         const el = document.getElementById('save-status');
@@ -10148,19 +10150,22 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
     updateHeaderDateTime();
     setInterval(updateHeaderDateTime, 10000);
 
-    // v153: size the square game screen to whatever height is left, so the
+    // v154: size the square game screen to whatever height is left, so the
     // whole interface always fits the phone with no up/down scrolling.
     function fitGameLayout() {
       const shell = document.querySelector('.tama-shell');
       const wrap = document.getElementById('canvas-wrap');
+      const tray = document.getElementById('dock-tray');
       if (!shell || !wrap) return;
       const frame = shell.querySelector('.screen-frame');
       const hud = frame ? frame.firstElementChild : null;
+      const dock = shell.querySelector('.bottom-dock');
+      if (tray) tray.style.height = '98px';
       let used = 0;
       for (const el of [shell.querySelector('.app-header'), hud,
                         shell.querySelector('.stat-bars'),
                         shell.querySelector('.quick-controls'),
-                        shell.querySelector('.bottom-dock'),
+                        dock,
                         shell.querySelector('.app-footer')]) {
         if (el) used += el.offsetHeight;
       }
@@ -10168,15 +10173,22 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       const fs = frame ? getComputedStyle(frame) : null;
       const padY = parseFloat(ss.paddingTop) + parseFloat(ss.paddingBottom) +
                    (fs ? parseFloat(fs.paddingTop) + parseFloat(fs.paddingBottom) : 0);
-      const availH = shell.clientHeight - used - 30 - padY;
+      const avail = shell.clientHeight - used - 30 - padY; // canvas + extra tray height
       const availW = frame ? frame.clientWidth - (fs ? parseFloat(fs.paddingLeft) + parseFloat(fs.paddingRight) : 0) : shell.clientWidth;
-      const size = Math.max(170, Math.floor(Math.min(availW, availH)));
+      const size = Math.max(170, Math.floor(Math.min(availW, avail)));
       wrap.style.width = size + 'px';
       wrap.style.height = size + 'px';
+      if (tray) {
+        const trayH = Math.max(84, Math.min(210, 98 + (avail - size)));
+        tray.style.height = Math.floor(trayH) + 'px';
+      }
     }
     window.addEventListener('resize', fitGameLayout);
     window.addEventListener('orientationchange', () => setTimeout(fitGameLayout, 60));
     if (window.visualViewport) window.visualViewport.addEventListener('resize', fitGameLayout);
+    window.addEventListener('load', () => { fitGameLayout(); setTimeout(fitGameLayout, 500); setTimeout(fitGameLayout, 1500); });
+    document.addEventListener('gesturestart', (e) => e.preventDefault());
+    document.addEventListener('dblclick', (e) => e.preventDefault());
     document.addEventListener('touchmove', (e) => {
       if (!e.target.closest('.overflow-y-auto, input, textarea')) e.preventDefault();
     }, { passive: false });
@@ -10250,7 +10262,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           lastCloudAt = Date.now();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v153';
+          if (el) el.textContent = '☁️ 雲端已同步 · v154';
         } catch (e) {
           const el = document.getElementById('save-status');
           if (el) el.textContent = '⚠️ 雲端同步失敗，進度已存喺手機';
@@ -10298,7 +10310,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v153';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v154';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
