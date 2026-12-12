@@ -2,14 +2,15 @@
 <html lang="zh-HK">
 <head>
   <meta charset="UTF-8" />
-  <style>html,body{background:#ffd8be !important;margin:0;}</style>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <style>html,body{background:#ffd8be !important;margin:0;}.tama-shell::-webkit-scrollbar { display: none; }
+    </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <link rel="icon" type="image/png" href="./icon.png?v=69">
   <link rel="apple-touch-icon" href="./icon.png?v=69">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="theme-color" content="#ffd8be">
-  <link rel="manifest" href="./manifest.json?v=146">
+  <link rel="manifest" href="./manifest.json?v=147">
   <title>Q版動漫電子雞｜日向翔陽生活養成記</title>
   <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
@@ -38,7 +39,7 @@ html, body {
       color: #2d1e12;
       overflow-x: hidden;
     }
-    .tama-shell {
+    .tama-shell { max-height: calc(100dvh - 16px); overflow-y: auto; scrollbar-width: none; 
       background: linear-gradient(165deg, #ff8533 0%, #ff6314 52%, #e64900 100%);
       box-shadow: 0 24px 50px rgba(217, 72, 15, 0.35), inset 0 6px 14px rgba(255, 255, 255, 0.5), inset 0 -10px 20px rgba(124, 35, 0, 0.35);
       border: 5px solid #fff7f0;
@@ -260,7 +261,7 @@ html, body {
 
     <!-- Footer -->
     <div class="mt-2.5 flex items-center justify-between text-[11px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v151</span>
+      <span id="save-status">💾 已自動儲存 · v152</span>
       
     </div>
 
@@ -640,7 +641,7 @@ html, body {
     }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=121').catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=122').catch(() => {});
       });
     }
     let _lastPreloadedRoom = null;
@@ -1222,7 +1223,7 @@ html, body {
       if (typeof p.bondExp !== 'number' || !Number.isFinite(p.bondExp)) p.bondExp = 0;
       if (!p.statLogs) p.statLogs = { hunger: [], mood: [], energy: [], bladder: [] };
       if (!Array.isArray(p.purchaseLogs)) p.purchaseLogs = [];
-      p.purchaseLogs = p.purchaseLogs.filter(l => l && l.location !== '超級市場');
+      if (p.purchaseLogs.some(l => !l || l.location === '超級市場')) p.purchaseLogs = p.purchaseLogs.filter(l => l && l.location !== '超級市場');
       if (!Array.isArray(p.coinLogs)) p.coinLogs = [];
       if (!state.balance.sleep) state.balance.sleep = { hunger: -4, energy: 25, mood: 0 };
       if (!state.balance.supermarket) state.balance.supermarket = { hunger: -10, energy: -10, mood: 0 };
@@ -1285,7 +1286,7 @@ html, body {
       if (!state.autoEvents.snackBuy) state.autoEvents.snackBuy = { prob: 20, maxPerDay: 2 };
       if (!state.autoEvents.snackEat) state.autoEvents.snackEat = { prob: 35 };
       if (typeof state.broSoloMode !== 'boolean') state.broSoloMode = false;
-      if (!p.dailyAutoCounts || p.dailyAutoCounts.date !== today) p.dailyAutoCounts = { date: today, toilet: 0, konbiniAsk: 0, parkAsk: 0 };
+      if (!p.dailyAutoCounts || p.dailyAutoCounts.date !== today) p.dailyAutoCounts = { date: today, toilet: 0, konbiniAsk: 0, parkAsk: 0, backyardAsk: 0, schoolMail: 0, snackBuy: 0 };
       if (!state.dates) state.dates = {};
       if (!state.mailbox) state.mailbox = { items: [], lastMailDate: null, lastInviteDate: null };
       if (!state.brother) state.brother = { currentRoom: 'living', currentActivity: 'tea', px: 380, py: 440, tx: 380, ty: 440, scheduleSlotKey: null };
@@ -2324,15 +2325,7 @@ html, body {
           }
         }
       }
-      const aeSm = (state.autoEvents && state.autoEvents.schoolMail) || { prob: 5, maxPerDay: 1 };
-      const smCnt = (pet.dailyAutoCounts && pet.dailyAutoCounts.schoolMail) || 0;
-      if (Date.now() - APP_BOOT_AT >= 120000 && !info.isWeekend && info.totalMin >= 530 && info.totalMin < 1020 && aeSm.prob > 0 && aeSm.maxPerDay > 0 && smCnt < aeSm.maxPerDay && (!pet.lastSchoolMailAt || Date.now() - pet.lastSchoolMailAt >= (aeSm.maxPerDay >= 10 ? 600000 : (aeSm.maxPerDay >= 5 ? 1080000 : 1680000))) && Math.random() < (aeSm.prob / 100)) {
-        pet.lastSchoolMailAt = Date.now();
-        if (!pet.dailyAutoCounts) pet.dailyAutoCounts = { date: today, toilet: 0, konbiniAsk: 0, parkAsk: 0, schoolMail: 0 };
-        pet.dailyAutoCounts.schoolMail = smCnt + 1;
-        state.mailbox.lastMailDate = today;
-        pushSmsMessage({ sender: 'hinata', type: 'letter', read: false, timeStr: info.label, text: pickHinataLetter() });
-        }
+      // School letters are sent only by hinata_push_bot.mjs, so the game and bot never roll twice.
       // Execute confirmed date slot if today is a scheduled date (13:35-21:35)
       if (state.dates && state.dates[today] && state.dates[today].confirmed) {
         const slots = state.dates[today].slots || {};
@@ -2749,15 +2742,7 @@ html, body {
           }
         }
       }
-      const aeSm = (state.autoEvents && state.autoEvents.schoolMail) || { prob: 5, maxPerDay: 1 };
-      const smCnt = (pet.dailyAutoCounts && pet.dailyAutoCounts.schoolMail) || 0;
-      if (animateTransition && Date.now() - APP_BOOT_AT >= 120000 && !info.isWeekend && info.totalMin >= 530 && info.totalMin < 1020 && aeSm.prob > 0 && aeSm.maxPerDay > 0 && smCnt < aeSm.maxPerDay && (!pet.lastSchoolMailAt || Date.now() - pet.lastSchoolMailAt >= (aeSm.maxPerDay >= 10 ? 600000 : (aeSm.maxPerDay >= 5 ? 1080000 : 1680000))) && Math.random() < (aeSm.prob / 100)) {
-        pet.lastSchoolMailAt = Date.now();
-        if (!pet.dailyAutoCounts) pet.dailyAutoCounts = { date: today, toilet: 0, konbiniAsk: 0, parkAsk: 0, schoolMail: 0 };
-        pet.dailyAutoCounts.schoolMail = smCnt + 1;
-        state.mailbox.lastMailDate = today;
-        pushSmsMessage({ sender: 'hinata', type: 'letter', read: false, timeStr: info.label, text: pickHinataLetter() });
-        }
+      // School letters are sent only by hinata_push_bot.mjs, so the game and bot never roll twice.
       // Execute confirmed date slot if today is a scheduled date (13:35-21:35)
       if (state.dates && state.dates[today] && state.dates[today].confirmed) {
         const slots = state.dates[today].slots || {};
@@ -4318,6 +4303,84 @@ html, body {
       saveState();
     }
 
+
+    // Opening/resuming/cloud-apply: place both characters where the life
+    // schedule says they are *now*, before the first visible frame, so the
+    // player never sees the old saved position flash into the new one.
+    function snapCharactersToSchedule() {
+      const pet = ensurePetState(state.activeCharId);
+      const bro = state.brother;
+      const info = getCurrentHourInfo();
+      const sched = getScheduledState(info);
+      const bSched = getBrotherScheduledState(info);
+      const now = Date.now();
+      duoWalk = null; petWalk = null; broWalk = null; transitionState = null;
+      if (typeof rally !== 'undefined' && rally.active) { rally.active = false; const mh = document.getElementById('mg-hud'); if (mh) mh.classList.add('hidden'); }
+      const outingActive = Boolean(state.outing && state.outing.type && (!state.outing.returnAt || state.outing.returnAt > now));
+      const special = Boolean(pet.fainted || pet.recoverStage || pet.toiletState || (bro && bro.toiletState) ||
+        outingActive || state.supermarketTrip || state.supperState || state.iceCreamState ||
+        (state.gamingReturnAt && state.gamingReturnAt > now) ||
+        (pet.backyardUntil && pet.backyardUntil > now) ||
+        (pet.detentionUntil && pet.detentionUntil > now));
+      if (!special) {
+        // Keep a same-slot free-roam / same-room autonomous spot; otherwise
+        // the schedule is the source of truth for where they are now.
+        const keepPetSpot = pet.scheduleSlotKey === sched.key && pet.currentActivity !== 'walking' &&
+          ((sched.freeRoam && FREE_ROAM_ROOMS.includes(pet.currentRoom)) || pet.currentRoom === sched.room);
+        if (keepPetSpot) {
+          const furn = (ROOM_FURNITURE[pet.currentRoom] || []).find(f => f.act === pet.currentActivity);
+          petX = furn ? Math.max(80, furn.px - 35) : sched.px;
+          petY = furn ? furn.py : sched.py;
+          targetX = petX; targetY = petY;
+        } else {
+          pet.scheduleSlotKey = sched.key;
+          pet.currentRoom = sched.room;
+          pet.currentActivity = sched.act;
+          if (sched.outfit != null) pet.outfitIdx = sched.outfit;
+          const pose = (typeof getCommutePose === 'function') ? getCommutePose(sched.key, now) : null;
+          petX = pose ? pose.x : sched.px;
+          petY = pose ? pose.y : sched.py;
+          targetX = petX; targetY = petY;
+        }
+        if (bro) {
+          const keepBroSpot = bro.scheduleSlotKey === bSched.key && bro.currentActivity !== 'walking' &&
+            ((bSched.followHinata && bro.currentRoom === pet.currentRoom) || bro.currentRoom === bSched.room);
+          bro.scheduleSlotKey = bSched.key;
+          if (keepBroSpot) {
+            bro.px = Number.isFinite(bro.tx) ? bro.tx : bro.px;
+            bro.py = Number.isFinite(bro.ty) ? bro.ty : bro.py;
+          } else if (bSched.followHinata && !state.broSoloMode) {
+            bro.currentRoom = pet.currentRoom;
+            bro.currentActivity = pet.currentActivity;
+            bro.px = Math.min(500, petX + 75); bro.py = petY;
+          } else {
+            bro.currentRoom = bSched.room;
+            bro.currentActivity = bSched.act;
+            bro.px = bSched.px; bro.py = bSched.py;
+          }
+          bro.tx = bro.px; bro.ty = bro.py;
+        }
+      } else {
+        // Special scene (outing/supper/gaming/toilet/recovery...): keep the
+        // scene, but snap coordinates to their targets so nobody walks in
+        // from a stale saved position.
+        if (outingActive && !pet.toiletState && !pet.recoverStage) {
+          const dest = state.outing.type === 'restaurant' ? 'restaurant_dining' : state.outing.type;
+          if (MAP_ROOMS[dest] && pet.currentRoom !== dest) { pet.currentRoom = dest; }
+          if (bro && MAP_ROOMS[dest] && bro.currentRoom !== dest) { bro.currentRoom = dest; }
+        }
+        if (Number.isFinite(targetX)) petX = targetX;
+        if (Number.isFinite(targetY)) petY = targetY;
+        if (bro) {
+          if (Number.isFinite(bro.tx)) bro.px = bro.tx;
+          if (Number.isFinite(bro.ty)) bro.py = bro.ty;
+        }
+      }
+      viewRoomId = (followTarget === 'bro' && bro) ? bro.currentRoom : pet.currentRoom;
+      lastFreeRoamAt = now; lastPetAutoActAt = now; lastBroAutoActAt = now; lastDuoEventAt = now;
+      if (typeof preloadRoomAndNeighbors === 'function') { try { preloadRoomAndNeighbors(viewRoomId); } catch (e) {} }
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -4351,7 +4414,9 @@ html, body {
       applyTimeStatsDelta(pet, Date.now() - (pet.lastUpdated || Date.now()));
       if (typeof cleanupExpiredOutingAndPromises === 'function') cleanupExpiredOutingAndPromises(Date.now());
       lastFreeRoamAt = Date.now();
+      snapCharactersToSchedule();
       syncScheduleActivity(pet, false);
+      snapCharactersToSchedule();
       updateMailboxBadge();
       if (pet.pendingCleanReward) setTimeout(() => openCleanRewardModal(), 600);
     }
@@ -4365,10 +4430,35 @@ html, body {
         <button type="button" data-clean-reward="pat" class="px-3 py-1.5 rounded-xl bg-rose-400 hover:bg-rose-500 text-white border-2 border-[#2d1e12] text-xs font-black">🤚 摸摸頭 (+50心情)</button>`;
       box.classList.remove('hidden');
     }
-    function saveState() {
+    // Auto-save: coalesce the many saveState() calls into at most one local
+    // write every 2 seconds, and always flush when the app is hidden/closed
+    // so leaving the game never loses progress.
+    let _saveDirty = false, _saveTimer = null, _lastSaveAt = 0;
+    function flushSaveState() {
+      if (_saveTimer) { clearTimeout(_saveTimer); _saveTimer = null; }
+      if (!_saveDirty) return;
       state.savedAt = Date.now();
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); document.getElementById('save-status').textContent = '💾 已自動儲存 · v151'; if (window.__cloudSave) window.__cloudSave(); } catch (e) {}
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        _saveDirty = false; _lastSaveAt = Date.now();
+        const el = document.getElementById('save-status');
+        if (el) el.textContent = '💾 已自動儲存 · v152';
+        if (window.__cloudSave) window.__cloudSave();
+      } catch (e) {
+        const el = document.getElementById('save-status');
+        if (el) el.textContent = '⚠️ 手機存檔失敗，請勿關閉遊戲';
+      }
     }
+    function saveState(force = false) {
+      _saveDirty = true;
+      if (force) { flushSaveState(); return; }
+      if (_saveTimer) return;
+      const wait = Math.max(0, 2000 - (Date.now() - _lastSaveAt));
+      _saveTimer = setTimeout(flushSaveState, wait);
+    }
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushSaveState(); });
+    window.addEventListener('pagehide', flushSaveState);
+    window.addEventListener('beforeunload', flushSaveState);
 
     // =========================================================================
     // 3. 保留互動音效（已移除 TTS 語音合成）
@@ -5312,12 +5402,14 @@ html, body {
       }
     }
 
+    let _lastSyncAt = 0;
     function updateAI() {
       if (!Number.isFinite(petX) || !Number.isFinite(petY)) { petX = 300; petY = 440; }
       if (state.brother && (!Number.isFinite(state.brother.px) || !Number.isFinite(state.brother.py))) { state.brother.px = 360; state.brother.py = 440; }
       const char = getActiveChar(), pet = ensurePetState(char.id);
       const now = Date.now(), idleSec = (now - lastInteractAt) / 1000;
-      syncScheduleActivity(pet, true);
+      const _syncInterval = (duoWalk || petWalk || broWalk || transitionState) ? 250 : 1000;
+      if (now - _lastSyncAt >= _syncInterval) { _lastSyncAt = now; syncScheduleActivity(pet, true); }
 
       if (followTarget === 'hinata' && !isZoomed && viewRoomId !== pet.currentRoom) {
         viewRoomId = pet.currentRoom; updateHUD();
@@ -5685,7 +5777,9 @@ html, body {
       return { x: ((clientX - r.left) / r.width) * 600, y: ((clientY - r.top) / r.height) * 600 };
     }
     function pickLine(a) { return a[Math.floor(Math.random() * a.length)]; }
-    function showToast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.remove('hidden'); setTimeout(() => t.classList.add('hidden'), 2400); }
+    let _toastTimer = null;
+    function showToast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.remove('hidden'); clearTimeout(_toastTimer); _toastTimer = setTimeout(() => t.classList.add('hidden'), 2400); }
+    function escapeHtml(v) { return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
     function isTouchingHinata(cx, cy) {
       if (isZoomed) return Math.hypot(cx - 300, cy - 300) <= 230;
@@ -5851,6 +5945,7 @@ html, body {
         showToast(pet.hunger >= 100 ? '翔陽已經飽飽❤️' : '8 小時內已經餵咗 3 次，已經飽飽❤️');
         return;
       }
+      if (pet.coins < food.cost) { showToast('金幣唔夠！玩「🏐 雙人對打」或「✊ 包剪揼」賺金幣'); return; }
       if (pet.fainted) {
         pet.fainted = false;
         pet.currentActivity = 'happy';
@@ -5859,7 +5954,6 @@ html, body {
         showToast('餵食成功！翔陽醒返啦！✨');
       }
       pet.feedTimestamps.push(nowMs);
-      if (pet.coins < food.cost) { showToast('金幣唔夠！玩「🏐 雙人對打」或「✊ 包剪揼」賺金幣'); return; }
       pet.coins -= food.cost; recordCoinLog(pet, `🍱 餵食 ${food.name}`, -food.cost, pet.coins);
       const fh0 = pet.hunger, fm0 = pet.mood, fe0 = pet.energy;
       pet.hunger = Math.min(100, pet.hunger + (food.hunger || 0));
@@ -8635,7 +8729,7 @@ html, body {
             <img src="./assets/chibiJersey.png?v=69" class="w-8 h-8 rounded-full border-2 border-[#2d1e12] bg-amber-100 object-cover object-top shrink-0" alt="翔陽" />
             <div class="bg-rose-50 border-2 border-rose-400 rounded-2xl rounded-tl-sm p-2.5 text-[11px] font-bold max-w-[80%] shadow-xs">
               <div class="text-rose-700 font-black mb-1">💌 約會邀請（${it.date} ${it.slot}）</div>
-              <div class="mb-1.5 text-[#2d1e12]">${it.text}</div>
+              <div class="mb-1.5 text-[#2d1e12]">${escapeHtml(it.text)}</div>
               <div class="flex flex-wrap gap-1.5">
                 <button type="button" data-inv-idx="${idx}" data-inv-ans="yes" class="px-2.5 py-1 rounded-lg bg-emerald-500 text-white border border-[#2d1e12] text-[10px] font-black">💖 答應 (+70心情/精力)</button>
                 <button type="button" data-inv-idx="${idx}" data-inv-ans="no" class="px-2.5 py-1 rounded-lg bg-slate-200 text-[#2d1e12] border border-[#2d1e12] text-[10px] font-black">😢 拒絕 (-20心情)</button>
@@ -8646,8 +8740,8 @@ html, body {
         if (isBro) {
           return `<div class="flex items-end justify-end gap-1.5">
             <div class="flex flex-col items-end max-w-[78%]">
-              <div class="bg-orange-400 text-white border-2 border-[#2d1e12] rounded-2xl rounded-tr-sm px-3 py-1.5 text-xs font-bold shadow-xs">${it.text}</div>
-              <span class="text-[9px] text-slate-500 mt-0.5 pr-1">${it.timeStr || ''}</span>
+              <div class="bg-orange-400 text-white border-2 border-[#2d1e12] rounded-2xl rounded-tr-sm px-3 py-1.5 text-xs font-bold shadow-xs">${escapeHtml(it.text)}</div>
+              <span class="text-[9px] text-slate-500 mt-0.5 pr-1">${escapeHtml(it.timeStr || '')}</span>
             </div>
             <img src="./assets/chibiBrother.png?v=69" class="w-8 h-8 rounded-full border-2 border-[#2d1e12] bg-sky-100 object-cover object-top shrink-0" alt="哥哥" />
           </div>`;
@@ -8655,8 +8749,8 @@ html, body {
         return `<div class="flex items-end gap-1.5">
           <img src="./assets/chibiJersey.png?v=69" class="w-8 h-8 rounded-full border-2 border-[#2d1e12] bg-amber-100 object-cover object-top shrink-0" alt="翔陽" />
           <div class="flex flex-col items-start max-w-[78%]">
-            <div class="bg-white text-[#2d1e12] border-2 border-[#2d1e12] rounded-2xl rounded-tl-sm px-3 py-1.5 text-xs font-bold shadow-xs whitespace-pre-line">${it.text}</div>
-            <span class="text-[9px] text-slate-500 mt-0.5 pl-1">${it.timeStr || ''}</span>
+            <div class="bg-white text-[#2d1e12] border-2 border-[#2d1e12] rounded-2xl rounded-tl-sm px-3 py-1.5 text-xs font-bold shadow-xs whitespace-pre-line">${escapeHtml(it.text)}</div>
+            <span class="text-[9px] text-slate-500 mt-0.5 pl-1">${escapeHtml(it.timeStr || '')}</span>
           </div>
         </div>`;
       }).join('') : '<div class="text-center text-xs text-slate-500 py-8">暫時未有短訊紀錄～點擊下方選擇關心訊息開始傾計吧！📱</div>';
@@ -9515,7 +9609,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       const numBtn = e.target.closest('[data-num-key]');
       if (numBtn) {
         const { numKey, numDelta, numMin, numSuf, numSign } = numBtn.dataset;
-        const curV = (state.balance[numKey] !== undefined) ? state.balance[numKey] : ((defaultState.balance && defaultState.balance[numKey] !== undefined) ? defaultState.balance[numKey] : 0);
+        const curV = (state.balance[numKey] !== undefined) ? state.balance[numKey] : 0;
         let nv = Math.max(Number(numMin ?? 0), curV + Number(numDelta));
         if (numSuf === "%") nv = Math.min(100, nv);
         state.balance[numKey] = nv;
@@ -9972,7 +10066,9 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
         cleanupExpiredOutingAndPromises(nowC);
         duoWalk = null; petWalk = null; broWalk = null; transitionState = null;
         lastFreeRoamAt = Date.now();
+        if (typeof snapCharactersToSchedule === 'function') snapCharactersToSchedule();
         if (typeof syncScheduleActivity === 'function') syncScheduleActivity(pet, false);
+        if (typeof snapCharactersToSchedule === 'function') snapCharactersToSchedule();
         if (typeof renderDock === 'function') renderDock();
       }
       if (typeof checkLowStatBarkAlerts === 'function') checkLowStatBarkAlerts(pet);
@@ -10020,17 +10116,30 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
     setTimeout(_revealApp, 1500);
     try {
       loadState();
-      viewRoomId = ensurePetState(state.activeCharId).currentRoom;
+      if (!MAP_ROOMS[viewRoomId]) viewRoomId = ensurePetState(state.activeCharId).currentRoom;
       loadAssets();
       renderDock();
       updateHUD();
       if (typeof checkBreakfastLowAlert === 'function') checkBreakfastLowAlert();
       gameLoop();
     } catch (bootErr) { console.error('Boot error:', bootErr); }
+    const _revealWhenReady = () => {
+      try { renderSingleFrame(); } catch (_) {}
+      const bgKey = 'bg_' + viewRoomId;
+      const bgUrl = (typeof ASSET_URLS !== 'undefined') ? (ASSET_URLS[bgKey] || ASSET_URLS['bg_living']) : null;
+      if (!bgUrl || (typeof sprites !== 'undefined' && sprites[bgKey])) { requestAnimationFrame(_revealApp); return; }
+      const img = new Image();
+      let done = false;
+      const finish = () => { if (!done) { done = true; try { renderSingleFrame(); } catch (_) {} _revealApp(); } };
+      img.onload = () => { try { sprites[bgKey] = img; } catch (_) {} finish(); };
+      img.onerror = finish;
+      setTimeout(finish, 1200);
+      img.src = bgUrl;
+    };
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', () => requestAnimationFrame(_revealApp));
+      document.addEventListener('DOMContentLoaded', () => requestAnimationFrame(_revealWhenReady));
     } else {
-      requestAnimationFrame(_revealApp);
+      requestAnimationFrame(_revealWhenReady);
     }
   </script>
 
@@ -10051,24 +10160,31 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       const db = getFirestore(app);
       const saveRef = doc(db, "hinata_saves", "main");
       let saveTimer = null;
+      let lastCloudAt = 0;
       let applyingRemote = false;
       let initialCloudLoaded = false;
       const hadLocalOnBoot = !!localStorage.getItem('chibi_tama_nohara_v6');
       const flushCloudSave = async () => {
+        if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
         if (applyingRemote || !initialCloudLoaded) return;
+        if (Date.now() < (window.__suppressCloudUntil || 0)) return;
         try {
           const raw = localStorage.getItem('chibi_tama_nohara_v6');
           if (!raw) return;
           const parsed = JSON.parse(raw);
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
+          lastCloudAt = Date.now();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v151';
-        } catch (e) {}
+          if (el) el.textContent = '☁️ 雲端已同步 · v152';
+        } catch (e) {
+          const el = document.getElementById('save-status');
+          if (el) el.textContent = '⚠️ 雲端同步失敗，進度已存喺手機';
+        }
       };
       window.__cloudSave = () => {
-        if (applyingRemote || !initialCloudLoaded) return;
-        clearTimeout(saveTimer);
-        saveTimer = setTimeout(flushCloudSave, 250);
+        if (applyingRemote || !initialCloudLoaded || saveTimer) return;
+        const wait = Math.max(250, 20000 - (Date.now() - lastCloudAt), (window.__suppressCloudUntil || 0) - Date.now());
+        saveTimer = setTimeout(flushCloudSave, wait);
       };
       window.addEventListener('pagehide', flushCloudSave);
       document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushCloudSave(); });
@@ -10097,6 +10213,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
         const shouldApplyRemote = (firstSync && isFreshDefaultBoot) || (remoteTs > cmpLocalTs && remoteLv >= localLv && cur !== data.payload) || (remoteLv > localLv);
         if (shouldApplyRemote) {
           applyingRemote = true;
+          window.__suppressCloudUntil = Date.now() + 10000;
           localStorage.setItem('chibi_tama_nohara_v6', data.payload);
           if (typeof loadState === 'function') loadState();
           try {
@@ -10106,7 +10223,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v151';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v152';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
@@ -10118,9 +10235,9 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
             if (lp && Array.isArray(rItems) && rItems.length) {
               if (!lp.mailbox) lp.mailbox = { items: [], lastMailDate: null, lastInviteDate: null, recentLetterIdxs: [] };
               if (!Array.isArray(lp.mailbox.items)) lp.mailbox.items = [];
-              const existingKeys = new Set(lp.mailbox.items.map(it => `${it.sender}|${it.timeStr}|${it.text}`));
+              const existingKeys = new Set(lp.mailbox.items.map(it => `${it.sender}|${it.timeStr}|${escapeHtml(it.text)}`));
               for (const it of rItems) {
-                const k = `${it.sender}|${it.timeStr}|${it.text}`;
+                const k = `${it.sender}|${it.timeStr}|${escapeHtml(it.text)}`;
                 if (!existingKeys.has(k)) {
                   lp.mailbox.items.push(it);
                   existingKeys.add(k);
@@ -10149,6 +10266,9 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
             flushCloudSave();
           }
         }
+      }, () => {
+        const el = document.getElementById('save-status');
+        if (el) el.textContent = '⚠️ 雲端連接失敗，進度已存喺手機';
       });
     } catch (e) {}
   </script>

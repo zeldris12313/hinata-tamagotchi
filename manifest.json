@@ -5,7 +5,7 @@
   "scope": "./",
   "display": "standalone",
   "background_color": "#ffd8be",
-  "theme_color": "#f97316",
+  "theme_color": "#ffd8be",
   "icons": [
     {
       "src": "./icon.png",
@@ -13,5 +13,8 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ]
+  ],
+  "id": "./",
+  "lang": "zh-HK",
+  "orientation": "portrait"
 }

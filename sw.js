@@ -1,5 +1,5 @@
-const ASSET_CACHE = 'hinata-assets-v1';
-const HTML_CACHE = 'hinata-html-v1';
+const ASSET_CACHE = 'hinata-assets-v2';
+const HTML_CACHE = 'hinata-html-v2';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -46,6 +46,10 @@ self.addEventListener('notificationclick', (event) => {
     clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
       for (const client of list) {
         if ('focus' in client) {
+          const target = new URL(targetUrl, self.location.href).href;
+          if (client.url !== target && 'navigate' in client) {
+            return client.navigate(target).then((c) => (c || client).focus()).catch(() => client.focus());
+          }
           return client.focus();
         }
       }
@@ -67,8 +71,14 @@ self.addEventListener('fetch', (event) => {
       caches.open(ASSET_CACHE).then(async (cache) => {
         const cached = await cache.match(req);
         if (cached) return cached;
-        const fresh = await fetch(req);
-        if (fresh && fresh.ok) cache.put(req, fresh.clone());
+        let fresh;
+        try { fresh = await fetch(req); } catch (_) {
+          // Offline with a changed ?v= : serve the same image from cache.
+          const stale = await cache.match(req, { ignoreSearch: true });
+          if (stale) return stale;
+          throw _;
+        }
+        if (fresh && fresh.ok) await cache.put(req, fresh.clone());
         return fresh;
       })
     );
@@ -82,7 +92,13 @@ self.addEventListener('fetch', (event) => {
       caches.open(ASSET_CACHE).then(async (cache) => {
         const cached = await cache.match(req);
         if (cached) return cached;
-        const fresh = await fetch(req);
+        let fresh;
+        try { fresh = await fetch(req); } catch (_) {
+          // Offline with a changed ?v= : serve the same image from cache.
+          const stale = await cache.match(req, { ignoreSearch: true });
+          if (stale) return stale;
+          throw _;
+        }
         if (fresh && fresh.ok) {
           const keys = await cache.keys();
           for (const k of keys) {
@@ -93,7 +109,7 @@ self.addEventListener('fetch', (event) => {
               }
             } catch (_) {}
           }
-          cache.put(req, fresh.clone());
+          await cache.put(req, fresh.clone());
         }
         return fresh;
       })
@@ -114,7 +130,7 @@ self.addEventListener('fetch', (event) => {
             }
             return fresh;
           })
-          .catch(() => caches.open(HTML_CACHE).then((c) => c.match(baseUrl)))
+          .catch(() => caches.open(HTML_CACHE).then(async (c) => (await c.match(baseUrl)) || new Response('Offline', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } })))
       );
       return;
     }
@@ -132,7 +148,7 @@ self.addEventListener('fetch', (event) => {
           event.waitUntil(netPromise);
           return cached;
         }
-        return (await netPromise) || cached;
+        return (await netPromise) || cached || new Response('Offline', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
       })
     );
   }
