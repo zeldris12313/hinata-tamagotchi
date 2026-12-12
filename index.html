@@ -64,12 +64,12 @@ html, body {
     .boot-ball { display: inline-block; animation: bootBounce 0.7s ease-in-out infinite alternate; font-size: 24px; }
     @keyframes bootBounce { from { transform: translateY(0); } to { transform: translateY(-7px); } }
 
-    /* v155: fit the whole game on one phone screen, locked like a real game */
+    /* v156: fit the whole game on one phone screen, locked like a real game */
     body { height: 100dvh; padding: max(6px, env(safe-area-inset-top)) 8px max(6px, env(safe-area-inset-bottom)); touch-action: none; }
     .tama-shell { height: 100%; max-height: 100%; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px 8px; border-radius: 2.2rem; touch-action: none; }
     .app-header { flex: none; }
     .app-header h1 { font-size: 15px; }
-    .app-header .grid { grid-template-columns: repeat(2, auto); }
+    .app-header .grid { grid-template-columns: repeat(2, 1fr); width: 172px; }
     .app-header button { padding: 2px 7px; font-size: 10px; line-height: 1.35; }
     .screen-frame { flex: none; display: flex; flex-direction: column; padding: 8px; }
     .canvas-wrap { flex: none; margin: 0 auto; }
@@ -119,8 +119,8 @@ html, body {
       <!-- Top Mini HUD (現實時間已鎖定，不可手動調整) -->
       <div class="bg-[#fef3c7] border-b-2 border-[#2d1e12] rounded-t-2xl px-2.5 py-1.5 space-y-1 text-[11px] font-bold text-[#2d1e12]">
         <div class="flex items-center justify-between gap-1 whitespace-nowrap">
-          <span id="time-display" class="bg-white/90 border border-[#2d1e12] px-1.5 py-0.5 rounded text-[10px] truncate max-w-[138px]">🔒 現實時間</span>
-          <span id="room-title-badge" class="bg-orange-500 text-white px-2 py-0.5 rounded text-[10px] truncate max-w-[105px]">🏠 1F 客廳</span>
+          <span id="time-display" class="bg-white/90 border border-[#2d1e12] px-1.5 py-0.5 rounded text-[10px] truncate max-w-[110px]">🔒 現實時間</span>
+          <span id="room-title-badge" class="bg-orange-500 text-white px-2 py-0.5 rounded text-[10px] truncate max-w-[128px]">🏠 1F 客廳</span>
           <span class="text-[10px] shrink-0">💖Lv.<span id="bond-level">1</span> · <button id="btn-coins-log" type="button" class="font-black text-amber-800 hover:underline cursor-pointer">🪙<span id="coins-count">50</span></button></span>
         </div>
         <div class="flex items-center justify-between text-[10px] bg-white/80 rounded-lg px-2 py-0.5 border border-amber-300 whitespace-nowrap">
@@ -237,12 +237,10 @@ html, body {
           <div class="flex justify-between mb-0.5"><span>⚡ 精力</span><span id="val-energy">90%</span></div>
           <div class="border border-[#2d1e12] bg-white h-2.5 rounded-full overflow-hidden"><div id="bar-energy" class="h-full bg-emerald-500 transition-all duration-300" style="width:90%"></div></div>
         </div>
-        <div id="stat-box-bladder" class="cursor-pointer rounded-lg hover:bg-sky-100/70 px-0.5 transition">
+        <div id="stat-box-bladder" class="cursor-pointer rounded-lg hover:bg-sky-100/70 px-0.5 transition" style="grid-column: 1 / -1;">
           <div class="flex justify-between mb-0.5"><span>🚽 尿意</span><span id="val-bladder">0%</span></div>
           <div class="border border-[#2d1e12] bg-white h-2.5 rounded-full overflow-hidden"><div id="bar-bladder" class="h-full bg-sky-400 transition-all duration-300" style="width:0%"></div></div>
         </div>
-        <div></div>
-        <div></div>
       </div>
     </div>
 
@@ -285,7 +283,7 @@ html, body {
 
     <!-- Footer -->
     <div class="app-footer flex items-center justify-between text-[10px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v155</span>
+      <span id="save-status">💾 已自動儲存 · v156</span>
       
     </div>
 
@@ -4487,7 +4485,7 @@ html, body {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         _saveDirty = false; _lastSaveAt = Date.now();
         const el = document.getElementById('save-status');
-        if (el) el.textContent = '💾 已自動儲存 · v155';
+        if (el) el.textContent = '💾 已自動儲存 · v156';
         if (window.__cloudSave) window.__cloudSave();
       } catch (e) {
         const el = document.getElementById('save-status');
@@ -9246,8 +9244,8 @@ html, body {
       const petRoom = MAP_ROOMS[pet.currentRoom] || MAP_ROOMS.living;
 
       document.getElementById('header-title').textContent = char.name;
-      document.getElementById('btn-sound').textContent = state.soundEnabled ? '🔊' : '🔇';
-      document.getElementById('time-display').textContent = `🔒 ${timeInfo.label} (${sched.label})`;
+      document.getElementById('btn-sound').textContent = state.soundEnabled ? '🔊 聲音' : '🔇 靜音';
+      document.getElementById('time-display').textContent = `🔒 ${timeInfo.label}`;
       const hBtn = document.getElementById('btn-holiday');
       if (hBtn) {
         const tdH = getTodayStr();
@@ -9508,6 +9506,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       playSFX('eat');
       if (o.id === 'school') speakAndShow('「換咗黑學蘭＋無拉鏈衛衣校服！連放大圖都會跟住轉！✨」');
       else if (o.id === 'pajama') speakAndShow('「換咗白色短袖家居服，好爽好舒服！👕」');
+      else if (o.id === 'casualtank') speakAndShow('「換咗便服底衫加便服短褲，喺屋企最舒服！👕」');
       else speakAndShow('「換返烏野10號隊服，熱血晒！🏐」');
       updateHUD(); saveState();
     });
@@ -10154,7 +10153,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
     updateHeaderDateTime();
     setInterval(updateHeaderDateTime, 10000);
 
-    // v155: size the square game screen to whatever height is left, so the
+    // v156: size the square game screen to whatever height is left, so the
     // whole interface always fits the phone with no up/down scrolling.
     function fitGameLayout() {
       const shell = document.querySelector('.tama-shell');
@@ -10266,7 +10265,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           lastCloudAt = Date.now();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v155';
+          if (el) el.textContent = '☁️ 雲端已同步 · v156';
         } catch (e) {
           const el = document.getElementById('save-status');
           if (el) el.textContent = '⚠️ 雲端同步失敗，進度已存喺手機';
@@ -10314,7 +10313,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v155';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v156';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
