@@ -64,7 +64,7 @@ html, body {
     .boot-ball { display: inline-block; animation: bootBounce 0.7s ease-in-out infinite alternate; font-size: 24px; }
     @keyframes bootBounce { from { transform: translateY(0); } to { transform: translateY(-7px); } }
 
-    /* v154: fit the whole game on one phone screen, locked like a real game */
+    /* v155: fit the whole game on one phone screen, locked like a real game */
     body { height: 100dvh; padding: max(6px, env(safe-area-inset-top)) 8px max(6px, env(safe-area-inset-bottom)); touch-action: none; }
     .tama-shell { height: 100%; max-height: 100%; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px 8px; border-radius: 2.2rem; touch-action: none; }
     .app-header { flex: none; }
@@ -285,7 +285,7 @@ html, body {
 
     <!-- Footer -->
     <div class="app-footer flex items-center justify-between text-[10px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v154</span>
+      <span id="save-status">💾 已自動儲存 · v155</span>
       
     </div>
 
@@ -408,6 +408,9 @@ html, body {
       portraitSchoolHappy: "./assets/portraitSchoolHappy.png?v=69",
       portraitPajama: "./assets/portraitPajama.png?v=69",
       portraitPajamaHappy: "./assets/portraitPajamaHappy.png?v=69",
+      chibiCasualTank: "./assets/chibiCasualTank.svg?v=155",
+      portraitCasualTank: "./assets/portraitCasualTank.svg?v=155",
+      portraitCasualTankHappy: "./assets/portraitCasualTankHappy.svg?v=155",
       portraitBath: "./assets/portraitBath.png?v=69",
       portraitBathHappy: "./assets/portraitBathHappy.png?v=69",
       portraitSleepy: "./assets/portraitSleepy.jpg?v=69",
@@ -1065,7 +1068,8 @@ html, body {
     const OUTFITS = [
       { id: 'jersey', name: '烏野隊服', spriteKey: 'chibiJersey', faintKey: 'chibiJerseyFaint', sadKey: 'chibiJerseySad', cryKey: 'chibiJerseyCry', portraitKey: 'portraitJersey', happyKey: 'portraitJerseyHappy' },
       { id: 'school', name: '衛衣校服', spriteKey: 'chibiSchool', faintKey: 'chibiSchoolFaint', sadKey: 'chibiSchoolSad', cryKey: 'chibiSchoolCry', portraitKey: 'portraitSchool', happyKey: 'portraitSchoolHappy' },
-      { id: 'pajama', name: '家居睡衣', spriteKey: 'chibiPajama', portraitKey: 'portraitPajama', happyKey: 'portraitPajamaHappy' }
+      { id: 'pajama', name: '家居睡衣', spriteKey: 'chibiPajama', portraitKey: 'portraitPajama', happyKey: 'portraitPajamaHappy' },
+      { id: 'casualtank', name: '便服底衫', spriteKey: 'chibiCasualTank', faintKey: 'chibiJerseyFaint', sadKey: 'chibiJerseySad', cryKey: 'chibiJerseyCry', portraitKey: 'portraitCasualTank', happyKey: 'portraitCasualTankHappy' }
     ];
 
     const DEFAULT_CHARACTERS = {
@@ -4483,7 +4487,7 @@ html, body {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         _saveDirty = false; _lastSaveAt = Date.now();
         const el = document.getElementById('save-status');
-        if (el) el.textContent = '💾 已自動儲存 · v154';
+        if (el) el.textContent = '💾 已自動儲存 · v155';
         if (window.__cloudSave) window.__cloudSave();
       } catch (e) {
         const el = document.getElementById('save-status');
@@ -10150,7 +10154,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
     updateHeaderDateTime();
     setInterval(updateHeaderDateTime, 10000);
 
-    // v154: size the square game screen to whatever height is left, so the
+    // v155: size the square game screen to whatever height is left, so the
     // whole interface always fits the phone with no up/down scrolling.
     function fitGameLayout() {
       const shell = document.querySelector('.tama-shell');
@@ -10173,7 +10177,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       const fs = frame ? getComputedStyle(frame) : null;
       const padY = parseFloat(ss.paddingTop) + parseFloat(ss.paddingBottom) +
                    (fs ? parseFloat(fs.paddingTop) + parseFloat(fs.paddingBottom) : 0);
-      const avail = shell.clientHeight - used - 30 - padY; // canvas + extra tray height
+      const avail = shell.clientHeight - used - 48 - padY; // canvas + extra tray height
       const availW = frame ? frame.clientWidth - (fs ? parseFloat(fs.paddingLeft) + parseFloat(fs.paddingRight) : 0) : shell.clientWidth;
       const size = Math.max(170, Math.floor(Math.min(availW, avail)));
       wrap.style.width = size + 'px';
@@ -10262,7 +10266,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           lastCloudAt = Date.now();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v154';
+          if (el) el.textContent = '☁️ 雲端已同步 · v155';
         } catch (e) {
           const el = document.getElementById('save-status');
           if (el) el.textContent = '⚠️ 雲端同步失敗，進度已存喺手機';
@@ -10310,7 +10314,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v154';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v155';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
