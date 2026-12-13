@@ -64,7 +64,7 @@ html, body {
     .boot-ball { display: inline-block; animation: bootBounce 0.7s ease-in-out infinite alternate; font-size: 24px; }
     @keyframes bootBounce { from { transform: translateY(0); } to { transform: translateY(-7px); } }
 
-    /* v165: fit the whole game on one phone screen, locked like a real game */
+    /* v166: fit the whole game on one phone screen, locked like a real game */
     body { height: 100dvh; padding: max(6px, env(safe-area-inset-top)) 8px max(6px, env(safe-area-inset-bottom)); touch-action: none; }
     .tama-shell { height: 100%; max-height: 100%; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px 8px; border-radius: 2.2rem; touch-action: none; }
     .app-header { flex: none; }
@@ -285,7 +285,7 @@ html, body {
 
     <!-- Footer -->
     <div class="app-footer flex items-center justify-between text-[10px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v165</span>
+      <span id="save-status">💾 已自動儲存 · v166</span>
       
     </div>
 
@@ -2032,21 +2032,21 @@ html, body {
           return { key: 'wd_aniki_play', room: 'room_aniki', act: 'gaming',     outfit: 2, px: 190, py: 435, label: '與哥哥玩樂時間' };
         }
         if (m < 1260) return { key: 'wd_hw',     room: 'room_hinata',  act: 'homework',     outfit: 2, px: 165, py: 430, label: '溫書做功課' };
-        return               { key: 'wd_living', room: 'living',       act: 'tv',           outfit: 2, px: 330, py: 420, label: '客廳睇電視' };
+        return               { key: 'wd_living', room: 'living',       act: 'tv',           outfit: 2, px: 485, py: 435, label: '客廳睇電視' };
       } else {
         if (m < 600)            return { key: 'we_sleep', room: 'room_hinata', act: 'sleep',     outfit: 2, px: 472, py: 355, label: '放假瞓懶覺' };
         if (m < 620)            return { key: 'we_brush', room: 'bath',        act: 'brush',     outfit: 2, px: 165, py: 440, label: '10:00 起身刷牙' };
         if (m < 640)            return { key: 'we_wait_bfast', room: 'living', act: 'tea',       outfit: 2, px: 270, py: 440, label: '等哥哥煮早餐' };
         if (m < 670)            return { key: 'we_bfast', room: 'kitchen',     act: 'breakfast', outfit: 2, px: 435, py: 455, label: '一齊食假日早餐' };
         if (m < 750)            return { key: 'we_free1', room: 'living',      act: 'tea',       outfit: 2, px: 270, py: 440, label: '假日自由活動', freeRoam: true };
-        if (m < 780)            return { key: 'we_wait_lunch', room: 'living', act: 'tv',        outfit: 2, px: 330, py: 420, label: '等哥哥煮午餐' };
+        if (m < 780)            return { key: 'we_wait_lunch', room: 'living', act: 'tv',        outfit: 2, px: 485, py: 435, label: '等哥哥煮午餐' };
         if (m < 815)            return { key: 'we_lunch', room: 'kitchen',     act: 'lunch',     outfit: 2, px: 435, py: 455, label: '一齊食假日午餐' };
         if (m < 1115)           return { key: 'we_free2', room: 'living',      act: 'tea',       outfit: 2, px: 270, py: 440, label: '假日自由活動', freeRoam: true };
-        if (m < 1145)           return skipDinner ? { key: 'we_free2_sk1', room: 'living', act: 'tv', outfit: 2, px: 330, py: 420, label: '假日自由活動', freeRoam: true } : { key: 'we_wait_din', room: 'living',   act: 'tv',        outfit: 2, px: 330, py: 420, label: '等哥哥煮晚餐' };
-        if (m < 1185)           return skipDinner ? { key: 'we_free2_sk2', room: 'living', act: 'tv', outfit: 2, px: 330, py: 420, label: '假日自由活動', freeRoam: true } : { key: 'we_dinner', room: 'kitchen',    act: 'dinner',    outfit: 2, px: 435, py: 455, label: '一齊食假日晚餐' };
-        if (m < 1295)           return { key: 'we_free3', room: 'living',      act: 'tv',        outfit: 2, px: 330, py: 420, label: '假日自由活動', freeRoam: true };
+        if (m < 1145)           return skipDinner ? { key: 'we_free2_sk1', room: 'living', act: 'tv', outfit: 2, px: 485, py: 435, label: '假日自由活動', freeRoam: true } : { key: 'we_wait_din', room: 'living',   act: 'tv',        outfit: 2, px: 485, py: 435, label: '等哥哥煮晚餐' };
+        if (m < 1185)           return skipDinner ? { key: 'we_free2_sk2', room: 'living', act: 'tv', outfit: 2, px: 485, py: 435, label: '假日自由活動', freeRoam: true } : { key: 'we_dinner', room: 'kitchen',    act: 'dinner',    outfit: 2, px: 435, py: 455, label: '一齊食假日晚餐' };
+        if (m < 1295)           return { key: 'we_free3', room: 'living',      act: 'tv',        outfit: 2, px: 485, py: 435, label: '假日自由活動', freeRoam: true };
         if (m < 1330)           return { key: 'we_bath',  room: 'bath',        act: 'bath',      outfit: 2, px: 405, py: 332, label: '一齊沖涼浸浴' };
-        return                         { key: 'we_free4', room: 'living',      act: 'tv',        outfit: 2, px: 330, py: 420, label: '夜間自由活動', freeRoam: true };
+        return                         { key: 'we_free4', room: 'living',      act: 'tv',        outfit: 2, px: 485, py: 435, label: '夜間自由活動', freeRoam: true };
       }
     }
 
@@ -2094,7 +2094,7 @@ html, body {
           return { key: 'br_play',       room: 'room_aniki', act: 'gaming',        px: 295, py: 435, broFree: true };
         }
         if (m < 1260) return { key: 'br_free_home',  room: 'living',     act: 'tea',           px: 360, py: 440, homeRoam: true };
-        return               { key: 'br_tv',         room: 'living',     act: 'tv',            px: 445, py: 420, broFree: true };
+        return               { key: 'br_tv',         room: 'living',     act: 'tv',            px: 525, py: 375, broFree: true };
       } else {
         if (m < 600)            return { key: 'br_we_sleep', room: 'room_aniki', act: 'sleep',       px: 440, py: 365 };
         if (m < 620)            return { key: 'br_we_brush', room: 'bath',       act: 'brush',       px: 235, py: 440 };
@@ -2107,11 +2107,11 @@ html, body {
         if (m < 825)            return { key: 'br_we_wash2', room: 'kitchen',    act: 'washing_dishes', px: 280, py: 400 };
         if (m < 1115)           return { key: 'br_we_f2',    room: 'living',     act: 'tea',         px: 360, py: 440, followHinata: true };
         if (m < 1145)           return skipDinner ? { key: 'br_we_f2_sk1', room: 'living', act: 'tea', px: 360, py: 440, followHinata: true } : { key: 'br_we_cook_d',room: 'kitchen',    act: 'cook_dinner', px: 255, py: 435 };
-        if (m < 1185)           return skipDinner ? { key: 'br_we_f2_sk2', room: 'living', act: 'tv',  px: 420, py: 420, followHinata: true } : { key: 'br_we_din',   room: 'kitchen',    act: 'dinner',      px: 505, py: 440 };
-        if (m < 1195)           return skipDinner ? { key: 'br_we_f2_sk3', room: 'living', act: 'tv',  px: 420, py: 420, followHinata: true } : { key: 'br_we_wash3', room: 'kitchen',    act: 'washing_dishes', px: 280, py: 400 };
-        if (m < 1295)           return { key: 'br_we_f3',    room: 'living',     act: 'tv',          px: 420, py: 420, followHinata: true };
+        if (m < 1185)           return skipDinner ? { key: 'br_we_f2_sk2', room: 'living', act: 'tv',  px: 525, py: 375, followHinata: true } : { key: 'br_we_din',   room: 'kitchen',    act: 'dinner',      px: 505, py: 440 };
+        if (m < 1195)           return skipDinner ? { key: 'br_we_f2_sk3', room: 'living', act: 'tv',  px: 525, py: 375, followHinata: true } : { key: 'br_we_wash3', room: 'kitchen',    act: 'washing_dishes', px: 280, py: 400 };
+        if (m < 1295)           return { key: 'br_we_f3',    room: 'living',     act: 'tv',          px: 525, py: 375, followHinata: true };
         if (m < 1330)           return { key: 'br_we_bath',  room: 'bath',       act: 'bath',        px: 475, py: 332 };
-        return                         { key: 'br_we_f4',    room: 'living',     act: 'tv',          px: 420, py: 420, followHinata: true };
+        return                         { key: 'br_we_f4',    room: 'living',     act: 'tv',          px: 525, py: 375, followHinata: true };
       }
     }
 
@@ -3609,10 +3609,10 @@ html, body {
         if ((sup.shampooUses ?? 90) <= 0 || (sup.bodywashUses ?? 90) <= 0) {
           showDepletionAlert('bath', '🧴 洗頭水／沐浴露已經用晒！無法浸浴，兩兄弟被迫返去客廳…請盡快買返！');
           if (pet.currentRoom === 'bath') {
-            startCharacterWalkTransition(pet, 'living', 'tv', 330, 420, true);
+            startCharacterWalkTransition(pet, 'living', 'tv', 485, 435, true);
           }
           if (bro.currentRoom === 'bath') {
-            startSoloWalk('bro', 'living', 'tv', null, () => { bro.tx = 445; bro.ty = 420; }, false);
+            startSoloWalk('bro', 'living', 'tv', null, () => { bro.tx = 525; bro.ty = 375; }, false);
           }
         } else if (pet.currentRoom === 'bath' && pet.lastBathDeductKey !== (getTodayStr() + '_' + sched.key)) {
           pet.lastBathDeductKey = getTodayStr() + '_' + sched.key;
@@ -4549,7 +4549,7 @@ html, body {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         _saveDirty = false; _lastSaveAt = Date.now();
         const el = document.getElementById('save-status');
-        if (el) el.textContent = '💾 已自動儲存 · v165';
+        if (el) el.textContent = '💾 已自動儲存 · v166';
         if (window.__cloudSave) window.__cloudSave();
       } catch (e) {
         const el = document.getElementById('save-status');
@@ -4855,7 +4855,8 @@ html, body {
       ctx.translate(cx, cy + (isSquatRep ? 14 : 0));
       ctx.rotate(tilt);
       const sqMul = isSquatRep ? 0.86 : 1;
-      ctx.scale(scale * sx * sqMul, scale * sy * sqMul);
+      const poseMul = poseKey ? 0.68 : ((outfit.blinkChibiKey && spriteKey === outfit.blinkChibiKey) ? 0.82 : 1);
+      ctx.scale(scale * sx * sqMul * poseMul, scale * sy * sqMul * poseMul);
       ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
 
       const isBlinking = (!poseKey && !isHoldingBladder && curPet.mood >= 40 && !isSquatRep && expr !== 'sleep' && expr !== 'waking' && expr !== 'happy' && expr !== 'faint' && expr !== 'sad_rest' && !isPetting) && ((frame % 110) > 104);
@@ -5347,7 +5348,7 @@ html, body {
       const cScaleB = (isCommuteB && window.__commuteScale) ? window.__commuteScale : 1;
       const breathSy = (1 + Math.sin(frame * 0.065 + 1) * 0.02) * cScaleB;
       const breathSx = (1 - Math.sin(frame * 0.065 + 1) * 0.012) * cScaleB;
-      const drawW = broSquare ? 205 : 162, drawH = broSquare ? 205 : 246;
+      const drawW = broSquare ? 300 : 162, drawH = broSquare ? 300 : 246;
 
       ctx.save();
       ctx.fillStyle = 'rgba(0,0,0,0.20)';
@@ -10245,7 +10246,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
     updateHeaderDateTime();
     setInterval(updateHeaderDateTime, 10000);
 
-    // v165: size the square game screen to whatever height is left, so the
+    // v166: size the square game screen to whatever height is left, so the
     // whole interface always fits the phone with no up/down scrolling.
     function fitGameLayout() {
       const shell = document.querySelector('.tama-shell');
@@ -10357,7 +10358,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           lastCloudAt = Date.now();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v165';
+          if (el) el.textContent = '☁️ 雲端已同步 · v166';
         } catch (e) {
           const el = document.getElementById('save-status');
           if (el) el.textContent = '⚠️ 雲端同步失敗，進度已存喺手機';
@@ -10405,7 +10406,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v165';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v166';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
