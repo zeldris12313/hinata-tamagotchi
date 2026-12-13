@@ -64,7 +64,7 @@ html, body {
     .boot-ball { display: inline-block; animation: bootBounce 0.7s ease-in-out infinite alternate; font-size: 24px; }
     @keyframes bootBounce { from { transform: translateY(0); } to { transform: translateY(-7px); } }
 
-    /* v170: fit the whole game on one phone screen, locked like a real game */
+    /* v171: fit the whole game on one phone screen, locked like a real game */
     body { height: 100dvh; padding: max(6px, env(safe-area-inset-top)) 8px max(6px, env(safe-area-inset-bottom)); touch-action: none; }
     .tama-shell { height: 100%; max-height: 100%; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px 8px; border-radius: 2.2rem; touch-action: none; }
     .app-header { flex: none; }
@@ -285,7 +285,7 @@ html, body {
 
     <!-- Footer -->
     <div class="app-footer flex items-center justify-between text-[10px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v170</span>
+      <span id="save-status">💾 已自動儲存 · v171</span>
       
     </div>
 
@@ -550,6 +550,7 @@ html, body {
       chibiJerseyCry: "./assets/chibiJerseyCry.png?v=75",
       chibiSquat: "./assets/chibiSquat.png?v=75.1",
       chibiSquatPajama: "./assets/chibiSquatPajama.png?v=75.1",
+      chibiSquatCasualTank: "./assets/chibiSquatCasualTank.png?v=171",
       chibiSchoolCry: "./assets/chibiSchoolCry.png?v=75",
       bg_school_class_morning: "./assets/bg_school_class_morning.jpg?v=69",
       bg_school_class_night: "./assets/bg_school_class_night.jpg?v=69",
@@ -4553,7 +4554,7 @@ html, body {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         _saveDirty = false; _lastSaveAt = Date.now();
         const el = document.getElementById('save-status');
-        if (el) el.textContent = '💾 已自動儲存 · v170';
+        if (el) el.textContent = '💾 已自動儲存 · v171';
         if (window.__cloudSave) window.__cloudSave();
       } catch (e) {
         const el = document.getElementById('save-status');
@@ -4825,7 +4826,7 @@ html, body {
       if (!isSquatAct && window.__squatStartAt) window.__squatStartAt = 0;
       const isSquatRep = isSquatAct && (((Date.now() - window.__squatStartAt) % 7000) < 5000);
       if (isSquatAct) {
-        const sqPref = (outfit.spriteKey === 'chibiPajama') ? 'chibiSquatPajama' : 'chibiSquat';
+        const sqPref = (outfit.spriteKey === 'chibiPajama') ? 'chibiSquatPajama' : (outfit.id === 'casualtank' ? 'chibiSquatCasualTank' : 'chibiSquat');
         if (!sprites[sqPref]) ensureAsset(sqPref);
         if (!sprites.chibiSquat) ensureAsset('chibiSquat');
         if (isSquatRep) {
@@ -5362,15 +5363,18 @@ html, body {
       const cScaleB = (isCommuteB && window.__commuteScale) ? window.__commuteScale : 1;
       const breathSy = (1 + Math.sin(frame * 0.065 + 1) * 0.02) * cScaleB;
       const breathSx = (1 - Math.sin(frame * 0.065 + 1) * 0.012) * cScaleB;
-      const drawW = broSquare ? 262 : 162, drawH = broSquare ? 262 : 246;
+      const broStandingHome = Boolean(broSquare && broPoseKey === 'chibiBrotherHome');
+      const drawW = broStandingHome ? 384 : (broSquare ? 262 : 162);
+      const drawH = broStandingHome ? 384 : (broSquare ? 262 : 246);
+      const broYOff = broStandingHome ? 32 : (broSquare ? 0 : 22);
 
       ctx.save();
       ctx.fillStyle = 'rgba(0,0,0,0.20)';
-      ctx.beginPath(); ctx.ellipse(bx, by + (broSquare ? 88 : 96), broSquare ? 42 : 50, broSquare ? 11 : 13, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(bx, by + (broSquare && !broStandingHome ? 88 : 96), (broSquare && !broStandingHome) ? 42 : 50, (broSquare && !broStandingHome) ? 11 : 13, 0, 0, Math.PI * 2); ctx.fill();
       ctx.translate(bx, by + bounce);
       ctx.rotate(broTilt);
       ctx.scale(breathSx, breathSy);
-      ctx.drawImage(img, -drawW / 2, -drawH / 2 - (broSquare ? 0 : 22), drawW, drawH);
+      ctx.drawImage(img, -drawW / 2, -drawH / 2 - broYOff, drawW, drawH);
       if (isEating && !isWalking) {
         const bothEatKitchen = (bro.currentRoom === 'kitchen' && pet.currentRoom === 'kitchen' && ['breakfast','lunch','dinner','supper_eat'].includes(act) && ['breakfast','lunch','dinner','supper_eat'].includes(pet.currentActivity));
         if (!bothEatKitchen) {
@@ -10277,7 +10281,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
     updateHeaderDateTime();
     setInterval(updateHeaderDateTime, 10000);
 
-    // v170: size the square game screen to whatever height is left, so the
+    // v171: size the square game screen to whatever height is left, so the
     // whole interface always fits the phone with no up/down scrolling.
     function fitGameLayout() {
       const shell = document.querySelector('.tama-shell');
@@ -10389,7 +10393,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           lastCloudAt = Date.now();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v170';
+          if (el) el.textContent = '☁️ 雲端已同步 · v171';
         } catch (e) {
           const el = document.getElementById('save-status');
           if (el) el.textContent = '⚠️ 雲端同步失敗，進度已存喺手機';
@@ -10437,7 +10441,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v170';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v171';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
