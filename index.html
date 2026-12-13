@@ -64,7 +64,7 @@ html, body {
     .boot-ball { display: inline-block; animation: bootBounce 0.7s ease-in-out infinite alternate; font-size: 24px; }
     @keyframes bootBounce { from { transform: translateY(0); } to { transform: translateY(-7px); } }
 
-    /* v160: fit the whole game on one phone screen, locked like a real game */
+    /* v161: fit the whole game on one phone screen, locked like a real game */
     body { height: 100dvh; padding: max(6px, env(safe-area-inset-top)) 8px max(6px, env(safe-area-inset-bottom)); touch-action: none; }
     .tama-shell { height: 100%; max-height: 100%; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px 8px; border-radius: 2.2rem; touch-action: none; }
     .app-header { flex: none; }
@@ -285,7 +285,7 @@ html, body {
 
     <!-- Footer -->
     <div class="app-footer flex items-center justify-between text-[10px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v160</span>
+      <span id="save-status">💾 已自動儲存 · v161</span>
       
     </div>
 
@@ -412,6 +412,10 @@ html, body {
       chibiCasualTankHappy: "./assets/chibiCasualTankHappy.svg?v=159",
       chibiCasualTankBlink: "./assets/chibiCasualTankBlink.svg?v=160",
       chibiCasualTankSleep: "./assets/chibiCasualTankSleep.svg?v=160",
+      chibiWhiteTee: "./assets/chibiWhiteTee.svg?v=161",
+      chibiWhiteTeeHappy: "./assets/chibiWhiteTeeHappy.svg?v=161",
+      portraitWhiteTee: "./assets/portraitWhiteTee.svg?v=161",
+      portraitWhiteTeeHappy: "./assets/portraitWhiteTeeHappy.svg?v=161",
       portraitCasualTank: "./assets/portraitCasualTank.svg?v=158",
       portraitCasualTankHappy: "./assets/portraitCasualTankHappy.svg?v=158",
       portraitBath: "./assets/portraitBath.png?v=69",
@@ -1072,8 +1076,23 @@ html, body {
       { id: 'jersey', name: '烏野隊服', spriteKey: 'chibiJersey', faintKey: 'chibiJerseyFaint', sadKey: 'chibiJerseySad', cryKey: 'chibiJerseyCry', portraitKey: 'portraitJersey', happyKey: 'portraitJerseyHappy' },
       { id: 'school', name: '衛衣校服', spriteKey: 'chibiSchool', faintKey: 'chibiSchoolFaint', sadKey: 'chibiSchoolSad', cryKey: 'chibiSchoolCry', portraitKey: 'portraitSchool', happyKey: 'portraitSchoolHappy' },
       { id: 'pajama', name: '家居睡衣', spriteKey: 'chibiPajama', portraitKey: 'portraitPajama', happyKey: 'portraitPajamaHappy' },
-      { id: 'casualtank', name: '便服底衫', spriteKey: 'chibiCasualTank', happyChibiKey: 'chibiCasualTankHappy', blinkChibiKey: 'chibiCasualTankBlink', sleepChibiKey: 'chibiCasualTankSleep', faintKey: 'chibiJerseyFaint', sadKey: 'chibiJerseySad', cryKey: 'chibiJerseyCry', portraitKey: 'portraitCasualTank', happyKey: 'portraitCasualTankHappy' }
+      { id: 'casualtank', name: '便服底衫', spriteKey: 'chibiCasualTank', happyChibiKey: 'chibiCasualTankHappy', blinkChibiKey: 'chibiCasualTankBlink', sleepChibiKey: 'chibiCasualTankSleep', faintKey: 'chibiJerseyFaint', sadKey: 'chibiJerseySad', cryKey: 'chibiJerseyCry', portraitKey: 'portraitCasualTank', happyKey: 'portraitCasualTankHappy' },
+      { id: 'whitetee', name: '白色有袖衫', spriteKey: 'chibiWhiteTee', happyChibiKey: 'chibiWhiteTeeHappy', faintKey: 'chibiJerseyFaint', sadKey: 'chibiJerseySad', cryKey: 'chibiJerseyCry', portraitKey: 'portraitWhiteTee', happyKey: 'portraitWhiteTeeHappy' }
     ];
+
+
+    // 著衫規則（哥哥定死）：在家著便服底衫；假日出門／返屋企後再出門著白色有袖衫；
+    // 返學日出門到返屋企前著校服；只有排球場（連飲水處）著排球衫。
+    const HOME_ROOMS = ['room_hinata','room_aniki','hallway_2f','wash_hall','toilet','bath','living','hallway','kitchen','backyard'];
+    function resolveOutfitIdx(pet) {
+      const room = pet.currentRoom || 'living';
+      if (room === 'school_court' || room === 'school_water') return 0; // 排球衫
+      if (HOME_ROOMS.includes(room)) return 3; // 在家：便服底衫
+      const info = getCurrentHourInfo();
+      if (!info.isWeekend && info.totalMin < 1095) return 1; // 返學日未返屋企：校服
+      return 4; // 假日出門／已回家再出門：白色有袖衫
+    }
+    function applyOutfitRule(pet) { pet.outfitIdx = resolveOutfitIdx(pet); return OUTFITS[pet.outfitIdx]; }
 
     const DEFAULT_CHARACTERS = {
       hinata: {
@@ -3310,7 +3329,7 @@ html, body {
       // On load / background resume (!animateTransition), sync Hinata's room to current schedule BEFORE checking toilet so school hours never trigger home toilet
       if (!animateTransition && !pet.toiletState && !(state.outing && state.outing.type) && !pet.recoverStage && !pet.fainted && !sched.freeRoam && !sched.isHomeSeq && pet.currentRoom !== sched.room) {
         pet.scheduleSlotKey = sched.key; pet.currentRoom = sched.room; pet.currentActivity = sched.act;
-        pet.outfitIdx = sched.outfit ?? pet.outfitIdx; petX = sched.px; petY = sched.py; targetX = sched.px; targetY = sched.py;
+        applyOutfitRule(pet); petX = sched.px; petY = sched.py; targetX = sched.px; targetY = sched.py;
         if (followTarget === 'hinata') viewRoomId = sched.room;
       }
       const stepToilet = (charObj, otherObj, isHinata) => {
@@ -3696,7 +3715,7 @@ html, body {
         const keepPetRoom = Boolean(sched.freeRoam && pet.scheduleSlotKey === sched.key && !SCHOOL_ROOMS_SET.has(pet.currentRoom) && !(pet.currentRoom === 'backyard' && !pet.backyardUntil));
         if (!keepPetRoom) {
           pet.scheduleSlotKey = sched.key; pet.currentRoom = sched.room; pet.currentActivity = sched.act;
-          pet.outfitIdx = sched.outfit ?? pet.outfitIdx; petX = sched.px; petY = sched.py; targetX = sched.px; targetY = sched.py;
+          applyOutfitRule(pet); petX = sched.px; petY = sched.py; targetX = sched.px; targetY = sched.py;
         }
         if (bro && !state.broSoloMode) {
           bro.scheduleSlotKey = bSched.key;
@@ -3797,7 +3816,7 @@ html, body {
           showToast('夠鐘下一個行程，已自動中斷打機！⏰');
         }
         pet.scheduleSlotKey = sched.key;
-        pet.outfitIdx = sched.outfit;
+        applyOutfitRule(pet);
         if (animateTransition && pet.currentRoom !== sched.room) {
           if (bSched.followHinata && !state.broSoloMode && !bro.toiletState && bro.currentRoom === pet.currentRoom) {
             startDuoJourney(sched.room, sched.act, null, null, () => {
@@ -4380,7 +4399,7 @@ html, body {
           pet.scheduleSlotKey = sched.key;
           pet.currentRoom = sched.room;
           pet.currentActivity = sched.act;
-          if (sched.outfit != null) pet.outfitIdx = sched.outfit;
+          if (sched.outfit != null) applyOutfitRule(pet);
           const pose = (typeof getCommutePose === 'function') ? getCommutePose(sched.key, now) : null;
           petX = pose ? pose.x : sched.px;
           petY = pose ? pose.y : sched.py;
@@ -4424,6 +4443,7 @@ html, body {
           if (Number.isFinite(bro.ty)) bro.py = bro.ty;
         }
       }
+      applyOutfitRule(pet);
       viewRoomId = (followTarget === 'bro' && bro) ? bro.currentRoom : pet.currentRoom;
       lastFreeRoamAt = now; lastPetAutoActAt = now; lastBroAutoActAt = now; lastDuoEventAt = now;
       if (typeof preloadRoomAndNeighbors === 'function') { try { preloadRoomAndNeighbors(viewRoomId); } catch (e) {} }
@@ -4490,7 +4510,7 @@ html, body {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         _saveDirty = false; _lastSaveAt = Date.now();
         const el = document.getElementById('save-status');
-        if (el) el.textContent = '💾 已自動儲存 · v160';
+        if (el) el.textContent = '💾 已自動儲存 · v161';
         if (window.__cloudSave) window.__cloudSave();
       } catch (e) {
         const el = document.getElementById('save-status');
@@ -5722,7 +5742,7 @@ html, body {
       try {
       frameCount++; updateAI();
       const char = getActiveChar(), pet = ensurePetState(char.id);
-      const outfit = OUTFITS[pet.outfitIdx || 0] || OUTFITS[0];
+      const outfit = applyOutfitRule(pet);
       const timeInfo = getCurrentHourInfo();
       ctx.clearRect(0, 0, 600, 600);
 
@@ -9247,7 +9267,7 @@ html, body {
       if (typeof preloadRoomAndNeighbors === 'function' && typeof viewRoomId === 'string') preloadRoomAndNeighbors(viewRoomId);
       const char = getActiveChar(), pet = ensurePetState(char.id), timeInfo = getCurrentHourInfo();
       const sched = getScheduledState(timeInfo);
-      const outfit = OUTFITS[pet.outfitIdx || 0] || OUTFITS[0];
+      const outfit = applyOutfitRule(pet);
       const viewRoom = MAP_ROOMS[viewRoomId] || MAP_ROOMS.living;
       const petRoom = MAP_ROOMS[pet.currentRoom] || MAP_ROOMS.living;
 
@@ -9509,13 +9529,12 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
     });
     document.getElementById('btn-outfit').addEventListener('click', () => {
       const pet = ensurePetState(state.activeCharId);
-      pet.outfitIdx = ((pet.outfitIdx || 0) + 1) % OUTFITS.length;
-      const o = OUTFITS[pet.outfitIdx];
+      const o = applyOutfitRule(pet);
       playSFX('eat');
-      if (o.id === 'school') speakAndShow('「換咗黑學蘭＋無拉鏈衛衣校服！連放大圖都會跟住轉！✨」');
-      else if (o.id === 'pajama') speakAndShow('「換咗白色短袖家居服，好爽好舒服！👕」');
-      else if (o.id === 'casualtank') speakAndShow('「換咗便服底衫加便服短褲，喺屋企最舒服！👕」');
-      else speakAndShow('「換返烏野10號隊服，熱血晒！🏐」');
+      if (o.id === 'school') speakAndShow('「返學出門著校服，放學返到屋企先換衫！🎒」');
+      else if (o.id === 'casualtank') speakAndShow('「喺屋企著便服底衫加便服短褲，最舒服！👕」');
+      else if (o.id === 'whitetee') speakAndShow('「出門著白色有袖衫，精神晒！👕」');
+      else speakAndShow('「喺排球場先著烏野10號隊服，熱血晒！🏐」');
       updateHUD(); saveState();
     });
 
@@ -10161,7 +10180,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
     updateHeaderDateTime();
     setInterval(updateHeaderDateTime, 10000);
 
-    // v160: size the square game screen to whatever height is left, so the
+    // v161: size the square game screen to whatever height is left, so the
     // whole interface always fits the phone with no up/down scrolling.
     function fitGameLayout() {
       const shell = document.querySelector('.tama-shell');
@@ -10273,7 +10292,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           lastCloudAt = Date.now();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v160';
+          if (el) el.textContent = '☁️ 雲端已同步 · v161';
         } catch (e) {
           const el = document.getElementById('save-status');
           if (el) el.textContent = '⚠️ 雲端同步失敗，進度已存喺手機';
@@ -10321,7 +10340,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v160';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v161';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
