@@ -64,7 +64,7 @@ html, body {
     .boot-ball { display: inline-block; animation: bootBounce 0.7s ease-in-out infinite alternate; font-size: 24px; }
     @keyframes bootBounce { from { transform: translateY(0); } to { transform: translateY(-7px); } }
 
-    /* v162: fit the whole game on one phone screen, locked like a real game */
+    /* v163: fit the whole game on one phone screen, locked like a real game */
     body { height: 100dvh; padding: max(6px, env(safe-area-inset-top)) 8px max(6px, env(safe-area-inset-bottom)); touch-action: none; }
     .tama-shell { height: 100%; max-height: 100%; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px 8px; border-radius: 2.2rem; touch-action: none; }
     .app-header { flex: none; }
@@ -285,7 +285,7 @@ html, body {
 
     <!-- Footer -->
     <div class="app-footer flex items-center justify-between text-[10px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v162</span>
+      <span id="save-status">💾 已自動儲存 · v163</span>
       
     </div>
 
@@ -425,6 +425,24 @@ html, body {
       stickerCurryRice: "./assets/stickerCurryRice.svg?v=162",
       stickerTonkatsuBento: "./assets/stickerTonkatsuBento.svg?v=162",
       stickerGreenTea: "./assets/stickerGreenTea.svg?v=162",
+      stickerBread: "./assets/stickerBread.svg?v=163",
+      stickerSandwich: "./assets/stickerSandwich.svg?v=163",
+      stickerSpamCan: "./assets/stickerSpamCan.svg?v=163",
+      stickerHamCan: "./assets/stickerHamCan.svg?v=163",
+      stickerRiceBag: "./assets/stickerRiceBag.svg?v=163",
+      stickerAppleJuice: "./assets/stickerAppleJuice.svg?v=163",
+      stickerSoda: "./assets/stickerSoda.svg?v=163",
+      stickerBottledTea: "./assets/stickerBottledTea.svg?v=163",
+      stickerSiumai: "./assets/stickerSiumai.svg?v=163",
+      stickerFishball: "./assets/stickerFishball.svg?v=163",
+      stickerSkewer: "./assets/stickerSkewer.svg?v=163",
+      stickerHamburg: "./assets/stickerHamburg.svg?v=163",
+      stickerEggs: "./assets/stickerEggs.svg?v=163",
+      stickerChicken: "./assets/stickerChicken.svg?v=163",
+      stickerMisoSoup: "./assets/stickerMisoSoup.svg?v=163",
+      stickerToiletPaper: "./assets/stickerToiletPaper.svg?v=163",
+      stickerShampoo: "./assets/stickerShampoo.svg?v=163",
+      stickerBodywash: "./assets/stickerBodywash.svg?v=163",
       portraitCasualTank: "./assets/portraitCasualTank.svg?v=158",
       portraitCasualTankHappy: "./assets/portraitCasualTankHappy.svg?v=158",
       portraitBath: "./assets/portraitBath.png?v=69",
@@ -2141,7 +2159,7 @@ html, body {
       if (dir === 'down')  return { ex: 300, ey: 525, ix: 300, iy: 330 };
       return { ex: 540, ey: 440, ix: 60, iy: 440 };
     }
-    let followTarget = null;
+    let followTarget = 'hinata';
     const OUTDOOR_STREET_ROOMS = new Set(['street', 'street_lane', 'subway_entrance', 'ikebukuro_exit', 'ikebukuro_animate_ext', 'ikebukuro_sunshine_ext', 'ikebukuro_hotel_ext', 'street_cross', 'street_mid', 'street2', 'street3', 'main_street', 'main_street2', 'park_entrance', 'park', 'park2', 'park3', 'park4', 'mall_gate', 'mall_park1', 'mall_park2', 'mall_park3', 'school_gate', 'theme_park_gate', 'theme_park1', 'theme_park2', 'theme_park3', 'theme_park4']);
     function getWalkActForRoom(rm) { return OUTDOOR_STREET_ROOMS.has(rm) ? 'street' : 'walking'; }
     function startCharacterWalkTransition(pet, destRoom, destAct, px, py, followView = false) {
@@ -4519,7 +4537,7 @@ html, body {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         _saveDirty = false; _lastSaveAt = Date.now();
         const el = document.getElementById('save-status');
-        if (el) el.textContent = '💾 已自動儲存 · v162';
+        if (el) el.textContent = '💾 已自動儲存 · v163';
         if (window.__cloudSave) window.__cloudSave();
       } catch (e) {
         const el = document.getElementById('save-status');
@@ -5204,7 +5222,8 @@ html, body {
     const IDLE_THOUGHTS_FALLBACK = ['💭 今日天氣唔錯呀～', '💭 今日都要開開心心咁過！', '💭 唔知哥哥而家做緊咩呢？'];
 
 
-    const EMOJI_STICKER = { '🍬':'stickerCandyJuice','🍙':'stickerOnigiri','🥟':'stickerMeatBun','🥐':'stickerCroissantDrink','🍚':'stickerTamagoRice','🍜':'stickerUdon','🍛':'stickerCurryRice','🍱':'stickerTonkatsuBento','🍵':'stickerGreenTea','🍽️':'stickerTonkatsuBento','🍽':'stickerTonkatsuBento' };
+    function stickerImgTag(key, cls) { return key && ASSET_URLS[key] ? `<img src="${ASSET_URLS[key]}" alt="" class="${cls || 'inline-block w-5 h-5 object-contain align-[-4px]'}" draggable="false">` : ''; }
+    const EMOJI_STICKER = { '🍬':'stickerCandyJuice','🍙':'stickerOnigiri','🥟':'stickerMeatBun','🥐':'stickerCroissantDrink','🍚':'stickerTamagoRice','🍜':'stickerUdon','🍛':'stickerCurryRice','🍱':'stickerTonkatsuBento','🍵':'stickerGreenTea','🍽️':'stickerTonkatsuBento','🍽':'stickerTonkatsuBento','🍞':'stickerBread','🥪':'stickerSandwich','🥫':'stickerSpamCan','🍖':'stickerHamCan','🍎':'stickerAppleJuice','🥤':'stickerSoda','🍢':'stickerFishball','🍡':'stickerSkewer','🥩':'stickerHamburg','🥚':'stickerEggs','🍗':'stickerChicken','🥣':'stickerMisoSoup','🍳':'stickerEggs','🍦':'stickerCandyJuice','🍮':'stickerGreenTea' };
     function drawSticker(emoji, x, y, size) {
       const key = EMOJI_STICKER[emoji];
       if (!key) { ctx.font = size + 'px sans-serif'; ctx.fillText(emoji, x, y); return; }
@@ -6876,24 +6895,24 @@ html, body {
     }
 
     const SUPERMARKET_ITEMS = [
-      { id: 'sm_bread',       dept: 'sm_dry',     tier: 'lower',  name: '麵包',       emoji: '🍞', unit: '個', isDrink: false, defPrice: 5,  defH: 15, defE: 8 },
-      { id: 'sm_sandwich',    dept: 'sm_dry',     tier: 'lower',  name: '三文治',     emoji: '🥪', unit: '份', isDrink: false, defPrice: 8,  defH: 20, defE: 10 },
-      { id: 'sm_spam',        dept: 'sm_dry',     tier: 'pantry', name: '午餐肉罐頭', emoji: '🥫', unit: '罐', isDrink: false, defPrice: 12, defH: 18, defE: 10 },
-      { id: 'sm_ham',         dept: 'sm_dry',     tier: 'pantry', name: '火腿罐頭',   emoji: '🍖', unit: '罐', isDrink: false, defPrice: 12, defH: 16, defE: 10 },
-      { id: 'sm_rice',        dept: 'sm_dry',     tier: 'pantry', name: '白米(8kg)',  emoji: '🍚', unit: '包', isDrink: false, isRice: true, defPrice: 40, defH: 0, defE: 0 },
-      { id: 'sm_apple_juice', dept: 'sm_drink',   tier: 'lower',  name: '蘋果汁',     emoji: '🍎', unit: '支', isDrink: true,  defPrice: 6,  defH: 8,  defE: 10 },
-      { id: 'sm_soda',        dept: 'sm_drink',   tier: 'lower',  name: '汽水',       emoji: '🥤', unit: '罐', isDrink: true,  defPrice: 6,  defH: 8,  defE: 10 },
-      { id: 'sm_tea',         dept: 'sm_drink',   tier: 'lower',  name: '茶',         emoji: '🍵', unit: '支', isDrink: true,  defPrice: 5,  defH: 6,  defE: 12 },
-      { id: 'sm_siumai',      dept: 'sm_freezer', tier: 'upper',  name: '雪藏燒賣',   emoji: '🥟', unit: '份', isDrink: false, supperOk: true,  defPrice: 10, defH: 20, defE: 15 },
-      { id: 'sm_fishball',    dept: 'sm_freezer', tier: 'upper',  name: '雪藏魚蛋',   emoji: '🍢', unit: '份', isDrink: false, supperOk: true,  defPrice: 10, defH: 20, defE: 15 },
-      { id: 'sm_skewer',      dept: 'sm_freezer', tier: 'upper',  name: '串燒',       emoji: '🍡', unit: '份', isDrink: false, supperOk: true,  defPrice: 12, defH: 22, defE: 15 },
-      { id: 'sm_hamburg',     dept: 'sm_freezer', tier: 'upper',  name: '漢堡扒',     emoji: '🥩', unit: '份', isDrink: false, supperOk: false, defPrice: 15, defH: 28, defE: 16 },
-      { id: 'sm_egg',         dept: 'sm_freezer', tier: 'lower',  name: '雞蛋',       emoji: '🥚', unit: '份', isDrink: false, defPrice: 6,  defH: 12, defE: 8 },
-      { id: 'sm_chicken',     dept: 'sm_freezer', tier: 'lower',  name: '雞肉',       emoji: '🍗', unit: '份', isDrink: false, defPrice: 14, defH: 26, defE: 16 },
-      { id: 'sm_miso_soup',   dept: 'sm_freezer', tier: 'lower',  name: '麵豉湯',     emoji: '🥣', unit: '份', isDrink: false, defPrice: 8,  defH: 10, defE: 12 },
-      { id: 'sm_tp',          dept: 'sm_tissue',  tier: 'supply', name: '廁紙',       emoji: '🧻', unit: '卷', isSupply: true, defPrice: 10, defH: 0, defE: 0 },
-      { id: 'sm_shampoo',     dept: 'sm_bath',    tier: 'supply', name: '洗頭水',     emoji: '🧴', unit: '支', isSupply: true, defPrice: 18, defH: 0, defE: 0 },
-      { id: 'sm_bodywash',    dept: 'sm_bath',    tier: 'supply', name: '沐浴露',     emoji: '🧼', unit: '支', isSupply: true, defPrice: 18, defH: 0, defE: 0 }
+      { id: 'sm_bread', img: 'stickerBread',       dept: 'sm_dry',     tier: 'lower',  name: '麵包',       emoji: '🍞', unit: '個', isDrink: false, defPrice: 5,  defH: 15, defE: 8 },
+      { id: 'sm_sandwich', img: 'stickerSandwich',    dept: 'sm_dry',     tier: 'lower',  name: '三文治',     emoji: '🥪', unit: '份', isDrink: false, defPrice: 8,  defH: 20, defE: 10 },
+      { id: 'sm_spam', img: 'stickerSpamCan',        dept: 'sm_dry',     tier: 'pantry', name: '午餐肉罐頭', emoji: '🥫', unit: '罐', isDrink: false, defPrice: 12, defH: 18, defE: 10 },
+      { id: 'sm_ham', img: 'stickerHamCan',         dept: 'sm_dry',     tier: 'pantry', name: '火腿罐頭',   emoji: '🍖', unit: '罐', isDrink: false, defPrice: 12, defH: 16, defE: 10 },
+      { id: 'sm_rice', img: 'stickerRiceBag',        dept: 'sm_dry',     tier: 'pantry', name: '白米(8kg)',  emoji: '🍚', unit: '包', isDrink: false, isRice: true, defPrice: 40, defH: 0, defE: 0 },
+      { id: 'sm_apple_juice', img: 'stickerAppleJuice', dept: 'sm_drink',   tier: 'lower',  name: '蘋果汁',     emoji: '🍎', unit: '支', isDrink: true,  defPrice: 6,  defH: 8,  defE: 10 },
+      { id: 'sm_soda', img: 'stickerSoda',        dept: 'sm_drink',   tier: 'lower',  name: '汽水',       emoji: '🥤', unit: '罐', isDrink: true,  defPrice: 6,  defH: 8,  defE: 10 },
+      { id: 'sm_tea', img: 'stickerBottledTea',         dept: 'sm_drink',   tier: 'lower',  name: '茶',         emoji: '🍵', unit: '支', isDrink: true,  defPrice: 5,  defH: 6,  defE: 12 },
+      { id: 'sm_siumai', img: 'stickerSiumai',      dept: 'sm_freezer', tier: 'upper',  name: '雪藏燒賣',   emoji: '🥟', unit: '份', isDrink: false, supperOk: true,  defPrice: 10, defH: 20, defE: 15 },
+      { id: 'sm_fishball', img: 'stickerFishball',    dept: 'sm_freezer', tier: 'upper',  name: '雪藏魚蛋',   emoji: '🍢', unit: '份', isDrink: false, supperOk: true,  defPrice: 10, defH: 20, defE: 15 },
+      { id: 'sm_skewer', img: 'stickerSkewer',      dept: 'sm_freezer', tier: 'upper',  name: '串燒',       emoji: '🍡', unit: '份', isDrink: false, supperOk: true,  defPrice: 12, defH: 22, defE: 15 },
+      { id: 'sm_hamburg', img: 'stickerHamburg',     dept: 'sm_freezer', tier: 'upper',  name: '漢堡扒',     emoji: '🥩', unit: '份', isDrink: false, supperOk: false, defPrice: 15, defH: 28, defE: 16 },
+      { id: 'sm_egg', img: 'stickerEggs',         dept: 'sm_freezer', tier: 'lower',  name: '雞蛋',       emoji: '🥚', unit: '份', isDrink: false, defPrice: 6,  defH: 12, defE: 8 },
+      { id: 'sm_chicken', img: 'stickerChicken',     dept: 'sm_freezer', tier: 'lower',  name: '雞肉',       emoji: '🍗', unit: '份', isDrink: false, defPrice: 14, defH: 26, defE: 16 },
+      { id: 'sm_miso_soup', img: 'stickerMisoSoup',   dept: 'sm_freezer', tier: 'lower',  name: '麵豉湯',     emoji: '🥣', unit: '份', isDrink: false, defPrice: 8,  defH: 10, defE: 12 },
+      { id: 'sm_tp', img: 'stickerToiletPaper',          dept: 'sm_tissue',  tier: 'supply', name: '廁紙',       emoji: '🧻', unit: '卷', isSupply: true, defPrice: 10, defH: 0, defE: 0 },
+      { id: 'sm_shampoo', img: 'stickerShampoo',     dept: 'sm_bath',    tier: 'supply', name: '洗頭水',     emoji: '🧴', unit: '支', isSupply: true, defPrice: 18, defH: 0, defE: 0 },
+      { id: 'sm_bodywash', img: 'stickerBodywash',    dept: 'sm_bath',    tier: 'supply', name: '沐浴露',     emoji: '🧼', unit: '支', isSupply: true, defPrice: 18, defH: 0, defE: 0 }
     ];
 
     const HOME_MEAL_MENUS = [
@@ -7064,13 +7083,13 @@ html, body {
       const box = document.getElementById('choice-overlay');
       const canRows = canItems.map(it => {
         const cnt = p[it.id] || 0;
-        return `<div class="flex items-center justify-between px-2 py-1 rounded-lg border border-amber-300 bg-amber-50/80 text-[11px] font-bold"><span>${it.emoji} ${it.name}</span><span class="${cnt > 0 ? 'text-emerald-700 font-black' : 'text-slate-400'}">x${cnt} 罐</span></div>`;
+        return `<div class="flex items-center justify-between px-2 py-1 rounded-lg border border-amber-300 bg-amber-50/80 text-[11px] font-bold"><span>${stickerImgTag(it.img)} ${it.name}</span><span class="${cnt > 0 ? 'text-emerald-700 font-black' : 'text-slate-400'}">x${cnt} 罐</span></div>`;
       }).join('');
       const menuRows = HOME_MEAL_MENUS.map(m => {
         const reqTxt = Object.entries(m.req).map(([id, q]) => {
           const it = SUPERMARKET_ITEMS.find(x => x.id === id);
           const have = getItemStock(id);
-          return `<span class="${have >= q ? 'text-emerald-700' : 'text-rose-500'}">${it ? it.emoji + it.name : id}(${have}/${q})</span>`;
+          return `<span class="${have >= q ? 'text-emerald-700' : 'text-rose-500'}">${it ? stickerImgTag(it.img) + it.name : id}(${have}/${q})</span>`;
         }).join(' + ');
         return `<div class="px-2 py-1 rounded-lg border border-orange-200 bg-white text-[10px] font-bold flex flex-col gap-0.5"><div class="text-[#2d1e12] font-black">${m.emoji} ${m.name}</div><div class="text-[9px]">${reqTxt} + 🍚${perMeal}勺</div></div>`;
       }).join('');
@@ -7156,7 +7175,7 @@ html, body {
       const mkRow = (it) => {
         const cnt = fr[it.id] || 0;
         const cfg = getSmItemCfg(it.id);
-        return `<div class="flex items-center justify-between px-2 py-1 rounded-lg border border-cyan-300 bg-cyan-50/70 text-[11px] font-bold"><span>${it.emoji} ${it.name} <span class="text-[9px] text-slate-500">(飽+${cfg.hunger}% 精+${cfg.energy}%)</span></span><span class="${cnt > 0 ? 'text-emerald-700 font-black' : 'text-slate-400'}">x${cnt}</span></div>`;
+        return `<div class="flex items-center justify-between px-2 py-1 rounded-lg border border-cyan-300 bg-cyan-50/70 text-[11px] font-bold"><span>${stickerImgTag(it.img)} ${it.name} <span class="text-[9px] text-slate-500">(飽+${cfg.hunger}% 精+${cfg.energy}%)</span></span><span class="${cnt > 0 ? 'text-emerald-700 font-black' : 'text-slate-400'}">x${cnt}</span></div>`;
       };
       box.innerHTML = `<div class="sticky top-0 bg-white/95 pb-1 border-b border-cyan-200 flex items-center justify-between z-10">
         <span class="text-xs font-black text-[#2d1e12]">🧊 雙層雪櫃存量</span>
@@ -7474,7 +7493,7 @@ html, body {
           : (it.isRice ? `1包8kg=${scfg.riceScoopsPerBag || 200}勺` : `飽食+${cfg.hunger}%・精力+${cfg.energy}%`);
         return `<div class="flex items-center justify-between bg-amber-50 border border-amber-300 rounded-xl px-2.5 py-1.5 text-[11px] font-bold">
           <div>
-            <div class="text-[#2d1e12]">${it.emoji} ${it.name} <span class="text-amber-700 font-black">🪙${cfg.price}元/${it.unit}</span></div>
+            <div class="text-[#2d1e12]">${stickerImgTag(it.img)} ${it.name} <span class="text-amber-700 font-black">🪙${cfg.price}元/${it.unit}</span></div>
             <div class="text-[9px] text-slate-600">${desc}${inCart > 0 ? ` · 籃內 x${inCart}` : ''}</div>
           </div>
           <button type="button" data-sm-add="${it.id}" data-sm-dept="${deptId}" data-sm-title="${title}" class="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white border border-[#2d1e12] text-[10px] font-black shrink-0">+ 放入購物籃</button>
@@ -7502,7 +7521,7 @@ html, body {
         totalCost += sub;
         return `<div class="flex items-center justify-between bg-emerald-50 border border-emerald-300 rounded-xl px-2.5 py-1.5 text-[11px] font-bold">
           <div>
-            <div class="text-[#2d1e12]">${it.emoji} ${it.name} x${qty}</div>
+            <div class="text-[#2d1e12]">${stickerImgTag(it.img)} ${it.name} x${qty}</div>
             <div class="text-[9px] text-amber-700">單價 ${cfg.price}元 · 小計 🪙${sub}元</div>
           </div>
           <button type="button" data-sm-dec="${it.id}" data-sm-chk="${isCheckout ? 1 : 0}" class="px-2.5 py-0.5 rounded-lg bg-rose-500 hover:bg-rose-600 text-white border border-[#2d1e12] text-[11px] font-black">-1</button>
@@ -7799,7 +7818,7 @@ html, body {
             ${SUPERMARKET_ITEMS.map(it => {
               const ic = getSmItemCfg(it.id);
               return `<div class="flex flex-wrap items-center justify-between bg-white border border-amber-300 rounded px-1.5 py-0.5 gap-1">
-                <span>${it.emoji} ${it.name}</span>
+                <span>${stickerImgTag(it.img)} ${it.name}</span>
                 <div class="flex items-center gap-1">
                   <span>🪙</span>
                   <button type="button" data-smi-id="${it.id}" data-smi-field="price" data-smi-delta="-1" class="w-4 h-4 rounded bg-slate-200 font-black">-</button>
@@ -8899,8 +8918,8 @@ html, body {
           return;
         }
         tray.innerHTML = getActiveChar().foods.map((f, idx) => `
-          <button type="button" data-food-idx="${idx}" class="dock-chip bg-white hover:bg-orange-50 rounded-xl p-1.5 flex flex-col items-center justify-center cursor-grab h-[62px]">
-            <img src="${ASSET_URLS[f.img] || ''}" alt="${f.name}" class="w-9 h-9 object-contain pointer-events-none" draggable="false">
+          <button type="button" data-food-idx="${idx}" class="dock-chip bg-white hover:bg-orange-50 rounded-xl p-1 flex flex-col items-center justify-center cursor-grab h-[60px] overflow-hidden">
+            <img src="${ASSET_URLS[f.img] || ''}" alt="${f.name}" class="w-8 h-8 object-contain pointer-events-none" draggable="false">
             <span class="text-[10px] font-bold text-[#2d1e12] leading-tight mt-0.5">${f.name}</span>
             <span class="text-[9px] font-bold ${f.cost > 0 ? 'text-amber-600' : 'text-emerald-600'}">${f.cost > 0 ? '🪙' + f.cost : '免費'}</span>
           </button>
@@ -10197,7 +10216,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
     updateHeaderDateTime();
     setInterval(updateHeaderDateTime, 10000);
 
-    // v162: size the square game screen to whatever height is left, so the
+    // v163: size the square game screen to whatever height is left, so the
     // whole interface always fits the phone with no up/down scrolling.
     function fitGameLayout() {
       const shell = document.querySelector('.tama-shell');
@@ -10309,7 +10328,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           lastCloudAt = Date.now();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v162';
+          if (el) el.textContent = '☁️ 雲端已同步 · v163';
         } catch (e) {
           const el = document.getElementById('save-status');
           if (el) el.textContent = '⚠️ 雲端同步失敗，進度已存喺手機';
@@ -10357,7 +10376,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v162';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v163';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
