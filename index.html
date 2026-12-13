@@ -64,7 +64,7 @@ html, body {
     .boot-ball { display: inline-block; animation: bootBounce 0.7s ease-in-out infinite alternate; font-size: 24px; }
     @keyframes bootBounce { from { transform: translateY(0); } to { transform: translateY(-7px); } }
 
-    /* v161: fit the whole game on one phone screen, locked like a real game */
+    /* v162: fit the whole game on one phone screen, locked like a real game */
     body { height: 100dvh; padding: max(6px, env(safe-area-inset-top)) 8px max(6px, env(safe-area-inset-bottom)); touch-action: none; }
     .tama-shell { height: 100%; max-height: 100%; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px 8px; border-radius: 2.2rem; touch-action: none; }
     .app-header { flex: none; }
@@ -285,7 +285,7 @@ html, body {
 
     <!-- Footer -->
     <div class="app-footer flex items-center justify-between text-[10px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v161</span>
+      <span id="save-status">💾 已自動儲存 · v162</span>
       
     </div>
 
@@ -416,6 +416,15 @@ html, body {
       chibiWhiteTeeHappy: "./assets/chibiWhiteTeeHappy.svg?v=161",
       portraitWhiteTee: "./assets/portraitWhiteTee.svg?v=161",
       portraitWhiteTeeHappy: "./assets/portraitWhiteTeeHappy.svg?v=161",
+      stickerCandyJuice: "./assets/stickerCandyJuice.svg?v=162",
+      stickerOnigiri: "./assets/stickerOnigiri.svg?v=162",
+      stickerMeatBun: "./assets/stickerMeatBun.svg?v=162",
+      stickerCroissantDrink: "./assets/stickerCroissantDrink.svg?v=162",
+      stickerTamagoRice: "./assets/stickerTamagoRice.svg?v=162",
+      stickerUdon: "./assets/stickerUdon.svg?v=162",
+      stickerCurryRice: "./assets/stickerCurryRice.svg?v=162",
+      stickerTonkatsuBento: "./assets/stickerTonkatsuBento.svg?v=162",
+      stickerGreenTea: "./assets/stickerGreenTea.svg?v=162",
       portraitCasualTank: "./assets/portraitCasualTank.svg?v=158",
       portraitCasualTankHappy: "./assets/portraitCasualTankHappy.svg?v=158",
       portraitBath: "./assets/portraitBath.png?v=69",
@@ -1099,14 +1108,14 @@ html, body {
         id: 'hinata', name: '日向翔陽', subtitle: '烏野 #10 · 現實時間同步',
         hairColor: '#ff7315', eyeColor: '#9a3412',
         foods: [
-          { name: '糖果果汁', emoji: '🍬', cost: 5,  hunger: 10, mood: 3, line: '「甜甜哋好開胃呀！(+10% 飽食) 🍬✨」' },
-          { name: '梅子飯糰', emoji: '🍙', cost: 8,  hunger: 16, mood: 4, line: '「紫菜飯糰好脆好好味！(+16% 飽食) 🍙💛」' },
-          { name: '熱肉包',   emoji: '🥟', cost: 10, hunger: 20, mood: 5, line: '「熱騰騰嘅肉包！(+20% 飽食) 🥟」' },
-          { name: '麵包飲品', emoji: '🥐', cost: 12, hunger: 24, mood: 5, line: '「牛角包配運動飲品！(+24% 飽食) 🥐🥤」' },
-          { name: '玉子拌飯', emoji: '🍚', cost: 15, hunger: 30, mood: 6, line: '「最鍾意嘅玉子拌飯！(+30% 飽食) 🍚💛」' },
-          { name: '熱烏冬',   emoji: '🍜', cost: 20, hunger: 40, mood: 7, line: '「熱辣辣嘅烏冬麵！(+40% 飽食) 🍜✨」' },
-          { name: '咖喱飯',   emoji: '🍛', cost: 25, hunger: 50, mood: 8, line: '「哥哥買嘅香濃咖喱飯！(+50% 飽食) 🍛🔥」' },
-          { name: '豬扒便當', emoji: '🍱', cost: 30, hunger: 60, mood: 10, line: '「豪華炸豬扒便當！！(+60% 飽食) 🍱❤️」' }
+          { name: '糖果果汁', img: 'stickerCandyJuice', emoji: '🍬', cost: 5,  hunger: 10, mood: 3, line: '「甜甜哋好開胃呀！(+10% 飽食) 🍬✨」' },
+          { name: '梅子飯糰', img: 'stickerOnigiri', emoji: '🍙', cost: 8,  hunger: 16, mood: 4, line: '「紫菜飯糰好脆好好味！(+16% 飽食) 🍙💛」' },
+          { name: '熱肉包', img: 'stickerMeatBun',   emoji: '🥟', cost: 10, hunger: 20, mood: 5, line: '「熱騰騰嘅肉包！(+20% 飽食) 🥟」' },
+          { name: '麵包飲品', img: 'stickerCroissantDrink', emoji: '🥐', cost: 12, hunger: 24, mood: 5, line: '「牛角包配運動飲品！(+24% 飽食) 🥐🥤」' },
+          { name: '玉子拌飯', img: 'stickerTamagoRice', emoji: '🍚', cost: 15, hunger: 30, mood: 6, line: '「最鍾意嘅玉子拌飯！(+30% 飽食) 🍚💛」' },
+          { name: '熱烏冬', img: 'stickerUdon',   emoji: '🍜', cost: 20, hunger: 40, mood: 7, line: '「熱辣辣嘅烏冬麵！(+40% 飽食) 🍜✨」' },
+          { name: '咖喱飯', img: 'stickerCurryRice',   emoji: '🍛', cost: 25, hunger: 50, mood: 8, line: '「哥哥買嘅香濃咖喱飯！(+50% 飽食) 🍛🔥」' },
+          { name: '豬扒便當', img: 'stickerTonkatsuBento', emoji: '🍱', cost: 30, hunger: 60, mood: 10, line: '「豪華炸豬扒便當！！(+60% 飽食) 🍱❤️」' }
         ],
         dialogues: {
           sleep: ['「呼…哥哥…我要打入全國…Zzz」'],
@@ -4510,7 +4519,7 @@ html, body {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         _saveDirty = false; _lastSaveAt = Date.now();
         const el = document.getElementById('save-status');
-        if (el) el.textContent = '💾 已自動儲存 · v161';
+        if (el) el.textContent = '💾 已自動儲存 · v162';
         if (window.__cloudSave) window.__cloudSave();
       } catch (e) {
         const el = document.getElementById('save-status');
@@ -5194,6 +5203,16 @@ html, body {
     };
     const IDLE_THOUGHTS_FALLBACK = ['💭 今日天氣唔錯呀～', '💭 今日都要開開心心咁過！', '💭 唔知哥哥而家做緊咩呢？'];
 
+
+    const EMOJI_STICKER = { '🍬':'stickerCandyJuice','🍙':'stickerOnigiri','🥟':'stickerMeatBun','🥐':'stickerCroissantDrink','🍚':'stickerTamagoRice','🍜':'stickerUdon','🍛':'stickerCurryRice','🍱':'stickerTonkatsuBento','🍵':'stickerGreenTea','🍽️':'stickerTonkatsuBento','🍽':'stickerTonkatsuBento' };
+    function drawSticker(emoji, x, y, size) {
+      const key = EMOJI_STICKER[emoji];
+      if (!key) { ctx.font = size + 'px sans-serif'; ctx.fillText(emoji, x, y); return; }
+      if (!sprites[key]) ensureAsset(key);
+      const img = sprites[key];
+      if (img) ctx.drawImage(img, x - size/2, y - size/2, size, size);
+    }
+
     function drawOverheadBadge(cx, cy, act, frame) {
       if (act === 'sleep') return;
       let label = ACTIVITY_LABELS[act];
@@ -5294,8 +5313,7 @@ html, body {
         const dmBro = ((act === 'lunch' || act === 'dinner') && state.dailyMeals) ? state.dailyMeals[`${getTodayStr()}_${act}`] : null;
         const dmBroIcon = (dmBro && !dmBro.failed && dmBro.emoji) ? dmBro.emoji : null;
         const bIcon = bfBroIcon || dmBroIcon || (act === 'promenade_cafe' ? '☕' : (act === 'eating_ice_cream' ? '🍦' : (act === 'rest_drinkbar' ? '🥤' : (act === 'restaurant' ? '🍽️' : (act === 'supper_eat' ? '🍢' : '🍱')))));
-        ctx.font = '25px sans-serif';
-        ctx.fillText(bIcon, -48, 30 + Math.sin(frame * 0.22) * 3);
+        drawSticker(bIcon, -52, 18 + Math.sin(frame * 0.22) * 3, 52);
       }
       ctx.restore();
       drawBrotherBadge(bx, by + bounce, isWalking ? (['street', 'main_street'].includes(bro.currentRoom) ? 'street' : 'walking') : act);
@@ -5369,7 +5387,7 @@ html, body {
       ctx.fillStyle = 'rgba(0,0,0,0.22)';
       ctx.beginPath(); ctx.ellipse(cx, cy + 96 * cScaleH, 52 * cScaleH, 13 * cScaleH, 0, 0, Math.PI * 2); ctx.fill();
       drawFullChibiSprite(cx, cy - 14 * cScaleH + jumpY, tilt, act, outfit, frame, 1.55 * cScaleH, breathSx, breathSy);
-      if (act === 'tea' && !isWalking) { ctx.font = '24px sans-serif'; ctx.fillText('🍵', cx + 42, cy + 28); }
+      if (act === 'tea' && !isWalking) { drawSticker('🍵', cx + 46, cy + 18, 52); }
       if (act === 'water_break' && !isWalking) { ctx.font = '24px sans-serif'; ctx.fillText('💧', cx + 40, cy + 16); }
       if (act === 'brush' && !isWalking) { ctx.font = '24px sans-serif'; ctx.fillText('🪥', cx + 38, cy + 10); }
       const bfPetIcon = (state.dailyBreakfast && state.dailyBreakfast.date === getTodayStr() && state.dailyBreakfast.hinata) ? state.dailyBreakfast.hinata.emoji : '🍚';
@@ -5380,8 +5398,7 @@ html, body {
       const eatIcons = { breakfast: bfPetIcon, lunch: lunchIcon, dinner: dinnerIcon, restaurant: '🍽️', supper_eat: '🥟', eating_ice_cream: '🍦', promenade_cafe: '🍮', rest_drinkbar: '🥤' };
       if (eatIcons[act] && !isWalking) {
         const chewY = Math.sin(frame * 0.22) * 3.5;
-        ctx.font = '25px sans-serif';
-        ctx.fillText(eatIcons[act], cx + 42, cy + 24 + chewY);
+        drawSticker(eatIcons[act], cx + 46, cy + 14 + chewY, 56);
         if (act === 'restaurant') ctx.fillText('🍖', cx - 44, cy + 24 - chewY);
         if (frame % 48 < 18) { ctx.font = '16px sans-serif'; ctx.fillText('✨', cx + 52, cy - 12 - (frame % 18)); }
       }
@@ -8883,7 +8900,7 @@ html, body {
         }
         tray.innerHTML = getActiveChar().foods.map((f, idx) => `
           <button type="button" data-food-idx="${idx}" class="dock-chip bg-white hover:bg-orange-50 rounded-xl p-1.5 flex flex-col items-center justify-center cursor-grab h-[62px]">
-            <span class="text-xl leading-none">${f.emoji}</span>
+            <img src="${ASSET_URLS[f.img] || ''}" alt="${f.name}" class="w-9 h-9 object-contain pointer-events-none" draggable="false">
             <span class="text-[10px] font-bold text-[#2d1e12] leading-tight mt-0.5">${f.name}</span>
             <span class="text-[9px] font-bold ${f.cost > 0 ? 'text-amber-600' : 'text-emerald-600'}">${f.cost > 0 ? '🪙' + f.cost : '免費'}</span>
           </button>
@@ -10180,7 +10197,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
     updateHeaderDateTime();
     setInterval(updateHeaderDateTime, 10000);
 
-    // v161: size the square game screen to whatever height is left, so the
+    // v162: size the square game screen to whatever height is left, so the
     // whole interface always fits the phone with no up/down scrolling.
     function fitGameLayout() {
       const shell = document.querySelector('.tama-shell');
@@ -10292,7 +10309,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           lastCloudAt = Date.now();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v161';
+          if (el) el.textContent = '☁️ 雲端已同步 · v162';
         } catch (e) {
           const el = document.getElementById('save-status');
           if (el) el.textContent = '⚠️ 雲端同步失敗，進度已存喺手機';
@@ -10340,7 +10357,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v161';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v162';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
