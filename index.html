@@ -64,7 +64,7 @@ html, body {
     .boot-ball { display: inline-block; animation: bootBounce 0.7s ease-in-out infinite alternate; font-size: 24px; }
     @keyframes bootBounce { from { transform: translateY(0); } to { transform: translateY(-7px); } }
 
-    /* v164: fit the whole game on one phone screen, locked like a real game */
+    /* v165: fit the whole game on one phone screen, locked like a real game */
     body { height: 100dvh; padding: max(6px, env(safe-area-inset-top)) 8px max(6px, env(safe-area-inset-bottom)); touch-action: none; }
     .tama-shell { height: 100%; max-height: 100%; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px 8px; border-radius: 2.2rem; touch-action: none; }
     .app-header { flex: none; }
@@ -285,7 +285,7 @@ html, body {
 
     <!-- Footer -->
     <div class="app-footer flex items-center justify-between text-[10px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v164</span>
+      <span id="save-status">💾 已自動儲存 · v165</span>
       
     </div>
 
@@ -414,6 +414,18 @@ html, body {
       chibiCasualTankSleep: "./assets/chibiCasualTankSleep.svg?v=160",
       chibiWhiteTee: "./assets/chibiWhiteTee.svg?v=161",
       chibiWhiteTeeHappy: "./assets/chibiWhiteTeeHappy.svg?v=161",
+      chibiEatCasual1: "./assets/chibiEatCasual1.svg?v=165",
+      chibiEatCasual2: "./assets/chibiEatCasual2.svg?v=165",
+      chibiEatSchool1: "./assets/chibiEatSchool1.svg?v=165",
+      chibiEatSchool2: "./assets/chibiEatSchool2.svg?v=165",
+      chibiClassroom: "./assets/chibiClassroom.svg?v=165",
+      chibiTvBack: "./assets/chibiTvBack.svg?v=165",
+      chibiWhiteTeeBlink: "./assets/chibiWhiteTeeBlink.svg?v=165",
+      chibiSchoolBlink: "./assets/chibiSchoolBlink.svg?v=165",
+      chibiBrotherHome: "./assets/chibiBrotherHome.svg?v=165",
+      chibiBrotherEat1: "./assets/chibiBrotherEat1.svg?v=165",
+      chibiBrotherEat2: "./assets/chibiBrotherEat2.svg?v=165",
+      chibiBrotherTvBack: "./assets/chibiBrotherTvBack.svg?v=165",
       portraitWhiteTee: "./assets/portraitWhiteTee.svg?v=161",
       portraitWhiteTeeHappy: "./assets/portraitWhiteTeeHappy.svg?v=161",
       stickerCandyJuice: "./assets/stickerCandyJuice.svg?v=162",
@@ -1101,10 +1113,10 @@ html, body {
 
     const OUTFITS = [
       { id: 'jersey', name: '烏野隊服', spriteKey: 'chibiJersey', faintKey: 'chibiJerseyFaint', sadKey: 'chibiJerseySad', cryKey: 'chibiJerseyCry', portraitKey: 'portraitJersey', happyKey: 'portraitJerseyHappy' },
-      { id: 'school', name: '衛衣校服', spriteKey: 'chibiSchool', faintKey: 'chibiSchoolFaint', sadKey: 'chibiSchoolSad', cryKey: 'chibiSchoolCry', portraitKey: 'portraitSchool', happyKey: 'portraitSchoolHappy' },
+      { id: 'school', name: '衛衣校服', spriteKey: 'chibiSchool', blinkChibiKey: 'chibiSchoolBlink', faintKey: 'chibiSchoolFaint', sadKey: 'chibiSchoolSad', cryKey: 'chibiSchoolCry', portraitKey: 'portraitSchool', happyKey: 'portraitSchoolHappy' },
       { id: 'pajama', name: '家居睡衣', spriteKey: 'chibiPajama', portraitKey: 'portraitPajama', happyKey: 'portraitPajamaHappy' },
       { id: 'casualtank', name: '便服底衫', spriteKey: 'chibiCasualTank', happyChibiKey: 'chibiCasualTankHappy', blinkChibiKey: 'chibiCasualTankBlink', sleepChibiKey: 'chibiCasualTankSleep', faintKey: 'chibiJerseyFaint', sadKey: 'chibiJerseySad', cryKey: 'chibiJerseyCry', portraitKey: 'portraitCasualTank', happyKey: 'portraitCasualTankHappy' },
-      { id: 'whitetee', name: '白色有袖衫', spriteKey: 'chibiWhiteTee', happyChibiKey: 'chibiWhiteTeeHappy', faintKey: 'chibiJerseyFaint', sadKey: 'chibiJerseySad', cryKey: 'chibiJerseyCry', portraitKey: 'portraitWhiteTee', happyKey: 'portraitWhiteTeeHappy' }
+      { id: 'whitetee', name: '白色有袖衫', spriteKey: 'chibiWhiteTee', happyChibiKey: 'chibiWhiteTeeHappy', blinkChibiKey: 'chibiWhiteTeeBlink', faintKey: 'chibiJerseyFaint', sadKey: 'chibiJerseySad', cryKey: 'chibiJerseyCry', portraitKey: 'portraitWhiteTee', happyKey: 'portraitWhiteTeeHappy' }
     ];
 
 
@@ -4537,7 +4549,7 @@ html, body {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         _saveDirty = false; _lastSaveAt = Date.now();
         const el = document.getElementById('save-status');
-        if (el) el.textContent = '💾 已自動儲存 · v164';
+        if (el) el.textContent = '💾 已自動儲存 · v165';
         if (window.__cloudSave) window.__cloudSave();
       } catch (e) {
         const el = document.getElementById('save-status');
@@ -4816,15 +4828,23 @@ html, body {
           spriteKey = sprites[sqPref] ? sqPref : (sprites.chibiSquat ? 'chibiSquat' : (sprites.chibiSquatPajama ? 'chibiSquatPajama' : outfit.spriteKey));
         }
       }
-      else if ((expr === 'sleep' || expr === 'waking') && outfit.sleepChibiKey) spriteKey = outfit.sleepChibiKey;
-      else if ((isPetting || expr === 'happy') && outfit.happyChibiKey) spriteKey = outfit.happyChibiKey;
-      else if (outfit.blinkChibiKey && !isHoldingBladder && curPet.mood >= 40 && expr !== 'sleep' && expr !== 'waking' && expr !== 'happy' && expr !== 'faint' && expr !== 'sad_rest' && !isPetting && ((frame % 110) > 104)) spriteKey = outfit.blinkChibiKey;
-      else if (expr === 'faint') spriteKey = outfit.faintKey || 'chibiJerseyFaint';
-      else if (isHoldingBladder) {
+      const eatActs = ['breakfast','lunch','dinner','canteen_lunch','restaurant','supper_eat'];
+      const eatAlt = Math.floor(Date.now() / 2600) % 2;
+      let poseKey = null;
+      if (eatActs.includes(expr) && outfit.id === 'casualtank') poseKey = eatAlt ? 'chibiEatCasual2' : 'chibiEatCasual1';
+      else if (eatActs.includes(expr) && outfit.id === 'school') poseKey = eatAlt ? 'chibiEatSchool2' : 'chibiEatSchool1';
+      else if (expr === 'school_class') poseKey = 'chibiClassroom';
+      else if (expr === 'tv' && outfit.id === 'casualtank') poseKey = 'chibiTvBack';
+      if (poseKey && !isPetting) { if (!sprites[poseKey]) ensureAsset(poseKey); if (sprites[poseKey]) spriteKey = poseKey; }
+      if (spriteKey === outfit.spriteKey && (expr === 'sleep' || expr === 'waking') && outfit.sleepChibiKey) spriteKey = outfit.sleepChibiKey;
+      else if (spriteKey === outfit.spriteKey && (isPetting || expr === 'happy') && outfit.happyChibiKey) spriteKey = outfit.happyChibiKey;
+      else if (spriteKey === outfit.spriteKey && outfit.blinkChibiKey && !isHoldingBladder && curPet.mood >= 40 && expr !== 'sleep' && expr !== 'waking' && expr !== 'happy' && expr !== 'faint' && expr !== 'sad_rest' && !isPetting && ((frame % 110) > 104)) spriteKey = outfit.blinkChibiKey;
+      else if (spriteKey === outfit.spriteKey && expr === 'faint') spriteKey = outfit.faintKey || 'chibiJerseyFaint';
+      else if (spriteKey === outfit.spriteKey && isHoldingBladder) {
         spriteKey = outfit.cryKey || 'chibiCry';
         cx += Math.sin(frame * 0.95) * 2.0;
       }
-      else if (expr === 'sad_rest' || expr === 'detention' || (curPet.mood < 40 && expr !== 'sleep' && expr !== 'waking' && expr !== 'happy' && !isPetting)) {
+      else if (spriteKey === outfit.spriteKey && (expr === 'sad_rest' || expr === 'detention' || (curPet.mood < 40 && expr !== 'sleep' && expr !== 'waking' && expr !== 'happy' && !isPetting))) {
         spriteKey = outfit.sadKey || 'chibiPajamaSad';
       }
       if (!sprites[spriteKey]) ensureAsset(spriteKey);
@@ -4838,7 +4858,7 @@ html, body {
       ctx.scale(scale * sx * sqMul, scale * sy * sqMul);
       ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
 
-      const isBlinking = (!isHoldingBladder && curPet.mood >= 40 && !isSquatRep && expr !== 'sleep' && expr !== 'waking' && expr !== 'happy' && expr !== 'faint' && expr !== 'sad_rest' && !isPetting) && ((frame % 110) > 104);
+      const isBlinking = (!poseKey && !isHoldingBladder && curPet.mood >= 40 && !isSquatRep && expr !== 'sleep' && expr !== 'waking' && expr !== 'happy' && expr !== 'faint' && expr !== 'sad_rest' && !isPetting) && ((frame % 110) > 104);
       const coverEyes = () => {
         ctx.fillStyle = '#f8dcc2';
         ctx.beginPath(); ctx.ellipse(-22, 2, 9.5, 11, 0, 0, Math.PI * 2); ctx.ellipse(22, 2, 9.5, 11, 0, 0, Math.PI * 2); ctx.fill();
@@ -5283,7 +5303,16 @@ html, body {
       if (viewRoomId === 'school_class' || viewRoomId === 'school_court') return;
       if (bro.currentRoom !== viewRoomId) return;
       const isWorried = Boolean(pet.fainted || pet.recoverStage);
-      const img = isWorried ? (sprites.chibiBrotherSad || sprites.chibiBrother) : sprites.chibiBrother;
+      const broAct0 = bro.currentActivity;
+      const broHome = ['living','kitchen','hallway','room_aniki','room_hinata','bath','toilet','wash_hall','hallway_2f','backyard'].includes(bro.currentRoom);
+      const broEatAlt = Math.floor(Date.now() / 2600) % 2;
+      let broPoseKey = null;
+      if (['breakfast','lunch','dinner','restaurant','supper_eat'].includes(broAct0) && broHome) broPoseKey = broEatAlt ? 'chibiBrotherEat2' : 'chibiBrotherEat1';
+      else if (broAct0 === 'tv' && bro.currentRoom === 'living') broPoseKey = 'chibiBrotherTvBack';
+      else if (broHome && broAct0 !== 'sleep') broPoseKey = 'chibiBrotherHome';
+      if (broPoseKey && !sprites[broPoseKey]) ensureAsset(broPoseKey);
+      const img = isWorried ? (sprites.chibiBrotherSad || sprites.chibiBrother) : ((broPoseKey && sprites[broPoseKey]) || sprites.chibiBrother);
+      const broSquare = !isWorried && broPoseKey && sprites[broPoseKey];
       if (!img) return;
 
       const act = bro.currentActivity;
@@ -5318,7 +5347,7 @@ html, body {
       const cScaleB = (isCommuteB && window.__commuteScale) ? window.__commuteScale : 1;
       const breathSy = (1 + Math.sin(frame * 0.065 + 1) * 0.02) * cScaleB;
       const breathSx = (1 - Math.sin(frame * 0.065 + 1) * 0.012) * cScaleB;
-      const drawW = 162, drawH = 246;
+      const drawW = broSquare ? 205 : 162, drawH = broSquare ? 205 : 246;
 
       ctx.save();
       ctx.fillStyle = 'rgba(0,0,0,0.20)';
@@ -5326,7 +5355,7 @@ html, body {
       ctx.translate(bx, by + bounce);
       ctx.rotate(broTilt);
       ctx.scale(breathSx, breathSy);
-      ctx.drawImage(img, -drawW / 2, -drawH / 2 - 22, drawW, drawH);
+      ctx.drawImage(img, -drawW / 2, -drawH / 2 - (broSquare ? 0 : 22), drawW, drawH);
       if (isEating && !isWalking) {
         const bfBroIcon = (act === 'breakfast' && state.dailyBreakfast && state.dailyBreakfast.date === getTodayStr() && state.dailyBreakfast.bro) ? state.dailyBreakfast.bro.emoji : null;
         const dmBro = ((act === 'lunch' || act === 'dinner') && state.dailyMeals) ? state.dailyMeals[`${getTodayStr()}_${act}`] : null;
@@ -10216,7 +10245,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
     updateHeaderDateTime();
     setInterval(updateHeaderDateTime, 10000);
 
-    // v164: size the square game screen to whatever height is left, so the
+    // v165: size the square game screen to whatever height is left, so the
     // whole interface always fits the phone with no up/down scrolling.
     function fitGameLayout() {
       const shell = document.querySelector('.tama-shell');
@@ -10328,7 +10357,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           lastCloudAt = Date.now();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v164';
+          if (el) el.textContent = '☁️ 雲端已同步 · v165';
         } catch (e) {
           const el = document.getElementById('save-status');
           if (el) el.textContent = '⚠️ 雲端同步失敗，進度已存喺手機';
@@ -10376,7 +10405,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v164';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v165';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
