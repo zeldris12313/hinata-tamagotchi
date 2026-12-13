@@ -64,7 +64,7 @@ html, body {
     .boot-ball { display: inline-block; animation: bootBounce 0.7s ease-in-out infinite alternate; font-size: 24px; }
     @keyframes bootBounce { from { transform: translateY(0); } to { transform: translateY(-7px); } }
 
-    /* v171: fit the whole game on one phone screen, locked like a real game */
+    /* v172: fit the whole game on one phone screen, locked like a real game */
     body { height: 100dvh; padding: max(6px, env(safe-area-inset-top)) 8px max(6px, env(safe-area-inset-bottom)); touch-action: none; }
     .tama-shell { height: 100%; max-height: 100%; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px 8px; border-radius: 2.2rem; touch-action: none; }
     .app-header { flex: none; }
@@ -285,7 +285,7 @@ html, body {
 
     <!-- Footer -->
     <div class="app-footer flex items-center justify-between text-[10px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v171</span>
+      <span id="save-status">💾 已自動儲存 · v172</span>
       
     </div>
 
@@ -4554,7 +4554,7 @@ html, body {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         _saveDirty = false; _lastSaveAt = Date.now();
         const el = document.getElementById('save-status');
-        if (el) el.textContent = '💾 已自動儲存 · v171';
+        if (el) el.textContent = '💾 已自動儲存 · v172';
         if (window.__cloudSave) window.__cloudSave();
       } catch (e) {
         const el = document.getElementById('save-status');
@@ -4859,7 +4859,7 @@ html, body {
       ctx.save();
       ctx.translate(cx, cy + (isSquatRep ? 14 : 0));
       ctx.rotate(tilt);
-      const sqMul = isSquatRep ? 0.86 : 1;
+      const sqMul = isSquatRep ? 0.79 : 1;
       const poseMul = poseKey ? 0.78 : 1;
       ctx.scale(scale * sx * sqMul * poseMul, scale * sy * sqMul * poseMul);
       ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
@@ -5334,7 +5334,11 @@ html, body {
         ctx.save();
         ctx.beginPath(); ctx.rect(0, 0, 600, 383); ctx.clip();
         ctx.translate(bx, by);
-        ctx.drawImage(img, -64, -100, 128, 195);
+        if (broSquare) {
+          ctx.drawImage(img, -152, -164, 304, 304);
+        } else {
+          ctx.drawImage(img, -64, -100, 128, 195);
+        }
         ctx.restore();
         roundRect(450, by - 92, 54, 14, 7, '#ffffff', '#64748b', 2);
         drawBrotherBadge(bx, by - 20, act);
@@ -10281,7 +10285,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
     updateHeaderDateTime();
     setInterval(updateHeaderDateTime, 10000);
 
-    // v171: size the square game screen to whatever height is left, so the
+    // v172: size the square game screen to whatever height is left, so the
     // whole interface always fits the phone with no up/down scrolling.
     function fitGameLayout() {
       const shell = document.querySelector('.tama-shell');
@@ -10393,7 +10397,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           lastCloudAt = Date.now();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v171';
+          if (el) el.textContent = '☁️ 雲端已同步 · v172';
         } catch (e) {
           const el = document.getElementById('save-status');
           if (el) el.textContent = '⚠️ 雲端同步失敗，進度已存喺手機';
@@ -10441,7 +10445,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v171';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v172';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
