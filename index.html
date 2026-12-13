@@ -64,7 +64,7 @@ html, body {
     .boot-ball { display: inline-block; animation: bootBounce 0.7s ease-in-out infinite alternate; font-size: 24px; }
     @keyframes bootBounce { from { transform: translateY(0); } to { transform: translateY(-7px); } }
 
-    /* v163: fit the whole game on one phone screen, locked like a real game */
+    /* v164: fit the whole game on one phone screen, locked like a real game */
     body { height: 100dvh; padding: max(6px, env(safe-area-inset-top)) 8px max(6px, env(safe-area-inset-bottom)); touch-action: none; }
     .tama-shell { height: 100%; max-height: 100%; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px 8px; border-radius: 2.2rem; touch-action: none; }
     .app-header { flex: none; }
@@ -176,8 +176,8 @@ html, body {
         </div>
 
         <!-- Visible Room Buttons: Kitchen Fridge / Toilet Cabinet / Bath Supplies -->
-        <button id="btn-kitchen-fridge" type="button" style="left:16%;top:62%;transform:translate(-50%,-50%)" class="hidden absolute px-2 py-1 rounded-xl bg-cyan-100/95 hover:bg-cyan-200 border-2 border-[#2d1e12] text-[10px] font-black shadow z-[15]">🧊 雪櫃</button>
-        <button id="btn-kitchen-pantry" type="button" style="left:38%;top:65%;transform:translate(-50%,-50%)" class="hidden absolute px-2 py-1 rounded-xl bg-amber-100/95 hover:bg-amber-200 border-2 border-[#2d1e12] text-[10px] font-black shadow z-[15]">🥫 儲物櫃</button>
+        <button id="btn-kitchen-fridge" type="button" style="left:14%;top:54%;transform:translate(-50%,-50%)" class="hidden absolute px-1.5 py-0.5 rounded-lg bg-cyan-100/80 hover:bg-cyan-200 border-2 border-[#2d1e12] text-[10px] font-black shadow z-[15]">🧊 雪櫃</button>
+        <button id="btn-kitchen-pantry" type="button" style="left:32%;top:58%;transform:translate(-50%,-50%)" class="hidden absolute px-1.5 py-0.5 rounded-lg bg-amber-100/80 hover:bg-amber-200 border-2 border-[#2d1e12] text-[10px] font-black shadow z-[15]">🥫 儲物櫃</button>
         <button id="btn-toilet-cabinet" type="button" class="hidden absolute top-10 right-2.5 px-2 py-1 rounded-xl bg-rose-100/95 hover:bg-rose-200 border-2 border-[#2d1e12] text-[10px] font-black shadow z-[15]">🧻 廁櫃</button>
         <button id="btn-bath-supplies" type="button" style="left:14%;top:91%;transform:translate(-50%,-50%)" class="hidden absolute px-2 py-1 rounded-xl bg-purple-100/95 hover:bg-purple-200 border-2 border-[#2d1e12] text-[10px] font-black shadow z-[15]">🧴 沐浴用品</button>
         <button id="btn-2f-to-1f" type="button" style="left:62%;top:44%;transform:translate(-50%,-50%)" class="hidden absolute px-2.5 py-1 rounded-xl bg-amber-100/95 hover:bg-amber-200 border-2 border-[#2d1e12] text-[10px] font-black shadow-md z-[15]">🪜 1F 玄關</button>
@@ -285,7 +285,7 @@ html, body {
 
     <!-- Footer -->
     <div class="app-footer flex items-center justify-between text-[10px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v163</span>
+      <span id="save-status">💾 已自動儲存 · v164</span>
       
     </div>
 
@@ -4537,7 +4537,7 @@ html, body {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         _saveDirty = false; _lastSaveAt = Date.now();
         const el = document.getElementById('save-status');
-        if (el) el.textContent = '💾 已自動儲存 · v163';
+        if (el) el.textContent = '💾 已自動儲存 · v164';
         if (window.__cloudSave) window.__cloudSave();
       } catch (e) {
         const el = document.getElementById('save-status');
@@ -5264,7 +5264,7 @@ html, body {
       ctx.font = 'bold 14px "Noto Sans TC", sans-serif';
       const tw = ctx.measureText(text).width + 22;
       const bx = Math.max(10, Math.min(600 - tw - 10, cx - tw / 2));
-      const by = Math.max(48, cy - 124);
+      const by = Math.max(48, cy - 152);
       if (label) {
         roundRect(bx, by, tw, 28, 14, 'rgba(45, 30, 18, 0.88)', '#fff7ed', 2);
         ctx.fillStyle = '#ffffff';
@@ -5352,7 +5352,7 @@ html, body {
       ctx.font = 'bold 12px "Noto Sans TC", sans-serif';
       const tw = ctx.measureText(text).width + 20;
       const bx = Math.max(10, Math.min(600 - tw - 10, cx - tw / 2));
-      const by = Math.max(48, cy - 128);
+      const by = Math.max(48, cy - 156);
       roundRect(bx, by, tw, 26, 13, 'rgba(30, 41, 59, 0.90)', '#fbbf24', 2);
       ctx.fillStyle = '#fef3c7';
       ctx.textAlign = 'center';
@@ -10216,7 +10216,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
     updateHeaderDateTime();
     setInterval(updateHeaderDateTime, 10000);
 
-    // v163: size the square game screen to whatever height is left, so the
+    // v164: size the square game screen to whatever height is left, so the
     // whole interface always fits the phone with no up/down scrolling.
     function fitGameLayout() {
       const shell = document.querySelector('.tama-shell');
@@ -10328,7 +10328,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           lastCloudAt = Date.now();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v163';
+          if (el) el.textContent = '☁️ 雲端已同步 · v164';
         } catch (e) {
           const el = document.getElementById('save-status');
           if (el) el.textContent = '⚠️ 雲端同步失敗，進度已存喺手機';
@@ -10376,7 +10376,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v163';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v164';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
