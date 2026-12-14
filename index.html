@@ -393,7 +393,7 @@ html, body {
 
     <!-- Footer -->
     <div class="app-footer flex items-center justify-between text-[10px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v178</span>
+      <span id="save-status">💾 已自動儲存 · v179</span>
       
     </div>
 
@@ -4666,7 +4666,7 @@ html, body {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         _saveDirty = false; _lastSaveAt = Date.now();
         const el = document.getElementById('save-status');
-        if (el) el.textContent = '💾 已自動儲存 · v178';
+        if (el) el.textContent = '💾 已自動儲存 · v179';
         if (window.__cloudSave) window.__cloudSave();
       } catch (e) {
         const el = document.getElementById('save-status');
@@ -9791,6 +9791,35 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           '「好！抄埋呢版筆記就搞掂，我唔會偷懶㗎！💪✨」',
           '「嘿嘿，有哥哥睇實我，我一定會做得最好！🌟」'
         ]
+      },
+      school_court: {
+        title: '室內學校排球場 · 翔陽',
+        poster: 'assets/closeup_gym_poster.jpg?v=179',
+        idle: 'assets/closeup_gym_idle.mp4?v=179',
+        pat: 'assets/closeup_gym_pat.mp4?v=179',
+        idleLines: [
+          '「助跑起跳拍波！！哥哥睇住我今日嘅扣球有冇大力咗！🏐🔥」',
+          '「每次練完接波同扣球，都覺得自己跳得比尋日更高！⬆️」',
+          '「喂～接實啦！我拍過嚟呢球好有威力㗎！💥🏐」',
+          '「練波雖然流好多汗，但喺球場上面真係好開心！☀️」'
+        ],
+        patLines: [
+          '「嘿嘿～練波流晒汗哥哥仲肯摸我個頭！🥰💦」',
+          '「多謝哥哥摸摸頭！充完電又可以繼續練多一百球！⚡💛」',
+          '「嘻嘻，有哥哥睇住我練波，覺得特別有幹勁！✨」',
+          '「唔好意思整到你隻手有汗呀～不過好舒服嘿嘿！😆🏐」'
+        ],
+        talkLines: [
+          '「頭先我拍出去嗰球係咪好快？影山成日都讚我反應快㗎！⚡」',
+          '「哥哥等陣一齊返屋企呀？定係喺球場門口等我收隊？🏠」',
+          '「打完波好想去飲啖冰凍水，或者去小食部買嘢飲！💧」',
+          '「好想快啲正式落場打比賽，同大家一齊贏！🔥🏐」'
+        ],
+        cheerLines: [
+          '「收到哥哥嘅打氣！！下球一定打得更準更勁！💪🔥」',
+          '「好！繼續特訓！我一定會成為最強嘅誘餌同王牌！🏐✨」',
+          '「多謝哥哥！你喺場邊睇住，我點都會全力以赴！🌟」'
+        ]
       }
     };
 
@@ -10772,7 +10801,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           lastCloudAt = Date.now();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v178';
+          if (el) el.textContent = '☁️ 雲端已同步 · v179';
         } catch (e) {
           const el = document.getElementById('save-status');
           if (el) el.textContent = '⚠️ 雲端同步失敗，進度已存喺手機';
@@ -10820,7 +10849,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v178';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v179';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
