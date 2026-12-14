@@ -64,7 +64,7 @@ html, body {
     .boot-ball { display: inline-block; animation: bootBounce 0.7s ease-in-out infinite alternate; font-size: 24px; }
     @keyframes bootBounce { from { transform: translateY(0); } to { transform: translateY(-7px); } }
 
-    /* v173: fit the whole game on one phone screen, locked like a real game */
+    /* v174: fit the whole game on one phone screen, locked like a real game */
     body { height: 100dvh; padding: max(6px, env(safe-area-inset-top)) 8px max(6px, env(safe-area-inset-bottom)); touch-action: none; }
     .tama-shell { height: 100%; max-height: 100%; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px 8px; border-radius: 2.2rem; touch-action: none; }
     .app-header { flex: none; }
@@ -285,7 +285,7 @@ html, body {
 
     <!-- Footer -->
     <div class="app-footer flex items-center justify-between text-[10px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v173</span>
+      <span id="save-status">💾 已自動儲存 · v174</span>
       
     </div>
 
@@ -420,8 +420,8 @@ html, body {
       chibiEatSchool2: "./assets/chibiEatSchool2.svg?v=168",
       chibiClassroom: "./assets/chibiClassroom.svg?v=168",
       chibiTvBack: "./assets/chibiTvBack.svg?v=168",
-      chibiWhiteTeeBlink: "./assets/chibiWhiteTeeBlink.svg?v=168",
-      chibiSchoolBlink: "./assets/chibiSchoolBlink.svg?v=168",
+      chibiWhiteTeeBlink: "./assets/chibiWhiteTeeBlink.svg?v=174",
+      chibiSchoolBlink: "./assets/chibiSchoolBlink.svg?v=174",
       chibiBrotherHome: "./assets/chibiBrotherHome.svg?v=170",
       chibiBrotherEat1: "./assets/chibiBrotherEat1.svg?v=168",
       chibiBrotherEat2: "./assets/chibiBrotherEat2.svg?v=168",
@@ -884,11 +884,11 @@ html, body {
         { id: 'shop_stop', label: '街邊小店買嘢', hx: 150, hy: 360, hr: 90, px: 165, py: 440, act: 'shop_snack', line: '「行過街邊小店買少少零食仔返屋企先！🛍️🍡」' }
       ],
       school_class: [
-        { id: 'sdesk', label: '課室書枱', hx: 266, hy: 425, hr: 90, px: 266, py: 446, act: 'school_class', line: '「認真上堂抄筆記中…📚」' },
+        { id: 'sdesk', label: '課室書枱', hx: 225, hy: 400, hr: 90, px: 235, py: 435, act: 'school_class', line: '「認真上堂抄筆記中…📚」' },
         { id: 'c_window', label: '看著窗外發呆', hx: 135, hy: 310, hr: 95, px: 165, py: 435, act: 'window_gaze', line: '「望住課室窗外發呆…好快又可以放學見哥哥啦～🌤️」' },
         { id: 'lunch', label: '食午餐便當', hx: 425, hy: 400, hr: 90, px: 390, py: 435, act: 'lunch', line: '「午休時間食香噴噴便當！🍱」' },
         { id: 'class_chat', label: '小息傾排球', hx: 330, hy: 340, hr: 90, px: 325, py: 435, act: 'class_break', line: '「小息同隔離位同學講起今朝個快攻！💬🏐」' },
-        { id: 'blackboard', label: '望黑板舉手', hx: 195, hy: 290, hr: 90, px: 266, py: 446, act: 'school_class', line: '「老師呢題我識答！舉手！🙋‍♂️📝」' }
+        { id: 'blackboard', label: '望黑板舉手', hx: 195, hy: 290, hr: 90, px: 205, py: 430, act: 'school_class', line: '「老師呢題我識答！舉手！🙋‍♂️📝」' }
       ],
       street3: [
         { id: 'walk_st3', label: '街邊食雪糕位', hx: 260, hy: 440, hr: 95, px: 260, py: 455, act: 'eating_ice_cream', line: '「企喺街道3吹住微風食雪糕，特別好味！🍦🛣️」' }
@@ -1167,6 +1167,7 @@ html, body {
           backyard: ['「放學返到屋企後院繼續練排球！🏐」'],
           street: ['「着好黑學蘭配米白衛衣校服出門！🎒」'],
           school_class: ['「認真上堂抄筆記中…唔可以訓覺！📚」'],
+          recess_walk: ['「小息啦！喺走廊同課室周圍行下伸展下筋骨～🔔✨」', '「趁小息傾下計，一陣又準備上堂啦！🏫」'],
           lunch: ['「午休時間！哥哥幫我整嘅便當好好味！🍱」'],
           school_hall: [
         { id: 'sh_walk',   label: '走廊漫步', hx: 260, hy: 420, hr: 95, px: 260, py: 440, act: 'recess_walk', line: '「小息行出走廊鬆一鬆筋骨！🚶‍♂️」' },
@@ -2003,14 +2004,14 @@ html, body {
         if (m < 521)  return { key: 'wd_go_st',  room: 'street',       act: 'street',       outfit: 1, px: 270, py: 445, label: '一齊出門・室外街道' };
         if (m < 525)  return { key: 'wd_go_ln',  room: 'street_lane',  act: 'street',       outfit: 1, px: 270, py: 445, label: '一齊出門・街道小巷' };
         if (m < 530)  return { key: 'wd_go_cr',  room: 'street_cross', act: 'street',       outfit: 1, px: 265, py: 445, label: '十字路口道別返學' };
-        if (m < 660)  return { key: 'wd_class1a', room: 'school_class', act: 'school_class', outfit: 1, px: 266, py: 446, label: '上堂中' };
+        if (m < 660)  return { key: 'wd_class1a', room: 'school_class', act: 'school_class', outfit: 1, px: 235, py: 435, label: '上堂中' };
         if (m < 680)  return { key: 'wd_rec1',   room: 'school_hall',  act: 'recess_walk',  outfit: 1, px: 260, py: 440, label: '早堂小息', isRecess: true };
-        if (m < 735)  return { key: 'wd_class1b', room: 'school_class', act: 'school_class', outfit: 1, px: 266, py: 446, label: '上堂中' };
+        if (m < 735)  return { key: 'wd_class1b', room: 'school_class', act: 'school_class', outfit: 1, px: 235, py: 435, label: '上堂中' };
         if (m < 790)  return { key: 'wd_lunch',  room: 'school_class', act: 'lunch',        outfit: 1, px: 390, py: 435, label: '食午餐' };
         if (m < 795)  return { key: 'wd_lunch_toilet', room: 'school_toilet', act: 'toilet_urinal', outfit: 1, px: 145, py: 445, label: '飯後去校廁' };
-        if (m < 870)  return { key: 'wd_class2a', room: 'school_class', act: 'school_class', outfit: 1, px: 266, py: 446, label: '下午上堂' };
+        if (m < 870)  return { key: 'wd_class2a', room: 'school_class', act: 'school_class', outfit: 1, px: 235, py: 435, label: '下午上堂' };
         if (m < 890)  return { key: 'wd_rec2',   room: 'school_hall',  act: 'recess_walk',  outfit: 1, px: 260, py: 440, label: '午堂小息', isRecess: true };
-        if (m < 945)  return { key: 'wd_class2b', room: 'school_class', act: 'school_class', outfit: 1, px: 266, py: 446, label: '下午上堂' };
+        if (m < 945)  return { key: 'wd_class2b', room: 'school_class', act: 'school_class', outfit: 1, px: 235, py: 435, label: '下午上堂' };
         if (m < 975)  return { key: 'wd_club1',  room: 'school_court', act: 'school_court', outfit: 0, px: 300, py: 435, label: '放學練波' };
         if (m < 990)  return { key: 'wd_water',  room: 'school_water', act: 'water_break',  outfit: 0, px: 390, py: 445, label: '練波飲水休息' };
         if (m < 1020) return { key: 'wd_club2',  room: 'school_court', act: 'school_court', outfit: 0, px: 300, py: 435, label: '放學練波' };
@@ -4326,7 +4327,7 @@ html, body {
       // 7. Autonomous In-Room Interactions (every ~18s, excluding eating/cooking/bath/sleep)
       const nowMs = Date.now();
       const petFixed = ['sleep', 'waking', 'breakfast', 'lunch', 'dinner', 'cook', 'bath', 'brush'];
-      if (!transitionState && !rally.active && sched.key !== 'wd_hw' && !petFixed.includes(pet.currentActivity) && !['bath', 'canteen', 'hallway'].includes(pet.currentRoom) && nowMs - lastPetAutoActAt > 18000) {
+      if (!transitionState && !rally.active && !sched.isRecess && sched.key !== 'wd_hw' && !petFixed.includes(pet.currentActivity) && !['bath', 'canteen', 'hallway'].includes(pet.currentRoom) && nowMs - lastPetAutoActAt > 18000) {
         lastPetAutoActAt = nowMs;
         const furns = (['hallway', 'hallway_2f', 'wash_hall'].includes(pet.currentRoom)) ? [] : (ROOM_FURNITURE[pet.currentRoom] || []).filter(f => f.act !== 'sleep' && f.act !== 'cook' && f.act !== 'breakfast' && f.act !== 'lunch' && f.act !== 'dinner' && !(pet.currentRoom === 'school_class' && sched.act === 'school_class' && f.act === 'class_break'));
         if (furns.length > 1) {
@@ -4556,7 +4557,7 @@ html, body {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         _saveDirty = false; _lastSaveAt = Date.now();
         const el = document.getElementById('save-status');
-        if (el) el.textContent = '💾 已自動儲存 · v173';
+        if (el) el.textContent = '💾 已自動儲存 · v174';
         if (window.__cloudSave) window.__cloudSave();
       } catch (e) {
         const el = document.getElementById('save-status');
@@ -4840,7 +4841,6 @@ html, body {
       let poseKey = null;
       if (eatActs.includes(expr) && outfit.id === 'casualtank') poseKey = eatAlt ? 'chibiEatCasual2' : 'chibiEatCasual1';
       else if (eatActs.includes(expr) && outfit.id === 'school') poseKey = eatAlt ? 'chibiEatSchool2' : 'chibiEatSchool1';
-      else if (expr === 'school_class') poseKey = 'chibiClassroom';
       else if (expr === 'tv' && outfit.id === 'casualtank') poseKey = 'chibiTvBack';
       if (poseKey && !isPetting) { if (!sprites[poseKey]) ensureAsset(poseKey); if (sprites[poseKey]) spriteKey = poseKey; }
       if (spriteKey === outfit.spriteKey && (expr === 'sleep' || expr === 'waking') && outfit.sleepChibiKey) spriteKey = outfit.sleepChibiKey;
@@ -4862,7 +4862,7 @@ html, body {
       ctx.translate(cx, cy + (isSquatRep ? 14 : 0));
       ctx.rotate(tilt);
       const sqMul = isSquatRep ? 0.79 : 1;
-      const poseMul = (poseKey === 'chibiClassroom') ? 0.62 : (poseKey ? 0.78 : 1);
+      const poseMul = poseKey ? 0.78 : 1;
       ctx.scale(scale * sx * sqMul * poseMul, scale * sy * sqMul * poseMul);
       ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
 
@@ -5459,9 +5459,6 @@ html, body {
       if (room === 'living' && act === 'tv' && !transitionState && !duoWalk && !pet.toiletState && Math.hypot(targetX - 362, targetY - 382) > 4) {
         targetX = 362; targetY = 382;
       }
-      if (room === 'school_class' && act === 'school_class' && !transitionState && !duoWalk && !pet.toiletState && Math.hypot(targetX - 266, targetY - 446) > 4) {
-        targetX = 266; targetY = 446;
-      }
       const isWalking = isCommuteW || transitionState !== null || (Math.hypot(targetX - petX, targetY - petY) > 5);
       const isJumping = (act === 'school_court' || act === 'backyard' || act === 'jump') && !isWalking && !rally.active;
       const jumpY = (act === 'sleep') ? 0 : (isJumping ? -Math.abs(Math.sin(frame * 0.16)) * 55 : (act === 'squat' && !isWalking ? (Math.floor(frame / 36) % 2 === 1 ? 10 : 0) : (act === 'happy' || isPetting ? -Math.abs(Math.sin(frame * 0.18)) * 16 : ((isWalking || act === 'park_jog' || act === 'court_run') ? -Math.abs(Math.sin(frame * 0.20)) * 9.5 : 0))));
@@ -5472,10 +5469,8 @@ html, body {
 
       ctx.save();
       if (transitionState) ctx.globalAlpha = transitionState.alpha;
-      if (act !== 'school_class') {
-        ctx.fillStyle = 'rgba(0,0,0,0.22)';
-        ctx.beginPath(); ctx.ellipse(cx, cy + 96 * cScaleH, 52 * cScaleH, 13 * cScaleH, 0, 0, Math.PI * 2); ctx.fill();
-      }
+      ctx.fillStyle = 'rgba(0,0,0,0.22)';
+      ctx.beginPath(); ctx.ellipse(cx, cy + 96 * cScaleH, 52 * cScaleH, 13 * cScaleH, 0, 0, Math.PI * 2); ctx.fill();
       drawFullChibiSprite(cx, cy - 14 * cScaleH + jumpY, tilt, act, outfit, frame, 1.55 * cScaleH, breathSx, breathSy);
       if (act === 'tea' && !isWalking) { drawSticker('🍵', cx + 78, cy + 42, 44); }
       if (act === 'water_break' && !isWalking) { ctx.font = '24px sans-serif'; ctx.fillText('💧', cx + 40, cy + 16); }
@@ -10292,7 +10287,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
     updateHeaderDateTime();
     setInterval(updateHeaderDateTime, 10000);
 
-    // v173: size the square game screen to whatever height is left, so the
+    // v174: size the square game screen to whatever height is left, so the
     // whole interface always fits the phone with no up/down scrolling.
     function fitGameLayout() {
       const shell = document.querySelector('.tama-shell');
@@ -10404,7 +10399,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           lastCloudAt = Date.now();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v173';
+          if (el) el.textContent = '☁️ 雲端已同步 · v174';
         } catch (e) {
           const el = document.getElementById('save-status');
           if (el) el.textContent = '⚠️ 雲端同步失敗，進度已存喺手機';
@@ -10452,7 +10447,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v173';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v174';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
