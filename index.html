@@ -393,7 +393,7 @@ html, body {
 
     <!-- Footer -->
     <div class="app-footer flex items-center justify-between text-[10px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v180</span>
+      <span id="save-status">💾 已自動儲存 · v181</span>
       
     </div>
 
@@ -506,6 +506,7 @@ html, body {
   <div id="closeup-overlay" class="hidden" aria-modal="true" role="dialog">
     <div class="cu-stage" id="cu-stage">
       <img id="cu-poster" class="cu-media" alt="翔陽特寫" />
+      <canvas id="cu-canvas" class="cu-media hidden" width="720" height="1280"></canvas>
       <video id="cu-vid-idle" class="cu-media" autoplay loop muted playsinline webkit-playsinline preload="auto"></video>
       <video id="cu-vid-pat" class="cu-media" muted playsinline webkit-playsinline preload="auto"></video>
 
@@ -4734,7 +4735,7 @@ html, body {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         _saveDirty = false; _lastSaveAt = Date.now();
         const el = document.getElementById('save-status');
-        if (el) el.textContent = '💾 已自動儲存 · v180';
+        if (el) el.textContent = '💾 已自動儲存 · v181';
         if (window.__cloudSave) window.__cloudSave();
       } catch (e) {
         const el = document.getElementById('save-status');
@@ -9888,6 +9889,37 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           '「好！繼續特訓！我一定會成為最強嘅誘餌同王牌！🏐✨」',
           '「多謝哥哥！你喺場邊睇住，我點都會全力以赴！🌟」'
         ]
+      },
+      living: {
+        mode: 'live2d',
+        title: '1F 客廳 · 睇電視',
+        baseSrc: 'assets/closeup_living_tv_base.jpg?v=181',
+        patSrc: 'assets/closeup_living_tv_pat.jpg?v=181',
+        blinkSrc: 'assets/closeup_living_tv_blink.png?v=181',
+        tvGlow: true,
+        idleLines: [
+          '「哥哥～呢套排球節目好睇呀！一齊坐低睇埋佢啦！📺✨」',
+          '「睇住電視吹住風扇真係好舒服…差啲想瞓覺呀～😌」',
+          '「等陣播完呢節我哋轉台睇運動精華好唔好？📱」',
+          '「挨住茶几睇電視最寫意！哥哥要唔要飲啖茶？🍵」'
+        ],
+        patLines: [
+          '「嘿嘿…喺屋企睇睇下電視俾哥哥摸頭好幸福呀～🥰💛」',
+          '「嗯～哥哥隻手好舒服，唔好停住呀…💕」',
+          '「嘻嘻，最鍾意同哥哥一齊喺客廳hea住睇電視！✨」',
+          '「被哥哥摸完個頭成個人鬆晒，今晚一定好好瞓！😊」'
+        ],
+        talkLines: [
+          '「頭先電視播緊全國大賽重溫，睇到我都好想快啲再比賽！🏐🔥」',
+          '「哥哥今日返工辛唔辛苦呀？過嚟坐低休息下啦～💺」',
+          '「陣間夜晚想食咩好？有哥哥喺度食咩都咁開心！🍚」',
+          '「風扇吹埋嚟涼浸浸，喺屋企真係最放鬆！🍃」'
+        ],
+        cheerLines: [
+          '「收到哥哥打氣！聽日練波我一定跳得比今日更高！🔥🏐」',
+          '「有哥哥陪住，日日都充滿電！💪✨」',
+          '「嘿嘿，我會好好休息儲夠精力㗎！🌟」'
+        ]
       }
     };
 
@@ -9895,6 +9927,137 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
     let cuPatPlaying = false;
     let cuHudTimer = null;
     let cuLastPatRewardAt = 0;
+
+    // Live2D-lite Canvas state (zero-video quota mode)
+    let cuRafId = null;
+    let cuL2dImgs = {};
+    let cuPatBlend = 0;
+    let cuPatTarget = 0;
+    let cuPatHoldUntil = 0;
+    let cuPointerDown = false;
+    let cuDragOffsetX = 0;
+    let cuNextBlinkAt = Date.now() + 2600;
+    let cuBlinkStartAt = 0;
+
+    function loadCuImage(src) {
+      if (!src) return null;
+      if (cuL2dImgs[src]) return cuL2dImgs[src];
+      const im = new Image();
+      im.src = src;
+      cuL2dImgs[src] = im;
+      return im;
+    }
+
+    function stopLive2dLoop() {
+      if (cuRafId) { cancelAnimationFrame(cuRafId); cuRafId = null; }
+    }
+
+    function renderLive2dFrame(nowMs) {
+      if (!cuActiveSceneId) return;
+      const cfg = CLOSEUP_SCENES[cuActiveSceneId];
+      if (!cfg || cfg.mode !== 'live2d') return;
+      const canvas = document.getElementById('cu-canvas');
+      if (!canvas) return;
+      const c2d = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+
+      const baseImg = loadCuImage(cfg.baseSrc);
+      const patImg = loadCuImage(cfg.patSrc);
+      const blinkImg = loadCuImage(cfg.blinkSrc);
+
+      // Smoothly update pat blend
+      if (!cuPointerDown && nowMs > cuPatHoldUntil) cuPatTarget = 0;
+      cuPatBlend += (cuPatTarget - cuPatBlend) * 0.14;
+      if (Math.abs(cuPatTarget - cuPatBlend) < 0.005) cuPatBlend = cuPatTarget;
+
+      // Natural blink every 3.0 - 4.8s when eyes are open
+      let blinkAlpha = 0;
+      if (cuPatBlend < 0.35) {
+        if (nowMs >= cuNextBlinkAt && cuBlinkStartAt === 0) {
+          cuBlinkStartAt = nowMs;
+        }
+        if (cuBlinkStartAt > 0) {
+          const el = nowMs - cuBlinkStartAt;
+          if (el < 170) {
+            blinkAlpha = Math.sin((el / 170) * Math.PI);
+          } else {
+            cuBlinkStartAt = 0;
+            cuNextBlinkAt = nowMs + 2800 + Math.random() * 2200;
+          }
+        }
+      } else {
+        cuBlinkStartAt = 0;
+      }
+
+      // Subtle breathing & gentle pat head-sway
+      const t = nowMs * 0.001;
+      const breath = Math.sin(t * 2.0);
+      const patSway = cuPatBlend * (Math.sin(t * 5.2) * 0.011 + cuDragOffsetX * 0.015);
+      const scaleX = 1.006 + breath * 0.0025 + cuPatBlend * 0.004;
+      const scaleY = 1.006 + breath * 0.0045 + cuPatBlend * 0.005;
+      const offY = breath * 2.2 - cuPatBlend * 3.0;
+
+      c2d.clearRect(0, 0, W, H);
+      if (baseImg && baseImg.complete && baseImg.naturalWidth > 0) {
+        c2d.save();
+        c2d.translate(W * 0.5, H * 0.62 + offY);
+        c2d.rotate(patSway);
+        c2d.scale(scaleX, scaleY);
+        c2d.translate(-W * 0.5, -H * 0.62);
+
+        c2d.drawImage(baseImg, 0, 0, W, H);
+
+        if (blinkAlpha > 0.01 && blinkImg && blinkImg.complete && blinkImg.naturalWidth > 0) {
+          c2d.save();
+          c2d.globalAlpha = blinkAlpha * (1 - cuPatBlend);
+          c2d.drawImage(blinkImg, 0, 0, W, H);
+          c2d.restore();
+        }
+
+        if (cuPatBlend > 0.01 && patImg && patImg.complete && patImg.naturalWidth > 0) {
+          c2d.save();
+          c2d.globalAlpha = cuPatBlend;
+          c2d.drawImage(patImg, 0, 0, W, H);
+          c2d.restore();
+        }
+        c2d.restore();
+      }
+
+      // Time-of-day (早/午/晚) indoor ambient lighting + TV screen glow
+      const tInfo = (typeof getCurrentHourInfo === 'function') ? getCurrentHourInfo() : { hour: 14 };
+      const hr = tInfo.hour;
+      if (hr >= 19 || hr < 6) {
+        // Cozy night lighting
+        c2d.fillStyle = 'rgba(18, 24, 54, 0.28)';
+        c2d.fillRect(0, 0, W, H);
+      } else if (hr >= 17 && hr < 19) {
+        // Warm golden dusk
+        const dusk = c2d.createLinearGradient(0, 0, W, H);
+        dusk.addColorStop(0, 'rgba(255, 168, 88, 0.16)');
+        dusk.addColorStop(1, 'rgba(120, 75, 55, 0.08)');
+        c2d.fillStyle = dusk;
+        c2d.fillRect(0, 0, W, H);
+      } else if (hr >= 6 && hr < 10) {
+        // Crisp bright morning light
+        c2d.fillStyle = 'rgba(255, 248, 225, 0.07)';
+        c2d.fillRect(0, 0, W, H);
+      }
+
+      if (cfg.tvGlow) {
+        const flicker = 0.08 + 0.045 * Math.sin(t * 3.7) + 0.025 * Math.sin(t * 7.9);
+        const nightBoost = (hr >= 19 || hr < 6) ? 1.85 : 1.0;
+        const grad = c2d.createRadialGradient(W * 0.55, H * 0.92, 40, W * 0.5, H * 0.55, W * 0.9);
+        grad.addColorStop(0, `rgba(175, 220, 255, ${(flicker * nightBoost).toFixed(3)})`);
+        grad.addColorStop(1, 'rgba(175, 220, 255, 0)');
+        c2d.save();
+        c2d.globalCompositeOperation = 'screen';
+        c2d.fillStyle = grad;
+        c2d.fillRect(0, 0, W, H);
+        c2d.restore();
+      }
+
+      cuRafId = requestAnimationFrame(renderLive2dFrame);
+    }
 
     function getCloseupSceneForCurrentContext() {
       const pet = ensurePetState(state.activeCharId);
@@ -9946,8 +10109,11 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       if (!cfg) return false;
       cuActiveSceneId = sceneId;
       cuPatPlaying = false;
+      stopLive2dLoop();
+
       const overlay = document.getElementById('closeup-overlay');
       const poster = document.getElementById('cu-poster');
+      const cuCanvas = document.getElementById('cu-canvas');
       const vIdle = document.getElementById('cu-vid-idle');
       const vPat = document.getElementById('cu-vid-pat');
       const titleEl = document.getElementById('cu-title');
@@ -9955,32 +10121,46 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       const unhideWrap = document.getElementById('cu-unhide-wrap');
 
       if (titleEl) titleEl.textContent = cfg.title;
-      if (poster) poster.src = cfg.poster;
       if (uiLayer) uiLayer.classList.remove('ui-hidden');
       if (unhideWrap) unhideWrap.classList.add('hidden');
 
-      if (vIdle.getAttribute('data-src') !== cfg.idle) {
-        vIdle.setAttribute('data-src', cfg.idle);
-        vIdle.src = cfg.idle;
-        vIdle.load();
+      if (cfg.mode === 'live2d') {
+        if (vIdle) { vIdle.pause(); vIdle.classList.add('hidden'); }
+        if (vPat) { vPat.pause(); vPat.classList.remove('is-playing'); vPat.classList.add('hidden'); }
+        if (poster) { poster.src = cfg.baseSrc; poster.classList.remove('hidden'); }
+        if (cuCanvas) cuCanvas.classList.remove('hidden');
+        loadCuImage(cfg.baseSrc); loadCuImage(cfg.patSrc); loadCuImage(cfg.blinkSrc);
+        cuPatBlend = 0; cuPatTarget = 0; cuPatHoldUntil = 0; cuPointerDown = false; cuDragOffsetX = 0;
+        cuNextBlinkAt = Date.now() + 1800; cuBlinkStartAt = 0;
+        overlay.classList.remove('hidden');
+        cuRafId = requestAnimationFrame(renderLive2dFrame);
+      } else {
+        if (cuCanvas) cuCanvas.classList.add('hidden');
+        if (vIdle) vIdle.classList.remove('hidden');
+        if (vPat) vPat.classList.remove('hidden');
+        if (poster) { poster.src = cfg.poster; poster.classList.remove('hidden'); }
+        if (vIdle.getAttribute('data-src') !== cfg.idle) {
+          vIdle.setAttribute('data-src', cfg.idle);
+          vIdle.src = cfg.idle;
+          vIdle.load();
+        }
+        if (vPat.getAttribute('data-src') !== cfg.pat) {
+          vPat.setAttribute('data-src', cfg.pat);
+          vPat.src = cfg.pat;
+          vPat.load();
+        }
+        vPat.classList.remove('is-playing');
+        vPat.pause();
+        try { vPat.currentTime = 0; } catch (_) {}
+        overlay.classList.remove('hidden');
+        const pIdle = vIdle.play();
+        if (pIdle && pIdle.catch) pIdle.catch(() => {});
       }
-      if (vPat.getAttribute('data-src') !== cfg.pat) {
-        vPat.setAttribute('data-src', cfg.pat);
-        vPat.src = cfg.pat;
-        vPat.load();
-      }
-      vPat.classList.remove('is-playing');
-      vPat.pause();
-      try { vPat.currentTime = 0; } catch (_) {}
 
-      overlay.classList.remove('hidden');
       setCloseupDialogue(cfg.idleLines[Math.floor(Math.random() * cfg.idleLines.length)]);
       updateCloseupHUD();
       if (cuHudTimer) clearInterval(cuHudTimer);
       cuHudTimer = setInterval(updateCloseupHUD, 5000);
-
-      const pIdle = vIdle.play();
-      if (pIdle && pIdle.catch) pIdle.catch(() => {});
       return true;
     }
 
@@ -9988,12 +10168,16 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       const overlay = document.getElementById('closeup-overlay');
       const vIdle = document.getElementById('cu-vid-idle');
       const vPat = document.getElementById('cu-vid-pat');
+      const cuCanvas = document.getElementById('cu-canvas');
+      stopLive2dLoop();
       if (overlay) overlay.classList.add('hidden');
+      if (cuCanvas) cuCanvas.classList.add('hidden');
       if (vIdle) vIdle.pause();
       if (vPat) { vPat.pause(); vPat.classList.remove('is-playing'); }
       if (cuHudTimer) { clearInterval(cuHudTimer); cuHudTimer = null; }
       cuActiveSceneId = null;
       cuPatPlaying = false;
+      cuPointerDown = false;
       updateHUD();
     }
 
@@ -10024,6 +10208,12 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       }
 
       setCloseupDialogue(cfg.patLines[Math.floor(Math.random() * cfg.patLines.length)]);
+
+      if (cfg.mode === 'live2d') {
+        cuPatTarget = 1;
+        cuPatHoldUntil = now + 2400;
+        return;
+      }
 
       if (vPat && !cuPatPlaying) {
         cuPatPlaying = true;
@@ -10079,13 +10269,30 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       if (!stage) return;
       const rect = stage.getBoundingClientRect();
       const relY = (e.clientY - rect.top) / rect.height;
-      // Upper/middle face & hair region triggers head-pat
       if (relY >= 0.12 && relY <= 0.68) {
+        cuPointerDown = true;
+        cuDragOffsetX = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width - 0.5) * 2));
         triggerCloseupPat(e.clientX, e.clientY);
       } else if (cuActiveSceneId) {
         const cfg = CLOSEUP_SCENES[cuActiveSceneId];
         playSFX('pat');
         setCloseupDialogue(cfg.talkLines[Math.floor(Math.random() * cfg.talkLines.length)]);
+      }
+    });
+    document.getElementById('cu-touch-zone')?.addEventListener('pointermove', (e) => {
+      if (!cuPointerDown || !cuActiveSceneId) return;
+      const stage = document.getElementById('cu-stage');
+      if (!stage) return;
+      const rect = stage.getBoundingClientRect();
+      cuDragOffsetX = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width - 0.5) * 2));
+      cuPatHoldUntil = Date.now() + 1800;
+      if (Math.random() < 0.08) spawnCloseupHearts(e.clientX, e.clientY, ['💕', '💛']);
+    });
+    window.addEventListener('pointerup', () => {
+      if (cuPointerDown) {
+        cuPointerDown = false;
+        cuDragOffsetX = 0;
+        cuPatHoldUntil = Date.now() + 1400;
       }
     });
 
@@ -10869,7 +11076,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           lastCloudAt = Date.now();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v180';
+          if (el) el.textContent = '☁️ 雲端已同步 · v181';
         } catch (e) {
           const el = document.getElementById('save-status');
           if (el) el.textContent = '⚠️ 雲端同步失敗，進度已存喺手機';
@@ -10917,7 +11124,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v180';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v181';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
