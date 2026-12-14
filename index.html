@@ -393,7 +393,7 @@ html, body {
 
     <!-- Footer -->
     <div class="app-footer flex items-center justify-between text-[10px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v182</span>
+      <span id="save-status">💾 已自動儲存 · v183</span>
       
     </div>
 
@@ -4735,7 +4735,7 @@ html, body {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         _saveDirty = false; _lastSaveAt = Date.now();
         const el = document.getElementById('save-status');
-        if (el) el.textContent = '💾 已自動儲存 · v182';
+        if (el) el.textContent = '💾 已自動儲存 · v183';
         if (window.__cloudSave) window.__cloudSave();
       } catch (e) {
         const el = document.getElementById('save-status');
@@ -9923,6 +9923,74 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           '「有哥哥陪住，日日都充滿電！💪✨」',
           '「嘿嘿，我會好好休息儲夠精力㗎！🌟」'
         ]
+      },
+      living_tea: {
+        mode: 'live2d',
+        title: '1F 客廳 · 飲茶休息',
+        bgMorning: 'assets/closeup_living/tea_bg_morning.jpg?v=183',
+        bgDay: 'assets/closeup_living/tea_bg_day.jpg?v=183',
+        bgNight: 'assets/closeup_living/tea_bg_night.jpg?v=183',
+        charSrc: 'assets/closeup_living/tea_char.png?v=183',
+        charPatSrc: 'assets/closeup_living/tea_char_pat.png?v=183',
+        sipSrc: 'assets/closeup_living/tea_char_sip.png?v=183',
+        blinkSrc: 'assets/closeup_living/tea_blink.png?v=183',
+        teaSteam: true,
+        idleLines: [
+          '「呼…飲啖熱茶好舒服呀～哥哥都過嚟一齊飲杯啦！🍵✨」',
+          '「綠茶暖笠笠好解渴，啱啱練完波飲最正！😌」',
+          '「茶壺仲有好多熱茶，唔夠我幫哥哥斟滿佢～🫖」',
+          '「坐喺屋企吹住微風慢慢歎茶，真係好寫意！🍃」'
+        ],
+        patLines: [
+          '「嘿嘿…飲緊茶俾哥哥摸摸頭差啲笑到嗆親啦～🥰🍵」',
+          '「哥哥隻手好暖呀，仲暖過杯熱茶～💛」',
+          '「嘻嘻，被哥哥摸頭真係好幸福！💕」',
+          '「飲完呢杯茶又有返晒精神喇！😊✨」'
+        ],
+        talkLines: [
+          '「呢款茶好香呀，係哥哥上次買返嚟嗰隻茶葉？🍵」',
+          '「有時唔使急住做嘢，一齊坐低飲杯茶傾下偈都幾好呀！💬」',
+          '「飲完茶休息夠，陣間再陪我去後院練多幾球好唔好？🏐」',
+          '「哥哥今日飲夠水未呀？記住飲多啲熱茶暖胃！💛」'
+        ],
+        cheerLines: [
+          '「飲完熱茶再加哥哥打氣，精神滿分！🔥🍵」',
+          '「多謝哥哥！休息夠我就繼續努力！💪✨」',
+          '「嘿嘿，有哥哥照顧真好！🌟」'
+        ]
+      },
+      living_stretch: {
+        mode: 'live2d',
+        title: '1F 客廳 · 拉筋放鬆',
+        bgMorning: 'assets/closeup_living/stretch_bg_morning.jpg?v=183',
+        bgDay: 'assets/closeup_living/stretch_bg_day.jpg?v=183',
+        bgNight: 'assets/closeup_living/stretch_bg_night.jpg?v=183',
+        charSrc: 'assets/closeup_living/stretch_char.png?v=183',
+        charPatSrc: 'assets/closeup_living/stretch_char_pat.png?v=183',
+        blinkSrc: 'assets/closeup_living/stretch_blink.png?v=183',
+        idleLines: [
+          '「喺客廳風扇隔離伸個大懶腰，啲肌肉鬆晒～🙆‍♂️✨」',
+          '「打完波記住拉好筋先唔會痠痛，唔可以偷懶㗎！💪」',
+          '「吹住風扇拉筋涼浸浸，好舒服呀～🍃」',
+          '「哥哥要唔要一齊拉下筋？企多咗對膊頭好易攰㗎！😊」'
+        ],
+        patLines: [
+          '「哇哈哈！拉緊筋俾哥哥摸頭差啲企唔穩呀～🥰」',
+          '「嘿嘿，摸完頭成個人更有彈性咁呀！💛」',
+          '「嘻嘻，哥哥唔好趁我舉高手先嚟偷襲摸頭呀～😆💕」',
+          '「多謝哥哥！膊頭鬆晒好舒服！✨」'
+        ],
+        talkLines: [
+          '「今日扣波用咗好多膊頭力，要拉多兩下先得！🏐」',
+          '「拉筋拉得好，聽日先可以跳得更高！⬆️🔥」',
+          '「風扇開到啱啱好，吹住做伸展最舒服～💨」',
+          '「哥哥平時做嘢成日坐，都要記得伸下懶腰呀！🙆‍♂️」'
+        ],
+        cheerLines: [
+          '「好！拉完呢組筋就去休息飲水！💪✨」',
+          '「收到哥哥加油！身體狀態 100%！🔥🏐」',
+          '「嘿嘿，有哥哥睇住我一定會好好保養身體！🌟」'
+        ]
       }
     };
 
@@ -9975,6 +10043,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       const bgImg = loadCuImage(getLive2dBgSrc(cfg));
       const charImg = loadCuImage(cfg.charSrc);
       const charPatImg = loadCuImage(cfg.charPatSrc);
+      const sipImg = cfg.sipSrc ? loadCuImage(cfg.sipSrc) : null;
       const blinkImg = loadCuImage(cfg.blinkSrc);
 
       // Smoothly update pat blend
@@ -9982,9 +10051,22 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       cuPatBlend += (cuPatTarget - cuPatBlend) * 0.15;
       if (Math.abs(cuPatTarget - cuPatBlend) < 0.005) cuPatBlend = cuPatTarget;
 
+      // Periodic sipping cycle for tea mode (every 7.5s, sip for ~2.0s; paused when patted)
+      let sipBlend = 0;
+      if (sipImg && cuPatBlend < 0.15) {
+        const cycle = (nowMs % 7500) / 7500;
+        if (cycle > 0.45 && cycle < 0.85) {
+          const p = (cycle - 0.45) / 0.40;
+          if (p < 0.25) sipBlend = p / 0.25;
+          else if (p < 0.75) sipBlend = 1;
+          else sipBlend = (1 - p) / 0.25;
+        }
+        sipBlend *= (1 - Math.min(1, cuPatBlend * 6));
+      }
+
       // Natural blink every 3.0 - 4.8s when eyes are open
       let blinkAlpha = 0;
-      if (cuPatBlend < 0.35) {
+      if (cuPatBlend < 0.35 && sipBlend < 0.2) {
         if (nowMs >= cuNextBlinkAt && cuBlinkStartAt === 0) cuBlinkStartAt = nowMs;
         if (cuBlinkStartAt > 0) {
           const el = nowMs - cuBlinkStartAt;
@@ -10026,11 +10108,38 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           c2d.restore();
         }
 
+        if (sipBlend > 0.01 && sipImg && sipImg.complete && sipImg.naturalWidth > 0) {
+          c2d.save();
+          c2d.globalAlpha = sipBlend;
+          c2d.drawImage(sipImg, 0, 0, W, H);
+          c2d.restore();
+        }
+
         if (cuPatBlend > 0.01 && charPatImg && charPatImg.complete && charPatImg.naturalWidth > 0) {
           c2d.save();
           c2d.globalAlpha = cuPatBlend;
           c2d.drawImage(charPatImg, 0, 0, W, H);
           c2d.restore();
+        }
+        c2d.restore();
+      }
+
+      // Rising gentle white steam curls for tea mode
+      if (cfg.teaSteam) {
+        c2d.save();
+        for (let i = 0; i < 3; i++) {
+          const ph = ((t * 0.38 + i * 0.33) % 1);
+          const sx = W * 0.69 + Math.sin(t * 2.2 + i * 2.1) * 8;
+          const sy = H * (0.56 - sipBlend * 0.05) - ph * 68;
+          const op = Math.sin(ph * Math.PI) * 0.28;
+          const rad = 10 + ph * 14;
+          const sg = c2d.createRadialGradient(sx, sy, 1, sx, sy, rad);
+          sg.addColorStop(0, `rgba(255, 255, 255, ${op.toFixed(3)})`);
+          sg.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          c2d.fillStyle = sg;
+          c2d.beginPath();
+          c2d.arc(sx, sy, rad, 0, Math.PI * 2);
+          c2d.fill();
         }
         c2d.restore();
       }
@@ -10056,9 +10165,14 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
 
     function getCloseupSceneForCurrentContext() {
       const pet = ensurePetState(state.activeCharId);
-      if (CLOSEUP_SCENES[viewRoomId]) return viewRoomId;
-      if (CLOSEUP_SCENES[pet.currentRoom]) return pet.currentRoom;
-      return null;
+      const targetRoom = CLOSEUP_SCENES[viewRoomId] ? viewRoomId : (CLOSEUP_SCENES[pet.currentRoom] ? pet.currentRoom : null);
+      if (targetRoom === 'living') {
+        const act = tempOverrideMode || pet.currentActivity;
+        if (act === 'stretch') return 'living_stretch';
+        if (act === 'tea') return 'living_tea';
+        return 'living';
+      }
+      return targetRoom;
     }
 
     function updateCloseupHUD() {
@@ -10125,7 +10239,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
         const bgSrc = getLive2dBgSrc(cfg);
         if (poster) { poster.src = bgSrc; poster.classList.remove('hidden'); }
         if (cuCanvas) cuCanvas.classList.remove('hidden');
-        loadCuImage(bgSrc); loadCuImage(cfg.charSrc); loadCuImage(cfg.charPatSrc); loadCuImage(cfg.blinkSrc);
+        loadCuImage(bgSrc); loadCuImage(cfg.charSrc); loadCuImage(cfg.charPatSrc); loadCuImage(cfg.blinkSrc); if (cfg.sipSrc) loadCuImage(cfg.sipSrc);
         cuPatBlend = 0; cuPatTarget = 0; cuPatHoldUntil = 0; cuPointerDown = false; cuDragOffsetX = 0;
         cuNextBlinkAt = Date.now() + 1800; cuBlinkStartAt = 0;
         overlay.classList.remove('hidden');
@@ -10207,7 +10321,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
 
       if (cfg.mode === 'live2d') {
         cuPatTarget = 1;
-        cuPatHoldUntil = now + 2400;
+        cuPatHoldUntil = now + 2000;
         return;
       }
 
@@ -10288,7 +10402,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       if (cuPointerDown) {
         cuPointerDown = false;
         cuDragOffsetX = 0;
-        cuPatHoldUntil = Date.now() + 1400;
+        cuPatHoldUntil = Date.now() + 2000;
       }
     });
 
@@ -11072,7 +11186,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           lastCloudAt = Date.now();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v182';
+          if (el) el.textContent = '☁️ 雲端已同步 · v183';
         } catch (e) {
           const el = document.getElementById('save-status');
           if (el) el.textContent = '⚠️ 雲端同步失敗，進度已存喺手機';
@@ -11120,7 +11234,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v182';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v183';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
