@@ -393,7 +393,7 @@ html, body {
 
     <!-- Footer -->
     <div class="app-footer flex items-center justify-between text-[10px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v179</span>
+      <span id="save-status">💾 已自動儲存 · v180</span>
       
     </div>
 
@@ -501,6 +501,74 @@ html, body {
   </div>
 
   <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 bg-[#2d1e12] text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg z-50"></div>
+
+  <!-- v178: Full-screen Interactive Close-Up Overlay -->
+  <div id="closeup-overlay" class="hidden" aria-modal="true" role="dialog">
+    <div class="cu-stage" id="cu-stage">
+      <img id="cu-poster" class="cu-media" alt="翔陽特寫" />
+      <video id="cu-vid-idle" class="cu-media" autoplay loop muted playsinline webkit-playsinline preload="auto"></video>
+      <video id="cu-vid-pat" class="cu-media" muted playsinline webkit-playsinline preload="auto"></video>
+
+      <!-- Direct touch area for patting Hinata's head -->
+      <div id="cu-touch-zone" class="cu-touch-zone" title="輕觸翔陽個頭摸摸頭"></div>
+
+      <!-- Floating UI Chrome -->
+      <div id="cu-ui-layer" class="cu-ui-layer">
+        <!-- Top Header Bar -->
+        <div class="flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <button id="cu-btn-close" type="button" class="cu-glass pointer-events-auto w-10 h-10 rounded-full flex items-center justify-center text-lg font-black active:scale-90 transition" aria-label="返回">←</button>
+            <div id="cu-title" class="cu-glass px-3.5 py-1.5 rounded-full text-xs font-black tracking-wide">學校課室 · 翔陽</div>
+            <div class="w-10"></div>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <div id="cu-datetime" class="cu-glass px-3 py-1 rounded-full text-[11px] font-bold">12/14 (一) 15:45</div>
+            <div id="cu-bond" class="cu-glass px-3 py-1 rounded-full text-[11px] font-bold">💗 親密度 Lv.1</div>
+          </div>
+        </div>
+
+        <!-- Middle Left & Right Floating Action Buttons -->
+        <div class="flex items-center justify-between my-auto px-0.5">
+          <div class="flex flex-col gap-3">
+            <button id="cu-btn-pat" type="button" class="cu-glass cu-circle-btn">
+              <span class="cu-ic">✋</span>
+              <span>摸頭</span>
+            </button>
+            <button id="cu-btn-talk" type="button" class="cu-glass cu-circle-btn">
+              <span class="cu-ic">💬</span>
+              <span>傾偈</span>
+            </button>
+          </div>
+          <div class="flex flex-col gap-3">
+            <button id="cu-btn-cheer" type="button" class="cu-glass cu-circle-btn">
+              <span class="cu-ic">✨</span>
+              <span>打氣</span>
+            </button>
+            <button id="cu-btn-hide" type="button" class="cu-glass cu-circle-btn">
+              <span class="cu-ic">👁️</span>
+              <span>純欣賞</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Dialogue Box -->
+        <div class="pointer-events-auto">
+          <div class="cu-glass rounded-2xl px-4 py-3 relative">
+            <div class="flex items-center justify-between mb-1">
+              <span class="inline-block bg-orange-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full">日向翔陽</span>
+              <span id="cu-hint" class="text-[10px] text-amber-800/75 font-bold">輕觸頭部可以摸頭互動 💕</span>
+            </div>
+            <p id="cu-dialogue" class="text-[13px] leading-relaxed font-bold text-[#3b2618] min-h-[2.4em]">「哥哥你靜靜睇住我上堂呀？我會專心抄筆記㗎！✏️」</p>
+          </div>
+        </div>
+
+        <!-- Unhide Button (only visible when UI hidden) -->
+        <div id="cu-unhide-wrap" class="cu-unhide-wrap hidden">
+          <button id="cu-btn-unhide" type="button" class="cu-glass px-3 py-1.5 rounded-full text-xs font-black active:scale-95 transition">👁️ 顯示介面</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
     // =========================================================================
@@ -4666,7 +4734,7 @@ html, body {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         _saveDirty = false; _lastSaveAt = Date.now();
         const el = document.getElementById('save-status');
-        if (el) el.textContent = '💾 已自動儲存 · v179';
+        if (el) el.textContent = '💾 已自動儲存 · v180';
         if (window.__cloudSave) window.__cloudSave();
       } catch (e) {
         const el = document.getElementById('save-status');
@@ -10801,7 +10869,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           lastCloudAt = Date.now();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v179';
+          if (el) el.textContent = '☁️ 雲端已同步 · v180';
         } catch (e) {
           const el = document.getElementById('save-status');
           if (el) el.textContent = '⚠️ 雲端同步失敗，進度已存喺手機';
@@ -10849,7 +10917,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v179';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v180';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
@@ -10899,73 +10967,6 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
     } catch (e) {}
   </script>
 
-  <!-- v178: Full-screen Interactive Close-Up Overlay -->
-  <div id="closeup-overlay" class="hidden" aria-modal="true" role="dialog">
-    <div class="cu-stage" id="cu-stage">
-      <img id="cu-poster" class="cu-media" alt="翔陽特寫" />
-      <video id="cu-vid-idle" class="cu-media" autoplay loop muted playsinline webkit-playsinline preload="auto"></video>
-      <video id="cu-vid-pat" class="cu-media" muted playsinline webkit-playsinline preload="auto"></video>
-
-      <!-- Direct touch area for patting Hinata's head -->
-      <div id="cu-touch-zone" class="cu-touch-zone" title="輕觸翔陽個頭摸摸頭"></div>
-
-      <!-- Floating UI Chrome -->
-      <div id="cu-ui-layer" class="cu-ui-layer">
-        <!-- Top Header Bar -->
-        <div class="flex flex-col gap-2">
-          <div class="flex items-center justify-between gap-2">
-            <button id="cu-btn-close" type="button" class="cu-glass pointer-events-auto w-10 h-10 rounded-full flex items-center justify-center text-lg font-black active:scale-90 transition" aria-label="返回">←</button>
-            <div id="cu-title" class="cu-glass px-3.5 py-1.5 rounded-full text-xs font-black tracking-wide">學校課室 · 翔陽</div>
-            <div class="w-10"></div>
-          </div>
-          <div class="flex items-center justify-between gap-2">
-            <div id="cu-datetime" class="cu-glass px-3 py-1 rounded-full text-[11px] font-bold">12/14 (一) 15:45</div>
-            <div id="cu-bond" class="cu-glass px-3 py-1 rounded-full text-[11px] font-bold">💗 親密度 Lv.1</div>
-          </div>
-        </div>
-
-        <!-- Middle Left & Right Floating Action Buttons -->
-        <div class="flex items-center justify-between my-auto px-0.5">
-          <div class="flex flex-col gap-3">
-            <button id="cu-btn-pat" type="button" class="cu-glass cu-circle-btn">
-              <span class="cu-ic">✋</span>
-              <span>摸頭</span>
-            </button>
-            <button id="cu-btn-talk" type="button" class="cu-glass cu-circle-btn">
-              <span class="cu-ic">💬</span>
-              <span>傾偈</span>
-            </button>
-          </div>
-          <div class="flex flex-col gap-3">
-            <button id="cu-btn-cheer" type="button" class="cu-glass cu-circle-btn">
-              <span class="cu-ic">✨</span>
-              <span>打氣</span>
-            </button>
-            <button id="cu-btn-hide" type="button" class="cu-glass cu-circle-btn">
-              <span class="cu-ic">👁️</span>
-              <span>純欣賞</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Bottom Dialogue Box -->
-        <div class="pointer-events-auto">
-          <div class="cu-glass rounded-2xl px-4 py-3 relative">
-            <div class="flex items-center justify-between mb-1">
-              <span class="inline-block bg-orange-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full">日向翔陽</span>
-              <span id="cu-hint" class="text-[10px] text-amber-800/75 font-bold">輕觸頭部可以摸頭互動 💕</span>
-            </div>
-            <p id="cu-dialogue" class="text-[13px] leading-relaxed font-bold text-[#3b2618] min-h-[2.4em]">「哥哥你靜靜睇住我上堂呀？我會專心抄筆記㗎！✏️」</p>
-          </div>
-        </div>
-
-        <!-- Unhide Button (only visible when UI hidden) -->
-        <div id="cu-unhide-wrap" class="cu-unhide-wrap hidden">
-          <button id="cu-btn-unhide" type="button" class="cu-glass px-3 py-1.5 rounded-full text-xs font-black active:scale-95 transition">👁️ 顯示介面</button>
-        </div>
-      </div>
-    </div>
-  </div>
 
 </body>
 </html>
