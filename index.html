@@ -3,7 +3,115 @@
 <head>
   <meta charset="UTF-8" />
   <style>html,body{background:#ffd8be !important;margin:0;}.tama-shell::-webkit-scrollbar { display: none; }
-    </style>
+    
+    /* v178: Full-screen interactive video close-up mode */
+    #closeup-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: #140f0c;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #closeup-overlay.hidden { display: none !important; }
+    .cu-stage {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      height: 100dvh;
+      max-height: 100%;
+      overflow: hidden;
+      background: #1d1510;
+      box-shadow: 0 0 40px rgba(0,0,0,0.65);
+    }
+    .cu-media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      pointer-events: none;
+    }
+    #cu-vid-pat {
+      opacity: 0;
+      transition: opacity 0.24s ease;
+    }
+    #cu-vid-pat.is-playing {
+      opacity: 1;
+    }
+    .cu-touch-zone {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .cu-ui-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: max(14px, env(safe-area-inset-top)) 14px max(18px, env(safe-area-inset-bottom));
+      transition: opacity 0.25s ease;
+    }
+    .cu-ui-layer.ui-hidden > :not(.cu-unhide-wrap) {
+      opacity: 0;
+      pointer-events: none !important;
+    }
+    .cu-glass {
+      background: rgba(255, 250, 245, 0.84);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 4px 14px rgba(45, 30, 18, 0.16);
+      color: #3b2618;
+    }
+    .cu-circle-btn {
+      pointer-events: auto;
+      width: 58px;
+      height: 58px;
+      border-radius: 9999px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      font-weight: 800;
+      font-size: 11px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .cu-circle-btn:active { transform: scale(0.92); }
+    .cu-circle-btn .cu-ic { font-size: 20px; line-height: 1.1; }
+    .cu-heart {
+      position: absolute;
+      z-index: 30;
+      pointer-events: none;
+      font-size: 26px;
+      animation: cuHeartFloat 1.15s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.22));
+    }
+    @keyframes cuHeartFloat {
+      0% { opacity: 0; transform: translate(-50%, -20%) scale(0.5); }
+      18% { opacity: 1; transform: translate(-50%, -55%) scale(1.15); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), -145px) scale(0.95); }
+    }
+    .cu-unhide-wrap {
+      position: absolute;
+      top: max(14px, env(safe-area-inset-top));
+      right: 14px;
+      z-index: 25;
+      pointer-events: auto;
+    }
+
+  </style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <link rel="icon" type="image/png" href="./icon.png?v=69">
   <link rel="apple-touch-icon" href="./icon.png?v=69">
@@ -285,7 +393,7 @@ html, body {
 
     <!-- Footer -->
     <div class="app-footer flex items-center justify-between text-[10px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v177</span>
+      <span id="save-status">💾 已自動儲存 · v178</span>
       
     </div>
 
@@ -4558,7 +4666,7 @@ html, body {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         _saveDirty = false; _lastSaveAt = Date.now();
         const el = document.getElementById('save-status');
-        if (el) el.textContent = '💾 已自動儲存 · v177';
+        if (el) el.textContent = '💾 已自動儲存 · v178';
         if (window.__cloudSave) window.__cloudSave();
       } catch (e) {
         const el = document.getElementById('save-status');
@@ -9651,7 +9759,246 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       }
       renderDock(); playSFX('pat'); updateHUD();
     });
+    // =========================================================================
+    // v178: Full-Screen Interactive Video Close-Up System (路線 A)
+    // =========================================================================
+    const CLOSEUP_SCENES = {
+      school_class: {
+        title: '學校課室 · 翔陽',
+        poster: 'assets/closeup_school_poster.jpg?v=178',
+        idle: 'assets/closeup_school_idle.mp4?v=178',
+        pat: 'assets/closeup_school_pat.mp4?v=178',
+        idleLines: [
+          '「哥哥你靜靜睇住我上堂呀？我會專心抄筆記㗎！✏️」',
+          '「老師講緊呢題好似幾難…不過我會努力跟上！📝」',
+          '「窗外今日陽光好好，好快就到放學練波時間喇！☀️🏐」',
+          '「嗯？哥哥有咩想同我講？細聲啲呀，老師望緊過嚟㗎～🤫」'
+        ],
+        patLines: [
+          '「嘿嘿…上堂摸頭會令我好想笑㗎啦～🥰」',
+          '「哥哥隻手好暖呀…摸多兩下我就更有動力讀書！💛」',
+          '「唔好太用力呀，個頭會亂晒㗎～不過好舒服嘿嘿！✨」',
+          '「多謝哥哥打氣！呢節堂我一定專心聽書！😆💕」'
+        ],
+        talkLines: [
+          '「呢科係英文呀，我有乖乖記低生字㗎！📖」',
+          '「放學後哥哥會唔會陪我去後院練托波呀？🏐」',
+          '「下節小息我想去小食部買肉包食，肚仔有啲餓喇～🥟」',
+          '「有哥哥陪住，覺得上堂都冇咁悶喇！😊」'
+        ],
+        cheerLines: [
+          '「收到哥哥嘅加油！我即刻精神晒！🔥✏️」',
+          '「好！抄埋呢版筆記就搞掂，我唔會偷懶㗎！💪✨」',
+          '「嘿嘿，有哥哥睇實我，我一定會做得最好！🌟」'
+        ]
+      }
+    };
+
+    let cuActiveSceneId = null;
+    let cuPatPlaying = false;
+    let cuHudTimer = null;
+    let cuLastPatRewardAt = 0;
+
+    function getCloseupSceneForCurrentContext() {
+      const pet = ensurePetState(state.activeCharId);
+      if (CLOSEUP_SCENES[viewRoomId]) return viewRoomId;
+      if (CLOSEUP_SCENES[pet.currentRoom]) return pet.currentRoom;
+      return null;
+    }
+
+    function updateCloseupHUD() {
+      if (!cuActiveSceneId) return;
+      const pet = ensurePetState(state.activeCharId);
+      const now = new Date();
+      const wd = ['日', '一', '二', '三', '四', '五', '六'][now.getDay()];
+      const dtStr = `${now.getMonth() + 1}/${now.getDate()} (${wd}) ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const lvNum = Math.max(1, Math.floor(pet.bondLevel || 1));
+      const lvPct = Math.max(0, Math.min(99, Math.round(pet.bondExp || 0)));
+      const dtEl = document.getElementById('cu-datetime');
+      const bdEl = document.getElementById('cu-bond');
+      if (dtEl) dtEl.textContent = dtStr;
+      if (bdEl) bdEl.textContent = `💗 親密度 Lv.${lvNum} (${lvPct}%)`;
+    }
+
+    function spawnCloseupHearts(clientX, clientY, emojis = ['💕', '💛', '✨']) {
+      const stage = document.getElementById('cu-stage');
+      if (!stage) return;
+      const rect = stage.getBoundingClientRect();
+      const baseX = (typeof clientX === 'number') ? (clientX - rect.left) : rect.width * 0.5;
+      const baseY = (typeof clientY === 'number') ? (clientY - rect.top) : rect.height * 0.36;
+      for (let i = 0; i < 3; i++) {
+        const el = document.createElement('span');
+        el.className = 'cu-heart';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = `${baseX + (Math.random() * 54 - 27)}px`;
+        el.style.top = `${baseY + (Math.random() * 24 - 12)}px`;
+        el.style.setProperty('--dx', `${Math.round(Math.random() * 44 - 22)}px`);
+        el.style.animationDelay = `${i * 0.08}s`;
+        stage.appendChild(el);
+        setTimeout(() => el.remove(), 1300);
+      }
+    }
+
+    function setCloseupDialogue(text) {
+      const el = document.getElementById('cu-dialogue');
+      if (el) el.textContent = text;
+    }
+
+    function openLiveCloseup(sceneId) {
+      const cfg = CLOSEUP_SCENES[sceneId];
+      if (!cfg) return false;
+      cuActiveSceneId = sceneId;
+      cuPatPlaying = false;
+      const overlay = document.getElementById('closeup-overlay');
+      const poster = document.getElementById('cu-poster');
+      const vIdle = document.getElementById('cu-vid-idle');
+      const vPat = document.getElementById('cu-vid-pat');
+      const titleEl = document.getElementById('cu-title');
+      const uiLayer = document.getElementById('cu-ui-layer');
+      const unhideWrap = document.getElementById('cu-unhide-wrap');
+
+      if (titleEl) titleEl.textContent = cfg.title;
+      if (poster) poster.src = cfg.poster;
+      if (uiLayer) uiLayer.classList.remove('ui-hidden');
+      if (unhideWrap) unhideWrap.classList.add('hidden');
+
+      if (vIdle.getAttribute('data-src') !== cfg.idle) {
+        vIdle.setAttribute('data-src', cfg.idle);
+        vIdle.src = cfg.idle;
+        vIdle.load();
+      }
+      if (vPat.getAttribute('data-src') !== cfg.pat) {
+        vPat.setAttribute('data-src', cfg.pat);
+        vPat.src = cfg.pat;
+        vPat.load();
+      }
+      vPat.classList.remove('is-playing');
+      vPat.pause();
+      try { vPat.currentTime = 0; } catch (_) {}
+
+      overlay.classList.remove('hidden');
+      setCloseupDialogue(cfg.idleLines[Math.floor(Math.random() * cfg.idleLines.length)]);
+      updateCloseupHUD();
+      if (cuHudTimer) clearInterval(cuHudTimer);
+      cuHudTimer = setInterval(updateCloseupHUD, 5000);
+
+      const pIdle = vIdle.play();
+      if (pIdle && pIdle.catch) pIdle.catch(() => {});
+      return true;
+    }
+
+    function closeLiveCloseup() {
+      const overlay = document.getElementById('closeup-overlay');
+      const vIdle = document.getElementById('cu-vid-idle');
+      const vPat = document.getElementById('cu-vid-pat');
+      if (overlay) overlay.classList.add('hidden');
+      if (vIdle) vIdle.pause();
+      if (vPat) { vPat.pause(); vPat.classList.remove('is-playing'); }
+      if (cuHudTimer) { clearInterval(cuHudTimer); cuHudTimer = null; }
+      cuActiveSceneId = null;
+      cuPatPlaying = false;
+      updateHUD();
+    }
+
+    function triggerCloseupPat(clientX, clientY) {
+      if (!cuActiveSceneId) return;
+      const cfg = CLOSEUP_SCENES[cuActiveSceneId];
+      const vPat = document.getElementById('cu-vid-pat');
+      const pet = ensurePetState(state.activeCharId);
+      lastInteractAt = Date.now();
+      playSFX('pat');
+      spawnCloseupHearts(clientX, clientY, ['💕', '💛', '🥰', '✨']);
+
+      // Balanced reward with 4s cooldown (matching main screen head-pat rules)
+      const now = Date.now();
+      if (now - cuLastPatRewardAt > 4000) {
+        cuLastPatRewardAt = now;
+        grantCappedRewards(pet, 3, 0);
+        const pWin = Math.max(10, (state.balance && state.balance.petWindowMins) ?? 60);
+        const pMax = Math.max(0, (state.balance && state.balance.petMaxMood) ?? 20);
+        const hKey = String(Math.floor(now / (pWin * 60000)));
+        if (pet.petHourKey !== hKey) { pet.petHourKey = hKey; pet.petHourMoodGained = 0; }
+        const allowMood = Math.min(3, Math.max(0, pMax - (pet.petHourMoodGained || 0)));
+        pet.petHourMoodGained = (pet.petHourMoodGained || 0) + allowMood;
+        pet.mood = Math.min(100, pet.mood + allowMood);
+        saveState();
+        updateCloseupHUD();
+        updateHUD();
+      }
+
+      setCloseupDialogue(cfg.patLines[Math.floor(Math.random() * cfg.patLines.length)]);
+
+      if (vPat && !cuPatPlaying) {
+        cuPatPlaying = true;
+        try { vPat.currentTime = 0; } catch (_) {}
+        vPat.classList.add('is-playing');
+        const pr = vPat.play();
+        if (pr && pr.catch) pr.catch(() => { cuPatPlaying = false; vPat.classList.remove('is-playing'); });
+      }
+    }
+
+    document.getElementById('cu-vid-pat')?.addEventListener('ended', () => {
+      const vPat = document.getElementById('cu-vid-pat');
+      if (vPat) vPat.classList.remove('is-playing');
+      cuPatPlaying = false;
+    });
+
+    document.getElementById('cu-btn-close')?.addEventListener('click', () => {
+      playSFX('pat');
+      closeLiveCloseup();
+    });
+
+    document.getElementById('cu-btn-pat')?.addEventListener('click', () => {
+      triggerCloseupPat();
+    });
+
+    document.getElementById('cu-btn-talk')?.addEventListener('click', () => {
+      if (!cuActiveSceneId) return;
+      const cfg = CLOSEUP_SCENES[cuActiveSceneId];
+      playSFX('pat');
+      setCloseupDialogue(cfg.talkLines[Math.floor(Math.random() * cfg.talkLines.length)]);
+    });
+
+    document.getElementById('cu-btn-cheer')?.addEventListener('click', () => {
+      if (!cuActiveSceneId) return;
+      const cfg = CLOSEUP_SCENES[cuActiveSceneId];
+      playSFX('pat');
+      spawnCloseupHearts(undefined, undefined, ['✨', '🔥', '🏐']);
+      setCloseupDialogue(cfg.cheerLines[Math.floor(Math.random() * cfg.cheerLines.length)]);
+    });
+
+    document.getElementById('cu-btn-hide')?.addEventListener('click', () => {
+      document.getElementById('cu-ui-layer')?.classList.add('ui-hidden');
+      document.getElementById('cu-unhide-wrap')?.classList.remove('hidden');
+    });
+
+    document.getElementById('cu-btn-unhide')?.addEventListener('click', () => {
+      document.getElementById('cu-ui-layer')?.classList.remove('ui-hidden');
+      document.getElementById('cu-unhide-wrap')?.classList.add('hidden');
+    });
+
+    document.getElementById('cu-touch-zone')?.addEventListener('pointerdown', (e) => {
+      const stage = document.getElementById('cu-stage');
+      if (!stage) return;
+      const rect = stage.getBoundingClientRect();
+      const relY = (e.clientY - rect.top) / rect.height;
+      // Upper/middle face & hair region triggers head-pat
+      if (relY >= 0.12 && relY <= 0.68) {
+        triggerCloseupPat(e.clientX, e.clientY);
+      } else if (cuActiveSceneId) {
+        const cfg = CLOSEUP_SCENES[cuActiveSceneId];
+        playSFX('pat');
+        setCloseupDialogue(cfg.talkLines[Math.floor(Math.random() * cfg.talkLines.length)]);
+      }
+    });
+
     document.getElementById('btn-zoom').addEventListener('click', () => {
+      const liveSceneId = getCloseupSceneForCurrentContext();
+      if (liveSceneId && !isZoomed) {
+        playSFX('pat');
+        openLiveCloseup(liveSceneId);
+        return;
+      }
       isZoomed = !isZoomed;
       if (isZoomed) {
         const pZ = ensurePetState(state.activeCharId);
@@ -10425,7 +10772,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           lastCloudAt = Date.now();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v177';
+          if (el) el.textContent = '☁️ 雲端已同步 · v178';
         } catch (e) {
           const el = document.getElementById('save-status');
           if (el) el.textContent = '⚠️ 雲端同步失敗，進度已存喺手機';
@@ -10473,7 +10820,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v177';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v178';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
@@ -10522,5 +10869,74 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       });
     } catch (e) {}
   </script>
+
+  <!-- v178: Full-screen Interactive Close-Up Overlay -->
+  <div id="closeup-overlay" class="hidden" aria-modal="true" role="dialog">
+    <div class="cu-stage" id="cu-stage">
+      <img id="cu-poster" class="cu-media" alt="翔陽特寫" />
+      <video id="cu-vid-idle" class="cu-media" autoplay loop muted playsinline webkit-playsinline preload="auto"></video>
+      <video id="cu-vid-pat" class="cu-media" muted playsinline webkit-playsinline preload="auto"></video>
+
+      <!-- Direct touch area for patting Hinata's head -->
+      <div id="cu-touch-zone" class="cu-touch-zone" title="輕觸翔陽個頭摸摸頭"></div>
+
+      <!-- Floating UI Chrome -->
+      <div id="cu-ui-layer" class="cu-ui-layer">
+        <!-- Top Header Bar -->
+        <div class="flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <button id="cu-btn-close" type="button" class="cu-glass pointer-events-auto w-10 h-10 rounded-full flex items-center justify-center text-lg font-black active:scale-90 transition" aria-label="返回">←</button>
+            <div id="cu-title" class="cu-glass px-3.5 py-1.5 rounded-full text-xs font-black tracking-wide">學校課室 · 翔陽</div>
+            <div class="w-10"></div>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <div id="cu-datetime" class="cu-glass px-3 py-1 rounded-full text-[11px] font-bold">12/14 (一) 15:45</div>
+            <div id="cu-bond" class="cu-glass px-3 py-1 rounded-full text-[11px] font-bold">💗 親密度 Lv.1</div>
+          </div>
+        </div>
+
+        <!-- Middle Left & Right Floating Action Buttons -->
+        <div class="flex items-center justify-between my-auto px-0.5">
+          <div class="flex flex-col gap-3">
+            <button id="cu-btn-pat" type="button" class="cu-glass cu-circle-btn">
+              <span class="cu-ic">✋</span>
+              <span>摸頭</span>
+            </button>
+            <button id="cu-btn-talk" type="button" class="cu-glass cu-circle-btn">
+              <span class="cu-ic">💬</span>
+              <span>傾偈</span>
+            </button>
+          </div>
+          <div class="flex flex-col gap-3">
+            <button id="cu-btn-cheer" type="button" class="cu-glass cu-circle-btn">
+              <span class="cu-ic">✨</span>
+              <span>打氣</span>
+            </button>
+            <button id="cu-btn-hide" type="button" class="cu-glass cu-circle-btn">
+              <span class="cu-ic">👁️</span>
+              <span>純欣賞</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Dialogue Box -->
+        <div class="pointer-events-auto">
+          <div class="cu-glass rounded-2xl px-4 py-3 relative">
+            <div class="flex items-center justify-between mb-1">
+              <span class="inline-block bg-orange-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full">日向翔陽</span>
+              <span id="cu-hint" class="text-[10px] text-amber-800/75 font-bold">輕觸頭部可以摸頭互動 💕</span>
+            </div>
+            <p id="cu-dialogue" class="text-[13px] leading-relaxed font-bold text-[#3b2618] min-h-[2.4em]">「哥哥你靜靜睇住我上堂呀？我會專心抄筆記㗎！✏️」</p>
+          </div>
+        </div>
+
+        <!-- Unhide Button (only visible when UI hidden) -->
+        <div id="cu-unhide-wrap" class="cu-unhide-wrap hidden">
+          <button id="cu-btn-unhide" type="button" class="cu-glass px-3 py-1.5 rounded-full text-xs font-black active:scale-95 transition">👁️ 顯示介面</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>
