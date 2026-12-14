@@ -64,7 +64,7 @@ html, body {
     .boot-ball { display: inline-block; animation: bootBounce 0.7s ease-in-out infinite alternate; font-size: 24px; }
     @keyframes bootBounce { from { transform: translateY(0); } to { transform: translateY(-7px); } }
 
-    /* v172: fit the whole game on one phone screen, locked like a real game */
+    /* v173: fit the whole game on one phone screen, locked like a real game */
     body { height: 100dvh; padding: max(6px, env(safe-area-inset-top)) 8px max(6px, env(safe-area-inset-bottom)); touch-action: none; }
     .tama-shell { height: 100%; max-height: 100%; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px 8px; border-radius: 2.2rem; touch-action: none; }
     .app-header { flex: none; }
@@ -285,7 +285,7 @@ html, body {
 
     <!-- Footer -->
     <div class="app-footer flex items-center justify-between text-[10px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v172</span>
+      <span id="save-status">💾 已自動儲存 · v173</span>
       
     </div>
 
@@ -884,11 +884,11 @@ html, body {
         { id: 'shop_stop', label: '街邊小店買嘢', hx: 150, hy: 360, hr: 90, px: 165, py: 440, act: 'shop_snack', line: '「行過街邊小店買少少零食仔返屋企先！🛍️🍡」' }
       ],
       school_class: [
-        { id: 'sdesk', label: '課室書枱', hx: 225, hy: 400, hr: 90, px: 235, py: 435, act: 'school_class', line: '「認真上堂抄筆記中…📚」' },
+        { id: 'sdesk', label: '課室書枱', hx: 266, hy: 425, hr: 90, px: 266, py: 446, act: 'school_class', line: '「認真上堂抄筆記中…📚」' },
         { id: 'c_window', label: '看著窗外發呆', hx: 135, hy: 310, hr: 95, px: 165, py: 435, act: 'window_gaze', line: '「望住課室窗外發呆…好快又可以放學見哥哥啦～🌤️」' },
         { id: 'lunch', label: '食午餐便當', hx: 425, hy: 400, hr: 90, px: 390, py: 435, act: 'lunch', line: '「午休時間食香噴噴便當！🍱」' },
         { id: 'class_chat', label: '小息傾排球', hx: 330, hy: 340, hr: 90, px: 325, py: 435, act: 'class_break', line: '「小息同隔離位同學講起今朝個快攻！💬🏐」' },
-        { id: 'blackboard', label: '望黑板舉手', hx: 195, hy: 290, hr: 90, px: 205, py: 430, act: 'school_class', line: '「老師呢題我識答！舉手！🙋‍♂️📝」' }
+        { id: 'blackboard', label: '望黑板舉手', hx: 195, hy: 290, hr: 90, px: 266, py: 446, act: 'school_class', line: '「老師呢題我識答！舉手！🙋‍♂️📝」' }
       ],
       street3: [
         { id: 'walk_st3', label: '街邊食雪糕位', hx: 260, hy: 440, hr: 95, px: 260, py: 455, act: 'eating_ice_cream', line: '「企喺街道3吹住微風食雪糕，特別好味！🍦🛣️」' }
@@ -1693,11 +1693,12 @@ html, body {
           const tpThres = (bal && bal.bladderAutoThreshold) ?? 70;
           const isSleepingOff = Boolean(schedMealChk && schedMealChk.act === 'sleep');
           const isMealOff = Boolean(schedMealChk && ['breakfast', 'lunch', 'dinner', 'restaurant'].includes(schedMealChk.act));
+          const isClassOff = Boolean(schedMealChk && schedMealChk.act === 'school_class');
           const isSchoolBreakOff = Boolean(schedMealChk && (schedMealChk.isRecess || schedMealChk.key === 'wd_lunch' || schedMealChk.act === 'water_break'));
-          const canOfflineToilet = !schedMealChk || isSchoolBreakOff || isSleepingOff || isMealOff || (!['school_class', 'street', 'brush', 'breakfast', 'lunch', 'dinner'].includes(schedMealChk.act) && !schedMealChk.isHomeSeq);
+          const canOfflineToilet = !schedMealChk || isSchoolBreakOff || isClassOff || isSleepingOff || isMealOff || (!['street', 'brush', 'breakfast', 'lunch', 'dinner'].includes(schedMealChk.act) && !schedMealChk.isHomeSeq);
           const isAtHomeOff = schedMealChk && ['room_hinata', 'room_aniki', 'living', 'kitchen', 'hallway', 'bath', 'backyard'].includes(schedMealChk.room);
           const hasTpOff = !isAtHomeOff || (((state.supplies && state.supplies.tpSheets) ?? 180) > 0);
-          const effTpThres = (isSleepingOff || isMealOff) ? 90 : ((schedMealChk && schedMealChk.isRecess) ? Math.min(tpThres, 55) : tpThres);
+          const effTpThres = (isSleepingOff || isMealOff || isClassOff) ? 90 : ((schedMealChk && schedMealChk.isRecess) ? Math.min(tpThres, 55) : tpThres);
           if (schedMealChk && schedMealChk.key === 'wd_lunch_toilet' && pet.lastLunchToiletDate !== evalToday) {
             pet.lastLunchToiletDate = evalToday;
             if ((pet.bladder || 0) > 0) {
@@ -1709,7 +1710,7 @@ html, body {
               const useSh = (state.supplyCfg && state.supplyCfg.tpUseSheets) || 3;
               state.supplies.tpSheets = Math.max(0, (state.supplies.tpSheets ?? 180) - useSh);
             }
-            const tLabelOff = isSleepingOff ? '🌙 半夜起身去廁所' : (isAtHomeOff ? '🚽 去完廁所' : '🚻 去公廁／校廁');
+            const tLabelOff = isSleepingOff ? '🌙 半夜起身去廁所' : (isClassOff ? '🙋‍♂️ 上堂舉手去校廁' : (isAtHomeOff ? '🚽 去完廁所' : '🚻 去公廁／校廁'));
             recordStatLog(pet, 'bladder', tLabelOff, pet.bladder || 0, 0, false, nowEval);
             pet.bladder = 0; pet.lastToiletAt = nowEval;
           }
@@ -2002,14 +2003,14 @@ html, body {
         if (m < 521)  return { key: 'wd_go_st',  room: 'street',       act: 'street',       outfit: 1, px: 270, py: 445, label: '一齊出門・室外街道' };
         if (m < 525)  return { key: 'wd_go_ln',  room: 'street_lane',  act: 'street',       outfit: 1, px: 270, py: 445, label: '一齊出門・街道小巷' };
         if (m < 530)  return { key: 'wd_go_cr',  room: 'street_cross', act: 'street',       outfit: 1, px: 265, py: 445, label: '十字路口道別返學' };
-        if (m < 660)  return { key: 'wd_class1a', room: 'school_class', act: 'school_class', outfit: 1, px: 235, py: 435, label: '上堂中' };
+        if (m < 660)  return { key: 'wd_class1a', room: 'school_class', act: 'school_class', outfit: 1, px: 266, py: 446, label: '上堂中' };
         if (m < 680)  return { key: 'wd_rec1',   room: 'school_hall',  act: 'recess_walk',  outfit: 1, px: 260, py: 440, label: '早堂小息', isRecess: true };
-        if (m < 735)  return { key: 'wd_class1b', room: 'school_class', act: 'school_class', outfit: 1, px: 235, py: 435, label: '上堂中' };
+        if (m < 735)  return { key: 'wd_class1b', room: 'school_class', act: 'school_class', outfit: 1, px: 266, py: 446, label: '上堂中' };
         if (m < 790)  return { key: 'wd_lunch',  room: 'school_class', act: 'lunch',        outfit: 1, px: 390, py: 435, label: '食午餐' };
         if (m < 795)  return { key: 'wd_lunch_toilet', room: 'school_toilet', act: 'toilet_urinal', outfit: 1, px: 145, py: 445, label: '飯後去校廁' };
-        if (m < 870)  return { key: 'wd_class2a', room: 'school_class', act: 'school_class', outfit: 1, px: 235, py: 435, label: '下午上堂' };
+        if (m < 870)  return { key: 'wd_class2a', room: 'school_class', act: 'school_class', outfit: 1, px: 266, py: 446, label: '下午上堂' };
         if (m < 890)  return { key: 'wd_rec2',   room: 'school_hall',  act: 'recess_walk',  outfit: 1, px: 260, py: 440, label: '午堂小息', isRecess: true };
-        if (m < 945)  return { key: 'wd_class2b', room: 'school_class', act: 'school_class', outfit: 1, px: 235, py: 435, label: '下午上堂' };
+        if (m < 945)  return { key: 'wd_class2b', room: 'school_class', act: 'school_class', outfit: 1, px: 266, py: 446, label: '下午上堂' };
         if (m < 975)  return { key: 'wd_club1',  room: 'school_court', act: 'school_court', outfit: 0, px: 300, py: 435, label: '放學練波' };
         if (m < 990)  return { key: 'wd_water',  room: 'school_water', act: 'water_break',  outfit: 0, px: 390, py: 445, label: '練波飲水休息' };
         if (m < 1020) return { key: 'wd_club2',  room: 'school_court', act: 'school_court', outfit: 0, px: 300, py: 435, label: '放學練波' };
@@ -3494,17 +3495,18 @@ html, body {
       }
 
       const isHomeToiletAllowed = HOME_TOILET_ROOMS.has(pet.currentRoom) && pet.currentRoom !== 'toilet' && !SCHOOL_ROOMS_SET.has(sched.room);
-      const isSchoolToiletAllowed = (sched.isRecess || sched.key === 'wd_lunch' || sched.act === 'school_court' || sched.act === 'water_break') && ['school_class', 'school_hall', 'school_tuckshop', 'school_court', 'school_water'].includes(pet.currentRoom);
+      const isClassNowT = (sched.act === 'school_class');
+      const isSchoolToiletAllowed = (sched.isRecess || sched.key === 'wd_lunch' || sched.act === 'school_court' || sched.act === 'water_break' || isClassNowT) && ['school_class', 'school_hall', 'school_tuckshop', 'school_court', 'school_water'].includes(pet.currentRoom);
       const baseBladderThres = (state.balance && state.balance.bladderAutoThreshold) ?? 70;
       const isMealNowT = ['breakfast', 'lunch', 'dinner'].includes(pet.currentActivity) || ['breakfast', 'lunch', 'dinner'].includes(sched.act);
       const homeBladderThres = (pet.currentActivity === 'sleep' || sched.act === 'sleep' || isMealNowT) ? 90 : baseBladderThres;
-      const schoolBladderThres = sched.isRecess ? Math.min(baseBladderThres, 55) : (isMealNowT ? 90 : baseBladderThres);
+      const schoolBladderThres = sched.isRecess ? Math.min(baseBladderThres, 55) : ((isMealNowT || isClassNowT) ? 90 : baseBladderThres);
       if (animateTransition && (pet.bladder || 0) >= schoolBladderThres && !hInToilet && !pet.recoverStage && !pet.fainted && !rally.active && isSchoolToiletAllowed) {
         transitionState = null;
         const prev = { prevRoom: pet.currentRoom, prevAct: pet.currentActivity, prevX: targetX, prevY: targetY, fromSleep: false, sinkX: 300, targetToilet: 'school_toilet', startedAt: nowT };
         pet.toiletState = { stage: 'walking_to', ...prev };
         startCharacterWalkTransition(pet, 'school_toilet', 'toilet_urinal', 145, 445, followTarget === 'hinata');
-        if (viewRoomId === pet.currentRoom) speakAndShow('「好急呀！趁小息／午飯空檔行去校內廁所先！🚻💨」');
+        if (viewRoomId === pet.currentRoom) speakAndShow(isClassNowT ? '「老師我好急，可唔可以出去去個校廁先！🙋‍♂️🚻💨」' : '「好急呀！趁小息／午飯空檔行去校內廁所先！🚻💨」');
         updateHUD();
       } else if (animateTransition && (pet.bladder || 0) >= homeBladderThres && !hInToilet && !pet.recoverStage && !pet.fainted && (!transitionState || pet.currentRoom === 'hallway') && !rally.active && isHomeToiletAllowed) {
         if ((state.supplies?.tpSheets ?? 180) <= 0) {
@@ -4554,7 +4556,7 @@ html, body {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         _saveDirty = false; _lastSaveAt = Date.now();
         const el = document.getElementById('save-status');
-        if (el) el.textContent = '💾 已自動儲存 · v172';
+        if (el) el.textContent = '💾 已自動儲存 · v173';
         if (window.__cloudSave) window.__cloudSave();
       } catch (e) {
         const el = document.getElementById('save-status');
@@ -4860,7 +4862,7 @@ html, body {
       ctx.translate(cx, cy + (isSquatRep ? 14 : 0));
       ctx.rotate(tilt);
       const sqMul = isSquatRep ? 0.79 : 1;
-      const poseMul = poseKey ? 0.78 : 1;
+      const poseMul = (poseKey === 'chibiClassroom') ? 0.62 : (poseKey ? 0.78 : 1);
       ctx.scale(scale * sx * sqMul * poseMul, scale * sy * sqMul * poseMul);
       ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
 
@@ -5457,6 +5459,9 @@ html, body {
       if (room === 'living' && act === 'tv' && !transitionState && !duoWalk && !pet.toiletState && Math.hypot(targetX - 362, targetY - 382) > 4) {
         targetX = 362; targetY = 382;
       }
+      if (room === 'school_class' && act === 'school_class' && !transitionState && !duoWalk && !pet.toiletState && Math.hypot(targetX - 266, targetY - 446) > 4) {
+        targetX = 266; targetY = 446;
+      }
       const isWalking = isCommuteW || transitionState !== null || (Math.hypot(targetX - petX, targetY - petY) > 5);
       const isJumping = (act === 'school_court' || act === 'backyard' || act === 'jump') && !isWalking && !rally.active;
       const jumpY = (act === 'sleep') ? 0 : (isJumping ? -Math.abs(Math.sin(frame * 0.16)) * 55 : (act === 'squat' && !isWalking ? (Math.floor(frame / 36) % 2 === 1 ? 10 : 0) : (act === 'happy' || isPetting ? -Math.abs(Math.sin(frame * 0.18)) * 16 : ((isWalking || act === 'park_jog' || act === 'court_run') ? -Math.abs(Math.sin(frame * 0.20)) * 9.5 : 0))));
@@ -5467,8 +5472,10 @@ html, body {
 
       ctx.save();
       if (transitionState) ctx.globalAlpha = transitionState.alpha;
-      ctx.fillStyle = 'rgba(0,0,0,0.22)';
-      ctx.beginPath(); ctx.ellipse(cx, cy + 96 * cScaleH, 52 * cScaleH, 13 * cScaleH, 0, 0, Math.PI * 2); ctx.fill();
+      if (act !== 'school_class') {
+        ctx.fillStyle = 'rgba(0,0,0,0.22)';
+        ctx.beginPath(); ctx.ellipse(cx, cy + 96 * cScaleH, 52 * cScaleH, 13 * cScaleH, 0, 0, Math.PI * 2); ctx.fill();
+      }
       drawFullChibiSprite(cx, cy - 14 * cScaleH + jumpY, tilt, act, outfit, frame, 1.55 * cScaleH, breathSx, breathSy);
       if (act === 'tea' && !isWalking) { drawSticker('🍵', cx + 78, cy + 42, 44); }
       if (act === 'water_break' && !isWalking) { ctx.font = '24px sans-serif'; ctx.fillText('💧', cx + 40, cy + 16); }
@@ -10285,7 +10292,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
     updateHeaderDateTime();
     setInterval(updateHeaderDateTime, 10000);
 
-    // v172: size the square game screen to whatever height is left, so the
+    // v173: size the square game screen to whatever height is left, so the
     // whole interface always fits the phone with no up/down scrolling.
     function fitGameLayout() {
       const shell = document.querySelector('.tama-shell');
@@ -10397,7 +10404,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           lastCloudAt = Date.now();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v172';
+          if (el) el.textContent = '☁️ 雲端已同步 · v173';
         } catch (e) {
           const el = document.getElementById('save-status');
           if (el) el.textContent = '⚠️ 雲端同步失敗，進度已存喺手機';
@@ -10445,7 +10452,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v172';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v173';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
