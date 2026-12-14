@@ -393,7 +393,7 @@ html, body {
 
     <!-- Footer -->
     <div class="app-footer flex items-center justify-between text-[10px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v181</span>
+      <span id="save-status">💾 已自動儲存 · v182</span>
       
     </div>
 
@@ -4735,7 +4735,7 @@ html, body {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         _saveDirty = false; _lastSaveAt = Date.now();
         const el = document.getElementById('save-status');
-        if (el) el.textContent = '💾 已自動儲存 · v181';
+        if (el) el.textContent = '💾 已自動儲存 · v182';
         if (window.__cloudSave) window.__cloudSave();
       } catch (e) {
         const el = document.getElementById('save-status');
@@ -9893,9 +9893,12 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       living: {
         mode: 'live2d',
         title: '1F 客廳 · 睇電視',
-        baseSrc: 'assets/closeup_living_tv_base.jpg?v=181',
-        patSrc: 'assets/closeup_living_tv_pat.jpg?v=181',
-        blinkSrc: 'assets/closeup_living_tv_blink.png?v=181',
+        bgMorning: 'assets/closeup_living_tv_bg_morning.jpg?v=182',
+        bgDay: 'assets/closeup_living_tv_bg_day.jpg?v=182',
+        bgNight: 'assets/closeup_living_tv_bg_night.jpg?v=182',
+        charSrc: 'assets/closeup_living_tv_char.png?v=182',
+        charPatSrc: 'assets/closeup_living_tv_char_pat.png?v=182',
+        blinkSrc: 'assets/closeup_living_tv_blink.png?v=182',
         tvGlow: true,
         idleLines: [
           '「哥哥～呢套排球節目好睇呀！一齊坐低睇埋佢啦！📺✨」',
@@ -9952,6 +9955,14 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       if (cuRafId) { cancelAnimationFrame(cuRafId); cuRafId = null; }
     }
 
+    function getLive2dBgSrc(cfg) {
+      const tInfo = (typeof getCurrentHourInfo === 'function') ? getCurrentHourInfo() : { hour: 14 };
+      const hr = tInfo.hour;
+      if (hr >= 5 && hr < 10) return cfg.bgMorning || cfg.bgDay;
+      if (hr >= 18 || hr < 5) return cfg.bgNight || cfg.bgDay;
+      return cfg.bgDay || cfg.bgMorning;
+    }
+
     function renderLive2dFrame(nowMs) {
       if (!cuActiveSceneId) return;
       const cfg = CLOSEUP_SCENES[cuActiveSceneId];
@@ -9961,51 +9972,52 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       const c2d = canvas.getContext('2d');
       const W = canvas.width, H = canvas.height;
 
-      const baseImg = loadCuImage(cfg.baseSrc);
-      const patImg = loadCuImage(cfg.patSrc);
+      const bgImg = loadCuImage(getLive2dBgSrc(cfg));
+      const charImg = loadCuImage(cfg.charSrc);
+      const charPatImg = loadCuImage(cfg.charPatSrc);
       const blinkImg = loadCuImage(cfg.blinkSrc);
 
       // Smoothly update pat blend
       if (!cuPointerDown && nowMs > cuPatHoldUntil) cuPatTarget = 0;
-      cuPatBlend += (cuPatTarget - cuPatBlend) * 0.14;
+      cuPatBlend += (cuPatTarget - cuPatBlend) * 0.15;
       if (Math.abs(cuPatTarget - cuPatBlend) < 0.005) cuPatBlend = cuPatTarget;
 
       // Natural blink every 3.0 - 4.8s when eyes are open
       let blinkAlpha = 0;
       if (cuPatBlend < 0.35) {
-        if (nowMs >= cuNextBlinkAt && cuBlinkStartAt === 0) {
-          cuBlinkStartAt = nowMs;
-        }
+        if (nowMs >= cuNextBlinkAt && cuBlinkStartAt === 0) cuBlinkStartAt = nowMs;
         if (cuBlinkStartAt > 0) {
           const el = nowMs - cuBlinkStartAt;
-          if (el < 170) {
-            blinkAlpha = Math.sin((el / 170) * Math.PI);
-          } else {
-            cuBlinkStartAt = 0;
-            cuNextBlinkAt = nowMs + 2800 + Math.random() * 2200;
-          }
+          if (el < 170) blinkAlpha = Math.sin((el / 170) * Math.PI);
+          else { cuBlinkStartAt = 0; cuNextBlinkAt = nowMs + 2800 + Math.random() * 2200; }
         }
       } else {
         cuBlinkStartAt = 0;
       }
 
-      // Subtle breathing & gentle pat head-sway
+      c2d.clearRect(0, 0, W, H);
+
+      // 1. Static real Morning / Day / Night background (100% locked still, zero filter)
+      if (bgImg && bgImg.complete && bgImg.naturalWidth > 0) {
+        c2d.drawImage(bgImg, 0, 0, W, H);
+      }
+
+      // 2. Foreground character ONLY breathes & sways during head-pat
       const t = nowMs * 0.001;
       const breath = Math.sin(t * 2.0);
-      const patSway = cuPatBlend * (Math.sin(t * 5.2) * 0.011 + cuDragOffsetX * 0.015);
-      const scaleX = 1.006 + breath * 0.0025 + cuPatBlend * 0.004;
-      const scaleY = 1.006 + breath * 0.0045 + cuPatBlend * 0.005;
-      const offY = breath * 2.2 - cuPatBlend * 3.0;
+      const patSway = cuPatBlend * (Math.sin(t * 5.2) * 0.012 + cuDragOffsetX * 0.016);
+      const scaleX = 1.0 + breath * 0.0025 + cuPatBlend * 0.004;
+      const scaleY = 1.0 + breath * 0.005 + cuPatBlend * 0.005;
+      const offY = breath * 2.4 - cuPatBlend * 3.0;
 
-      c2d.clearRect(0, 0, W, H);
-      if (baseImg && baseImg.complete && baseImg.naturalWidth > 0) {
+      if (charImg && charImg.complete && charImg.naturalWidth > 0) {
         c2d.save();
-        c2d.translate(W * 0.5, H * 0.62 + offY);
+        c2d.translate(W * 0.46, H * 0.86 + offY);
         c2d.rotate(patSway);
         c2d.scale(scaleX, scaleY);
-        c2d.translate(-W * 0.5, -H * 0.62);
+        c2d.translate(-W * 0.46, -H * 0.86);
 
-        c2d.drawImage(baseImg, 0, 0, W, H);
+        c2d.drawImage(charImg, 0, 0, W, H);
 
         if (blinkAlpha > 0.01 && blinkImg && blinkImg.complete && blinkImg.naturalWidth > 0) {
           c2d.save();
@@ -10014,41 +10026,24 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           c2d.restore();
         }
 
-        if (cuPatBlend > 0.01 && patImg && patImg.complete && patImg.naturalWidth > 0) {
+        if (cuPatBlend > 0.01 && charPatImg && charPatImg.complete && charPatImg.naturalWidth > 0) {
           c2d.save();
           c2d.globalAlpha = cuPatBlend;
-          c2d.drawImage(patImg, 0, 0, W, H);
+          c2d.drawImage(charPatImg, 0, 0, W, H);
           c2d.restore();
         }
         c2d.restore();
       }
 
-      // Time-of-day (早/午/晚) indoor ambient lighting + TV screen glow
-      const tInfo = (typeof getCurrentHourInfo === 'function') ? getCurrentHourInfo() : { hour: 14 };
-      const hr = tInfo.hour;
-      if (hr >= 19 || hr < 6) {
-        // Cozy night lighting
-        c2d.fillStyle = 'rgba(18, 24, 54, 0.28)';
-        c2d.fillRect(0, 0, W, H);
-      } else if (hr >= 17 && hr < 19) {
-        // Warm golden dusk
-        const dusk = c2d.createLinearGradient(0, 0, W, H);
-        dusk.addColorStop(0, 'rgba(255, 168, 88, 0.16)');
-        dusk.addColorStop(1, 'rgba(120, 75, 55, 0.08)');
-        c2d.fillStyle = dusk;
-        c2d.fillRect(0, 0, W, H);
-      } else if (hr >= 6 && hr < 10) {
-        // Crisp bright morning light
-        c2d.fillStyle = 'rgba(255, 248, 225, 0.07)';
-        c2d.fillRect(0, 0, W, H);
-      }
-
+      // Subtle soft TV screen glow (brighter at night, no gray/darkening filter)
       if (cfg.tvGlow) {
-        const flicker = 0.08 + 0.045 * Math.sin(t * 3.7) + 0.025 * Math.sin(t * 7.9);
-        const nightBoost = (hr >= 19 || hr < 6) ? 1.85 : 1.0;
-        const grad = c2d.createRadialGradient(W * 0.55, H * 0.92, 40, W * 0.5, H * 0.55, W * 0.9);
-        grad.addColorStop(0, `rgba(175, 220, 255, ${(flicker * nightBoost).toFixed(3)})`);
-        grad.addColorStop(1, 'rgba(175, 220, 255, 0)');
+        const tInfo = (typeof getCurrentHourInfo === 'function') ? getCurrentHourInfo() : { hour: 14 };
+        const hr = tInfo.hour;
+        const flicker = 0.055 + 0.035 * Math.sin(t * 3.7) + 0.02 * Math.sin(t * 7.9);
+        const nightBoost = (hr >= 18 || hr < 5) ? 1.65 : 0.8;
+        const grad = c2d.createRadialGradient(W * 0.55, H * 0.92, 40, W * 0.5, H * 0.55, W * 0.85);
+        grad.addColorStop(0, `rgba(180, 225, 255, ${(flicker * nightBoost).toFixed(3)})`);
+        grad.addColorStop(1, 'rgba(180, 225, 255, 0)');
         c2d.save();
         c2d.globalCompositeOperation = 'screen';
         c2d.fillStyle = grad;
@@ -10127,9 +10122,10 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       if (cfg.mode === 'live2d') {
         if (vIdle) { vIdle.pause(); vIdle.classList.add('hidden'); }
         if (vPat) { vPat.pause(); vPat.classList.remove('is-playing'); vPat.classList.add('hidden'); }
-        if (poster) { poster.src = cfg.baseSrc; poster.classList.remove('hidden'); }
+        const bgSrc = getLive2dBgSrc(cfg);
+        if (poster) { poster.src = bgSrc; poster.classList.remove('hidden'); }
         if (cuCanvas) cuCanvas.classList.remove('hidden');
-        loadCuImage(cfg.baseSrc); loadCuImage(cfg.patSrc); loadCuImage(cfg.blinkSrc);
+        loadCuImage(bgSrc); loadCuImage(cfg.charSrc); loadCuImage(cfg.charPatSrc); loadCuImage(cfg.blinkSrc);
         cuPatBlend = 0; cuPatTarget = 0; cuPatHoldUntil = 0; cuPointerDown = false; cuDragOffsetX = 0;
         cuNextBlinkAt = Date.now() + 1800; cuBlinkStartAt = 0;
         overlay.classList.remove('hidden');
@@ -11076,7 +11072,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           lastCloudAt = Date.now();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v181';
+          if (el) el.textContent = '☁️ 雲端已同步 · v182';
         } catch (e) {
           const el = document.getElementById('save-status');
           if (el) el.textContent = '⚠️ 雲端同步失敗，進度已存喺手機';
@@ -11124,7 +11120,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v181';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v182';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
