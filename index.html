@@ -393,7 +393,7 @@ html, body {
 
     <!-- Footer -->
     <div class="app-footer flex items-center justify-between text-[10px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v184</span>
+      <span id="save-status">💾 已自動儲存 · v185</span>
       
     </div>
 
@@ -4735,7 +4735,7 @@ html, body {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         _saveDirty = false; _lastSaveAt = Date.now();
         const el = document.getElementById('save-status');
-        if (el) el.textContent = '💾 已自動儲存 · v184';
+        if (el) el.textContent = '💾 已自動儲存 · v185';
         if (window.__cloudSave) window.__cloudSave();
       } catch (e) {
         const el = document.getElementById('save-status');
@@ -5045,7 +5045,7 @@ html, body {
       ctx.scale(scale * sx * sqMul * poseMul, scale * sy * sqMul * poseMul);
       if (isEatPose && viewRoomId !== 'restaurant_dining') {
         if (!sprites.propChair) ensureAsset('propChair');
-        if (sprites.propChair) ctx.drawImage(sprites.propChair, -64, -26.5, 120, 120);
+        if (sprites.propChair) ctx.drawImage(sprites.propChair, -54, -34, 124, 124);
       }
       ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
 
@@ -9998,7 +9998,11 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
         bgDay: 'assets/closeup_school_lunch/bg_day.jpg?v=184',
         charSrc: 'assets/closeup_school_lunch/char.png?v=184',
         charPatSrc: 'assets/closeup_school_lunch/char_pat.png?v=184',
-        sipSrc: 'assets/closeup_school_lunch/char_eat.png?v=184',
+        sipSrcList: [
+          'assets/closeup_school_lunch/char_eat.png?v=185',
+          'assets/closeup_school_lunch/char_eat_karaage.png?v=185',
+          'assets/closeup_school_lunch/char_eat_broccoli.png?v=185'
+        ],
         blinkSrc: 'assets/closeup_school_lunch/blink.png?v=184',
         bentoSteam: true,
         idleLines: [
@@ -10182,7 +10186,10 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       const bgImg = loadCuImage(getLive2dBgSrc(cfg));
       const charImg = loadCuImage(cfg.charSrc);
       const charPatImg = loadCuImage(cfg.charPatSrc);
-      const sipImg = cfg.sipSrc ? loadCuImage(cfg.sipSrc) : null;
+      const activeSipSrc = Array.isArray(cfg.sipSrcList) && cfg.sipSrcList.length
+        ? cfg.sipSrcList[Math.floor(nowMs / 7500) % cfg.sipSrcList.length]
+        : cfg.sipSrc;
+      const sipImg = activeSipSrc ? loadCuImage(activeSipSrc) : null;
       const blinkImg = loadCuImage(cfg.blinkSrc);
 
       // Smoothly update pat blend
@@ -10403,7 +10410,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
         const bgSrc = getLive2dBgSrc(cfg);
         if (poster) { poster.src = bgSrc; poster.classList.remove('hidden'); }
         if (cuCanvas) cuCanvas.classList.remove('hidden');
-        loadCuImage(bgSrc); loadCuImage(cfg.charSrc); loadCuImage(cfg.charPatSrc); loadCuImage(cfg.blinkSrc); if (cfg.sipSrc) loadCuImage(cfg.sipSrc);
+        loadCuImage(bgSrc); loadCuImage(cfg.charSrc); loadCuImage(cfg.charPatSrc); loadCuImage(cfg.blinkSrc); if (cfg.sipSrc) loadCuImage(cfg.sipSrc); if (Array.isArray(cfg.sipSrcList)) cfg.sipSrcList.forEach(loadCuImage);
         cuPatBlend = 0; cuPatTarget = 0; cuPatHoldUntil = 0; cuPointerDown = false; cuDragOffsetX = 0;
         cuNextBlinkAt = Date.now() + 1800; cuBlinkStartAt = 0;
         overlay.classList.remove('hidden');
@@ -11368,7 +11375,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           lastCloudAt = Date.now();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v184';
+          if (el) el.textContent = '☁️ 雲端已同步 · v185';
         } catch (e) {
           const el = document.getElementById('save-status');
           if (el) el.textContent = '⚠️ 雲端同步失敗，進度已存喺手機';
@@ -11416,7 +11423,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v184';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v185';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
