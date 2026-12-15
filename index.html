@@ -393,7 +393,7 @@ html, body {
 
     <!-- Footer -->
     <div class="app-footer flex items-center justify-between text-[10px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v183</span>
+      <span id="save-status">💾 已自動儲存 · v184</span>
       
     </div>
 
@@ -520,7 +520,7 @@ html, body {
           <div class="flex items-center justify-between gap-2">
             <button id="cu-btn-close" type="button" class="cu-glass pointer-events-auto w-10 h-10 rounded-full flex items-center justify-center text-lg font-black active:scale-90 transition" aria-label="返回">←</button>
             <div id="cu-title" class="cu-glass px-3.5 py-1.5 rounded-full text-xs font-black tracking-wide">學校課室 · 翔陽</div>
-            <div class="w-10"></div>
+            <button id="cu-btn-sound" type="button" class="cu-glass pointer-events-auto w-10 h-10 rounded-full flex items-center justify-center text-base font-black active:scale-90 transition" aria-label="聲音開關">🔊</button>
           </div>
           <div class="flex items-center justify-between gap-2">
             <div id="cu-datetime" class="cu-glass px-3 py-1 rounded-full text-[11px] font-bold">12/14 (一) 15:45</div>
@@ -4735,7 +4735,7 @@ html, body {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         _saveDirty = false; _lastSaveAt = Date.now();
         const el = document.getElementById('save-status');
-        if (el) el.textContent = '💾 已自動儲存 · v183';
+        if (el) el.textContent = '💾 已自動儲存 · v184';
         if (window.__cloudSave) window.__cloudSave();
       } catch (e) {
         const el = document.getElementById('save-status');
@@ -9991,6 +9991,39 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           '「收到哥哥加油！身體狀態 100%！🔥🏐」',
           '「嘿嘿，有哥哥睇住我一定會好好保養身體！🌟」'
         ]
+      },
+      school_lunch: {
+        mode: 'live2d',
+        title: '學校課室 · 食午餐',
+        bgDay: 'assets/closeup_school_lunch/bg_day.jpg?v=184',
+        charSrc: 'assets/closeup_school_lunch/char.png?v=184',
+        charPatSrc: 'assets/closeup_school_lunch/char_pat.png?v=184',
+        sipSrc: 'assets/closeup_school_lunch/char_eat.png?v=184',
+        blinkSrc: 'assets/closeup_school_lunch/blink.png?v=184',
+        bentoSteam: true,
+        idleLines: [
+          '「今日個便當好豐富呀！有玉子燒同炸雞，我開動喇！🍱✨」',
+          '「哥哥整嘅午餐真係全校最好食㗎！😋」',
+          '「唔～呢舊玉子燒甜甜哋好香好好味！🥢💛」',
+          '「食飽飽下晝練波先至有力跳得更高！🏐🔥」'
+        ],
+        patLines: [
+          '「嘿嘿…食緊飯俾哥哥摸摸頭開心到個心飛起～🥰🍱」',
+          '「嗯～哥哥摸完頭覺得個便當仲好味咗！💛」',
+          '「嘻嘻，食緊嘢唔好整到我啲飯粒跌出嚟呀～😆💕」',
+          '「多謝哥哥！我一定會食晒一粒米都唔剩！✨」'
+        ],
+        talkLines: [
+          '「下晝仲有兩堂就到放學社團練波喇！🏐」',
+          '「哥哥你食咗午餐未呀？返工都要準時食飯呀！🍚」',
+          '「食完便當仲有支果汁飲，今日午休真係好滿足～🧃」',
+          '「影山頭先問我下晝練唔練快攻，我話一定練！⚡」'
+        ],
+        cheerLines: [
+          '「多謝哥哥！食飽飯我一定精神百倍去上堂同練波！💪🔥」',
+          '「好！下午繼續加油，唔會恰眼瞓㗎！✨」',
+          '「嘿嘿，有哥哥打氣咩都難唔到我！🌟」'
+        ]
       }
     };
 
@@ -10017,6 +10050,112 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       im.src = src;
       cuL2dImgs[src] = im;
       return im;
+    }
+
+    // Close-up gentle ambient soundscape & interactive SFX (Web Audio, zero external files)
+    let cuAmbientNodes = null;
+    let cuChimeTimer = null;
+
+    function updateCloseupSoundBtn() {
+      const btn = document.getElementById('cu-btn-sound');
+      if (btn) btn.textContent = state.soundEnabled ? '🔊' : '🔇';
+    }
+
+    function stopCloseupAudio() {
+      if (cuChimeTimer) { clearInterval(cuChimeTimer); cuChimeTimer = null; }
+      if (cuAmbientNodes) {
+        try { cuAmbientNodes.master.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.12); } catch (_) {}
+        const nodes = cuAmbientNodes;
+        setTimeout(() => {
+          try { nodes.noiseSrc.stop(); } catch (_) {}
+          try { nodes.master.disconnect(); } catch (_) {}
+        }, 250);
+        cuAmbientNodes = null;
+      }
+    }
+
+    function playCloseupChimeNote(freq, dur = 0.9, vol = 0.018, wave = 'sine') {
+      if (!state.soundEnabled || !cuActiveSceneId) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const nowT = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = wave;
+        osc.frequency.setValueAtTime(freq, nowT);
+        g.gain.setValueAtTime(0.0001, nowT);
+        g.gain.linearRampToValueAtTime(vol, nowT + 0.04);
+        g.gain.exponentialRampToValueAtTime(0.0001, nowT + dur);
+        osc.connect(g);
+        g.connect(audioCtx.destination);
+        osc.start(nowT);
+        osc.stop(nowT + dur + 0.05);
+      } catch (_) {}
+    }
+
+    function startCloseupAudio(sceneId) {
+      stopCloseupAudio();
+      updateCloseupSoundBtn();
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        // Soft filtered pink-noise room breeze
+        const bufSize = audioCtx.sampleRate * 2;
+        const noiseBuf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+        const out = noiseBuf.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0;
+        for (let i = 0; i < bufSize; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.997 * b0 + white * 0.029;
+          b1 = 0.985 * b1 + white * 0.032;
+          b2 = 0.950 * b2 + white * 0.048;
+          out[i] = (b0 + b1 + b2) * 0.16;
+        }
+        const noiseSrc = audioCtx.createBufferSource();
+        noiseSrc.buffer = noiseBuf;
+        noiseSrc.loop = true;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = (sceneId === 'school_court') ? 480 : 340;
+
+        const master = audioCtx.createGain();
+        master.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        master.gain.linearRampToValueAtTime(0.035, audioCtx.currentTime + 0.6);
+
+        noiseSrc.connect(filter);
+        filter.connect(master);
+        master.connect(audioCtx.destination);
+        noiseSrc.start();
+        cuAmbientNodes = { noiseSrc, master };
+
+        // Gentle lo-fi wind-chime notes matching each scene mood
+        const scale = (sceneId === 'school_court')
+          ? [523.25, 587.33, 659.25, 783.99, 987.77]
+          : (sceneId && sceneId.startsWith('living'))
+            ? [440.00, 523.25, 587.33, 659.25, 783.99]
+            : [523.25, 659.25, 783.99, 880.00, 1046.50];
+
+        setTimeout(() => {
+          if (cuActiveSceneId) playCloseupChimeNote(scale[0], 1.1, 0.016, 'sine');
+        }, 350);
+
+        cuChimeTimer = setInterval(() => {
+          if (!cuActiveSceneId || !state.soundEnabled) return;
+          if (Math.random() < 0.72) {
+            const f = scale[Math.floor(Math.random() * scale.length)];
+            playCloseupChimeNote(f, 1.25, 0.015, 'sine');
+            if (Math.random() < 0.35) {
+              setTimeout(() => {
+                if (cuActiveSceneId) playCloseupChimeNote(scale[Math.floor(Math.random() * scale.length)], 1.1, 0.011, 'sine');
+              }, 320);
+            }
+          }
+        }, 2600);
+      } catch (_) {}
     }
 
     function stopLive2dLoop() {
@@ -10124,6 +10263,26 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
         c2d.restore();
       }
 
+      // Rising gentle white steam curls for bento lunch mode
+      if (cfg.bentoSteam) {
+        c2d.save();
+        for (let i = 0; i < 4; i++) {
+          const ph = ((t * 0.34 + i * 0.25) % 1);
+          const sx = W * (0.48 + (i % 2) * 0.08) + Math.sin(t * 1.9 + i * 1.7) * 9;
+          const sy = H * 0.90 - ph * 72;
+          const op = Math.sin(ph * Math.PI) * 0.26;
+          const rad = 11 + ph * 16;
+          const sg = c2d.createRadialGradient(sx, sy, 1, sx, sy, rad);
+          sg.addColorStop(0, `rgba(255, 255, 255, ${op.toFixed(3)})`);
+          sg.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          c2d.fillStyle = sg;
+          c2d.beginPath();
+          c2d.arc(sx, sy, rad, 0, Math.PI * 2);
+          c2d.fill();
+        }
+        c2d.restore();
+      }
+
       // Rising gentle white steam curls for tea mode
       if (cfg.teaSteam) {
         c2d.save();
@@ -10171,6 +10330,11 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
         if (act === 'stretch') return 'living_stretch';
         if (act === 'tea') return 'living_tea';
         return 'living';
+      }
+      if (targetRoom === 'school_class') {
+        const act = tempOverrideMode || pet.currentActivity;
+        if (act === 'lunch') return 'school_lunch';
+        return 'school_class';
       }
       return targetRoom;
     }
@@ -10269,12 +10433,14 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
 
       setCloseupDialogue(cfg.idleLines[Math.floor(Math.random() * cfg.idleLines.length)]);
       updateCloseupHUD();
+      startCloseupAudio(sceneId);
       if (cuHudTimer) clearInterval(cuHudTimer);
       cuHudTimer = setInterval(updateCloseupHUD, 5000);
       return true;
     }
 
     function closeLiveCloseup() {
+      stopCloseupAudio();
       const overlay = document.getElementById('closeup-overlay');
       const vIdle = document.getElementById('cu-vid-idle');
       const vPat = document.getElementById('cu-vid-pat');
@@ -10298,6 +10464,8 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       const pet = ensurePetState(state.activeCharId);
       lastInteractAt = Date.now();
       playSFX('pat');
+      playCloseupChimeNote(784, 0.35, 0.022, 'triangle');
+      setTimeout(() => playCloseupChimeNote(1046.5, 0.45, 0.018, 'sine'), 85);
       spawnCloseupHearts(clientX, clientY, ['💕', '💛', '🥰', '✨']);
 
       // Balanced reward with 4s cooldown (matching main screen head-pat rules)
@@ -10338,6 +10506,20 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       const vPat = document.getElementById('cu-vid-pat');
       if (vPat) vPat.classList.remove('is-playing');
       cuPatPlaying = false;
+    });
+
+    document.getElementById('cu-btn-sound')?.addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      const mainBtn = document.getElementById('btn-sound');
+      if (mainBtn) mainBtn.textContent = state.soundEnabled ? '🔊 聲音' : '🔇 靜音';
+      updateCloseupSoundBtn();
+      if (state.soundEnabled && cuActiveSceneId) {
+        playSFX('pat');
+        startCloseupAudio(cuActiveSceneId);
+      } else {
+        stopCloseupAudio();
+      }
+      saveState();
     });
 
     document.getElementById('cu-btn-close')?.addEventListener('click', () => {
@@ -11186,7 +11368,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           lastCloudAt = Date.now();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v183';
+          if (el) el.textContent = '☁️ 雲端已同步 · v184';
         } catch (e) {
           const el = document.getElementById('save-status');
           if (el) el.textContent = '⚠️ 雲端同步失敗，進度已存喺手機';
@@ -11234,7 +11416,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v183';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v184';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
