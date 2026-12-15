@@ -400,7 +400,7 @@ html, body {
 
     <!-- Footer -->
     <div class="app-footer flex items-center justify-between text-[10px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v186</span>
+      <span id="save-status">💾 已自動儲存 · v187</span>
       
     </div>
 
@@ -4244,8 +4244,8 @@ html, body {
           pet.currentActivity = sched.act;
         }
         if (pet.currentRoom === 'kitchen' && ['breakfast','lunch','dinner'].includes(pet.currentActivity)) {
-          targetX = 435; targetY = 455;
-          if (bro.currentRoom === 'kitchen' && ['breakfast','lunch','dinner'].includes(bro.currentActivity)) { bro.tx = 505; bro.ty = 440; }
+          targetX = 375; targetY = 455;
+          if (bro.currentRoom === 'kitchen' && ['breakfast','lunch','dinner'].includes(bro.currentActivity)) { bro.tx = 530; bro.ty = 445; }
         }
       }
       if (!info.isWeekend && sched.isHomeSeq && !pet.toiletState && !pet.recoverStage && !pet.fainted && !(state.outing && state.outing.type)) {
@@ -4742,7 +4742,7 @@ html, body {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         _saveDirty = false; _lastSaveAt = Date.now();
         const el = document.getElementById('save-status');
-        if (el) el.textContent = '💾 已自動儲存 · v186';
+        if (el) el.textContent = '💾 已自動儲存 · v187';
         if (window.__cloudSave) window.__cloudSave();
       } catch (e) {
         const el = document.getElementById('save-status');
@@ -10134,6 +10134,44 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           '「好！入屋企好好充電，準備迎接聽日嘅挑戰！🔥」',
           '「嘿嘿，返到屋企係我最開心嘅時刻！🌟」'
         ]
+      },
+      kitchen_meal: {
+        mode: 'live2d',
+        title: '1F 廚房 · 一齊食飯',
+        bgMorning: 'assets/closeup_kitchen/meal_bg_morning.jpg?v=187',
+        bgDay: 'assets/closeup_kitchen/meal_bg_day.jpg?v=187',
+        bgNight: 'assets/closeup_kitchen/meal_bg_night.jpg?v=187',
+        charSrc: 'assets/closeup_kitchen/meal_char.png?v=187',
+        charPatSrc: 'assets/closeup_kitchen/meal_char_pat.png?v=187',
+        sipSrcList: [
+          'assets/closeup_kitchen/meal_eat_tamago.png?v=187',
+          'assets/closeup_kitchen/meal_eat_hamburg.png?v=187'
+        ],
+        blinkSrc: 'assets/closeup_kitchen/meal_blink.png?v=187',
+        bentoSteam: true,
+        idleLines: [
+          '「哥哥整嘅飯真係好香好豐富呀！我開動喇！🍚✨」',
+          '「唔～呢舊漢堡扒好多汁好好味！玉子燒都甜甜哋！😋💛」',
+          '「兩兄弟坐埋一齊喺屋企食飯，覺得特別幸福！🏠🥢」',
+          '「熱辣辣嘅味噌湯飲落去成個人暖晒！🍲」'
+        ],
+        patLines: [
+          '「嘿嘿…食緊飯俾哥哥摸摸頭差啲吞唔切呀～🥰🍚」',
+          '「哥哥隻手好暖呀，摸完個頭胃口仲好咗添！💛」',
+          '「嘻嘻，多謝哥哥整咁好食嘅飯俾我食！💕」',
+          '「有哥哥陪住食早午晚三餐，我一定會食晒一粒米都唔剩！✨」'
+        ],
+        talkLines: [
+          '「哥哥今日煮嘢食又進步咗！出面餐廳都唔夠你整得好食！😆」',
+          '「食完飯等陣一齊喺客廳休息下定去後院練波好？🏐」',
+          '「唔夠飯我幫哥哥添多碗呀！仲有好多熱飯喺電飯煲！🍚」',
+          '「聞到廚房陣香味就覺得返到屋企真係好！🏡💛」'
+        ],
+        cheerLines: [
+          '「收到哥哥打氣！食飽飽我就充滿電喇！💪🔥」',
+          '「好！食完呢餐精神百倍，做咩都得！✨」',
+          '「嘿嘿，有哥哥照顧我嘅三餐真係全天下最幸福！🌟」'
+        ]
       }
     };
 
@@ -10247,7 +10285,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
         // Gentle lo-fi wind-chime notes matching each scene mood
         const scale = (sceneId === 'school_court')
           ? [523.25, 587.33, 659.25, 783.99, 987.77]
-          : (sceneId && sceneId.startsWith('living'))
+          : (sceneId && (sceneId.startsWith('living') || sceneId === 'kitchen_meal'))
             ? [440.00, 523.25, 587.33, 659.25, 783.99]
             : [523.25, 659.25, 783.99, 880.00, 1046.50];
 
@@ -10456,8 +10494,13 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
     }
 
     function getCloseupSceneForRoom(roomId, pet) {
-      if (!roomId || !CLOSEUP_SCENES[roomId]) return null;
+      if (!roomId) return null;
       const act = tempOverrideMode || (pet && pet.currentActivity);
+      if (roomId === 'kitchen') {
+        if (['breakfast', 'lunch', 'dinner', 'supper_eat'].includes(act)) return 'kitchen_meal';
+        return null;
+      }
+      if (!CLOSEUP_SCENES[roomId]) return null;
       if (roomId === 'living') {
         if (act === 'stretch') return 'living_stretch';
         if (act === 'tea') return 'living_tea';
@@ -10573,7 +10616,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       const cfg = CLOSEUP_SCENES[sceneId];
       if (!cfg) return false;
       const pet = ensurePetState(state.activeCharId);
-      if (pet && pet.currentRoom && CLOSEUP_SCENES[pet.currentRoom]) {
+      if (pet && pet.currentRoom && getCloseupSceneForRoom(pet.currentRoom, pet)) {
         viewRoomId = pet.currentRoom;
       }
       cuActiveSceneId = sceneId;
@@ -10592,7 +10635,15 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       const uiLayer = document.getElementById('cu-ui-layer');
       const unhideWrap = document.getElementById('cu-unhide-wrap');
 
-      if (titleEl) titleEl.textContent = cfg.title;
+      let displayTitle = cfg.title;
+      if (sceneId === 'kitchen_meal' && pet) {
+        const mAct = tempOverrideMode || pet.currentActivity;
+        if (mAct === 'breakfast') displayTitle = '1F 廚房 · 食早餐';
+        else if (mAct === 'lunch') displayTitle = '1F 廚房 · 食午餐';
+        else if (mAct === 'dinner') displayTitle = '1F 廚房 · 食晚餐';
+        else if (mAct === 'supper_eat') displayTitle = '1F 廚房 · 食宵夜';
+      }
+      if (titleEl) titleEl.textContent = displayTitle;
       if (uiLayer) uiLayer.classList.remove('ui-hidden');
       if (unhideWrap) unhideWrap.classList.add('hidden');
 
@@ -11572,7 +11623,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           lastCloudAt = Date.now();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v186';
+          if (el) el.textContent = '☁️ 雲端已同步 · v187';
         } catch (e) {
           const el = document.getElementById('save-status');
           if (el) el.textContent = '⚠️ 雲端同步失敗，進度已存喺手機';
@@ -11620,7 +11671,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v186';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v187';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
