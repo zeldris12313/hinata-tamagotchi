@@ -400,7 +400,7 @@ html, body {
 
     <!-- Footer -->
     <div class="app-footer flex items-center justify-between text-[10px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v191</span>
+      <span id="save-status">💾 已自動儲存 · v192</span>
       
     </div>
 
@@ -4768,7 +4768,7 @@ html, body {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         _saveDirty = false; _lastSaveAt = Date.now();
         const el = document.getElementById('save-status');
-        if (el) el.textContent = '💾 已自動儲存 · v191';
+        if (el) el.textContent = '💾 已自動儲存 · v192';
         if (window.__cloudSave) window.__cloudSave();
       } catch (e) {
         const el = document.getElementById('save-status');
@@ -10286,10 +10286,10 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       bath_soak: {
         mode: 'live2d',
         title: '1F 浴室 · 浸浴放鬆',
-        bgNight: 'assets/closeup_bath/soak_bg_night.jpg?v=190',
-        charSrc: 'assets/closeup_bath/soak_char.png?v=190',
-        charPatSrc: 'assets/closeup_bath/soak_char_pat.png?v=190',
-        blinkSrc: 'assets/closeup_bath/soak_blink.png?v=190',
+        bgNight: 'assets/closeup_bath/soak_bg_night.jpg?v=192',
+        charSrc: 'assets/closeup_bath/soak_char.png?v=192',
+        charPatSrc: 'assets/closeup_bath/soak_char_pat.png?v=192',
+        blinkSrc: 'assets/closeup_bath/soak_blink.png?v=192',
         bentoSteam: true,
         idleLines: [
           '「啊～～熱辣辣嘅浴缸浸落去，全日啲疲勞飛走晒呀！♨️✨」',
@@ -10315,11 +10315,11 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       bath_brush: {
         mode: 'live2d',
         title: '1F 浴室 · 起身刷牙',
-        bgMorning: 'assets/closeup_bath/brush_bg_morning.jpg?v=190',
-        charSrc: 'assets/closeup_bath/brush_char.png?v=190',
-        charPatSrc: 'assets/closeup_bath/brush_char_pat.png?v=190',
-        sipSrc: 'assets/closeup_bath/brush_char_action.png?v=190',
-        blinkSrc: 'assets/closeup_bath/brush_blink.png?v=190',
+        bgMorning: 'assets/closeup_bath/brush_bg_morning.jpg?v=192',
+        charSrc: 'assets/closeup_bath/brush_char.png?v=192',
+        charPatSrc: 'assets/closeup_bath/brush_char_pat.png?v=192',
+        sipSrc: 'assets/closeup_bath/brush_char_action.png?v=192',
+        blinkSrc: 'assets/closeup_bath/brush_blink.png?v=192',
         idleLines: [
           '「早安呀哥哥！啱啱起身仲有少少眼瞓，刷完牙就即刻醒神！🪥☀️」',
           '「沙沙沙～門牙同大牙都要刷得白雪雪！✨」',
@@ -11849,7 +11849,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           lastCloudAt = Date.now();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v191';
+          if (el) el.textContent = '☁️ 雲端已同步 · v192';
         } catch (e) {
           const el = document.getElementById('save-status');
           if (el) el.textContent = '⚠️ 雲端同步失敗，進度已存喺手機';
@@ -11897,7 +11897,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v191';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v192';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
