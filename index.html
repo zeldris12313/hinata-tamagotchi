@@ -400,7 +400,7 @@ html, body {
 
     <!-- Footer -->
     <div class="app-footer flex items-center justify-between text-[10px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v188</span>
+      <span id="save-status">💾 已自動儲存 · v189</span>
       
     </div>
 
@@ -640,6 +640,31 @@ html, body {
       stickerToiletPaper: "./assets/stickerToiletPaper.svg?v=163",
       stickerShampoo: "./assets/stickerShampoo.svg?v=163",
       stickerBodywash: "./assets/stickerBodywash.svg?v=163",
+      stickerJuiceBox: "./assets/stickerJuiceBox.svg?v=189",
+      stickerCandy: "./assets/stickerCandy.svg?v=189",
+      stickerMazemen: "./assets/stickerMazemen.svg?v=189",
+      stickerLemonTea: "./assets/stickerLemonTea.svg?v=189",
+      stickerPorridge: "./assets/stickerPorridge.svg?v=189",
+      stickerIceCreamVanilla: "./assets/stickerIceCreamVanilla.svg?v=189",
+      stickerIceCreamCoffee: "./assets/stickerIceCreamCoffee.svg?v=189",
+      stickerIceCreamChoco: "./assets/stickerIceCreamChoco.svg?v=189",
+      stickerIceCreamMatcha: "./assets/stickerIceCreamMatcha.svg?v=189",
+      iconActFollow: "./assets/iconActFollow.svg?v=189",
+      iconActCalendar: "./assets/iconActCalendar.svg?v=189",
+      iconActToilet: "./assets/iconActToilet.svg?v=189",
+      iconActVolleyball: "./assets/iconActVolleyball.svg?v=189",
+      iconActPractice: "./assets/iconActPractice.svg?v=189",
+      iconActFurniture: "./assets/iconActFurniture.svg?v=189",
+      iconActSupper: "./assets/iconActSupper.svg?v=189",
+      iconActKonbini: "./assets/iconActKonbini.svg?v=189",
+      iconActMall: "./assets/iconActMall.svg?v=189",
+      iconActPark: "./assets/iconActPark.svg?v=189",
+      iconActRestaurant: "./assets/iconActRestaurant.svg?v=189",
+      iconActGaming: "./assets/iconActGaming.svg?v=189",
+      iconActStudy: "./assets/iconActStudy.svg?v=189",
+      iconActMoney: "./assets/iconActMoney.svg?v=189",
+      iconActHome: "./assets/iconActHome.svg?v=189",
+      iconActMedicine: "./assets/iconActMedicine.svg?v=189",
       portraitCasualTank: "./assets/portraitCasualTank.svg?v=158",
       portraitCasualTankHappy: "./assets/portraitCasualTankHappy.svg?v=158",
       portraitBath: "./assets/portraitBath.png?v=69",
@@ -4742,7 +4767,7 @@ html, body {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         _saveDirty = false; _lastSaveAt = Date.now();
         const el = document.getElementById('save-status');
-        if (el) el.textContent = '💾 已自動儲存 · v188';
+        if (el) el.textContent = '💾 已自動儲存 · v189';
         if (window.__cloudSave) window.__cloudSave();
       } catch (e) {
         const el = document.getElementById('save-status');
@@ -5441,7 +5466,7 @@ html, body {
 
 
     function stickerImgTag(key, cls) { return key && ASSET_URLS[key] ? `<img src="${ASSET_URLS[key]}" alt="" class="${cls || 'inline-block w-5 h-5 object-contain align-[-4px]'}" draggable="false">` : ''; }
-    const EMOJI_STICKER = { '🍬':'stickerCandyJuice','🍙':'stickerOnigiri','🥟':'stickerMeatBun','🥐':'stickerCroissantDrink','🍚':'stickerTamagoRice','🍜':'stickerUdon','🍛':'stickerCurryRice','🍱':'stickerTonkatsuBento','🍵':'stickerGreenTea','🍽️':'stickerTonkatsuBento','🍽':'stickerTonkatsuBento','🍞':'stickerBread','🥪':'stickerSandwich','🥫':'stickerSpamCan','🍖':'stickerHamCan','🍎':'stickerAppleJuice','🥤':'stickerSoda','🍢':'stickerFishball','🍡':'stickerSkewer','🥩':'stickerHamburg','🥚':'stickerEggs','🍗':'stickerChicken','🥣':'stickerMisoSoup','🍳':'stickerEggs','🍦':'stickerCandyJuice','🍮':'stickerGreenTea' };
+    const EMOJI_STICKER = { '🍬':'stickerCandy','🍙':'stickerOnigiri','🥟':'stickerMeatBun','🥐':'stickerCroissantDrink','🍚':'stickerTamagoRice','🍜':'stickerMazemen','🍛':'stickerCurryRice','🍱':'stickerTonkatsuBento','🍵':'stickerGreenTea','🍽️':'iconActRestaurant','🍽':'iconActRestaurant','🍞':'stickerBread','🥪':'stickerSandwich','🥫':'stickerSpamCan','🍖':'stickerHamCan','🍎':'stickerAppleJuice','🥤':'stickerSoda','🧃':'stickerJuiceBox','🍋':'stickerLemonTea','🍢':'stickerFishball','🍡':'stickerSkewer','🥩':'stickerHamburg','🥚':'stickerEggs','🍗':'stickerChicken','🥣':'stickerPorridge','🍳':'stickerEggs','🍦':'stickerIceCreamVanilla','☕':'stickerIceCreamCoffee','🍫':'stickerIceCreamChoco','🍮':'stickerGreenTea','🏐':'iconActVolleyball' };
     function drawSticker(emoji, x, y, size) {
       const key = EMOJI_STICKER[emoji];
       if (!key) { ctx.font = size + 'px sans-serif'; ctx.fillText(emoji, x, y); return; }
@@ -6099,14 +6124,21 @@ html, body {
           ctx.font = '52px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🏐', rally.bx, rally.by + 16);
         } else if (pet.currentRoom === viewRoomId && (pet.currentRoom === 'school_court' || pet.currentRoom === 'backyard') && ['backyard', 'school_court', 'jump'].includes(pet.currentActivity)) {
           const by = 270 - Math.abs(Math.sin(frameCount * 0.14)) * 75;
-          ctx.font = '44px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🏐', petX + 65, by);
+          if (!sprites.iconActVolleyball) ensureAsset('iconActVolleyball');
+          if (sprites.iconActVolleyball) ctx.drawImage(sprites.iconActVolleyball, petX + 43, by - 36, 44, 44);
+          else { ctx.font = '44px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🏐', petX + 65, by); }
         }
       }
 
       if (flyingFood) {
         flyingFood.x += (flyingFood.targetX - flyingFood.x) * 0.18;
         flyingFood.y += (flyingFood.targetY - flyingFood.y) * 0.18;
-        ctx.font = '44px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(flyingFood.emoji, flyingFood.x, flyingFood.y);
+        if (flyingFood.img && ASSET_URLS[flyingFood.img]) {
+          if (!sprites[flyingFood.img]) ensureAsset(flyingFood.img);
+          if (sprites[flyingFood.img]) ctx.drawImage(sprites[flyingFood.img], flyingFood.x - 26, flyingFood.y - 26, 52, 52);
+        } else {
+          ctx.font = '44px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(flyingFood.emoji, flyingFood.x, flyingFood.y);
+        }
         if (Math.hypot(flyingFood.targetX - flyingFood.x, flyingFood.targetY - flyingFood.y) < 12) { completeFeed(flyingFood.food); flyingFood = null; }
       }
 
@@ -7109,14 +7141,14 @@ html, body {
     ];
     let lastShopBuyAt = 0;
     const SNACK_CATALOG = [
-      { id: 'bread',     name: '麵包',     emoji: '🥐', price: 8,  hunger: 16, mood: 5,  energy: 16, isDrink: false },
-      { id: 'drink',     name: '紙包飲品', emoji: '🧃', price: 7,  hunger: 14, mood: 6,  energy: 14, isDrink: true  },
-      { id: 'candy',     name: '糖果',     emoji: '🍬', price: 3,  hunger: 6,  mood: 10, energy: 6,  isDrink: false },
-      { id: 'soda',      name: '汽水',     emoji: '🥤', price: 5,  hunger: 10, mood: 8,  energy: 10, isDrink: true  },
-      { id: 'snack',     name: '街頭小食', emoji: '🍡', price: 10, hunger: 16, mood: 10, energy: 16, isDrink: false },
-      { id: 'nikuman',   name: '熱肉包',   emoji: '🥟', price: 10, hunger: 20, mood: 10, energy: 20, isDrink: false },
-      { id: 'mazemen',   name: '撈麵',     emoji: '🍜', price: 18, hunger: 26, mood: 12, energy: 18, isDrink: false },
-      { id: 'lemon_tea', name: '檸檬茶',   emoji: '🍋', price: 8,  hunger: 4,  mood: 12, energy: 10, isDrink: true  }
+      { id: 'bread',     img: 'stickerBread',    name: '麵包',     emoji: '🥐', price: 8,  hunger: 16, mood: 5,  energy: 16, isDrink: false },
+      { id: 'drink',     img: 'stickerJuiceBox', name: '紙包飲品', emoji: '🧃', price: 7,  hunger: 14, mood: 6,  energy: 14, isDrink: true  },
+      { id: 'candy',     img: 'stickerCandy',    name: '糖果',     emoji: '🍬', price: 3,  hunger: 6,  mood: 10, energy: 6,  isDrink: false },
+      { id: 'soda',      img: 'stickerSoda',     name: '汽水',     emoji: '🥤', price: 5,  hunger: 10, mood: 8,  energy: 10, isDrink: true  },
+      { id: 'snack',     img: 'stickerSkewer',   name: '街頭小食', emoji: '🍡', price: 10, hunger: 16, mood: 10, energy: 16, isDrink: false },
+      { id: 'nikuman',   img: 'stickerMeatBun',  name: '熱肉包',   emoji: '🥟', price: 10, hunger: 20, mood: 10, energy: 20, isDrink: false },
+      { id: 'mazemen',   img: 'stickerMazemen',  name: '撈麵',     emoji: '🍜', price: 18, hunger: 26, mood: 12, energy: 18, isDrink: false },
+      { id: 'lemon_tea', img: 'stickerLemonTea', name: '檸檬茶',   emoji: '🍋', price: 8,  hunger: 4,  mood: 12, energy: 10, isDrink: true  }
     ];
     function getSnackCfg(id) {
       const def = SNACK_CATALOG.find(x => x.id === id) || SNACK_CATALOG[0];
@@ -7151,7 +7183,8 @@ html, body {
         return `<label class="flex items-center justify-between px-2.5 py-1.5 rounded-xl border-2 ${isChk ? 'border-emerald-500 bg-emerald-50' : 'border-slate-200 bg-white'} text-[11px] font-bold cursor-pointer">
           <div class="flex items-center gap-2 min-w-0">
             <input type="checkbox" data-shop-toggle="${shopKey}" data-snack-id="${s.id}" ${isChk ? 'checked' : ''} class="w-4 h-4 accent-emerald-600 shrink-0" />
-            <span class="truncate">${cfg.emoji} <b>${cfg.name}</b> <span class="text-[10px] text-slate-500">(飽+${cfg.hunger}% 心+${cfg.mood}% 精+${cfg.energy}%)</span></span>
+            ${stickerImgTag(cfg.img, 'w-6 h-6 object-contain shrink-0')}
+            <span class="truncate"><b>${cfg.name}</b> <span class="text-[10px] text-slate-500">(飽+${cfg.hunger}% 心+${cfg.mood}% 精+${cfg.energy}%)</span></span>
           </div>
           <span class="font-black text-amber-700 shrink-0 ml-2">🪙${cfg.price}元</span>
         </label>`;
@@ -7169,7 +7202,7 @@ html, body {
       const rows = SNACK_CATALOG.map(s => {
         const cfg = getSnackCfg(s.id);
         const cnt = sk[s.id] || 0;
-        return `<div class="flex items-center justify-between px-2.5 py-1 rounded-lg border border-amber-300 bg-amber-50/70 text-[11px] font-bold"><span>${cfg.emoji} ${cfg.name} <span class="text-[9px] text-slate-500">(飽+${cfg.hunger}% 心+${cfg.mood}% 精+${cfg.energy}%)</span></span><span class="${cnt > 0 ? 'text-emerald-700 font-black' : 'text-slate-400'}">x${cnt}</span></div>`;
+        return `<div class="flex items-center justify-between px-2.5 py-1 rounded-lg border border-amber-300 bg-amber-50/70 text-[11px] font-bold"><span class="flex items-center gap-1.5 min-w-0">${stickerImgTag(cfg.img, 'w-6 h-6 object-contain shrink-0')}<span class="truncate">${cfg.name} <span class="text-[9px] text-slate-500">(飽+${cfg.hunger}% 心+${cfg.mood}% 精+${cfg.energy}%)</span></span></span><span class="${cnt > 0 ? 'text-emerald-700 font-black' : 'text-slate-400'} shrink-0 ml-1">x${cnt}</span></div>`;
       }).join('');
       box.innerHTML = `<div class="text-center text-xs font-black text-[#2d1e12] mb-1">🎒 翔陽小背包（低於30%或小息時會自己食，食完歸0）</div><div class="grid grid-cols-1 gap-1">${rows}</div><button type="button" data-sms-close="1" class="mt-1 self-center px-3 py-1 rounded-xl bg-white text-[#2d1e12] border-2 border-[#2d1e12] text-[10px] font-black">關上背包</button>`;
       box.classList.remove('hidden'); box.scrollTop = 0;
@@ -7197,14 +7230,14 @@ html, body {
     ];
 
     const HOME_MEAL_MENUS = [
-      { id: 'menu_hamburg_miso',    name: '漢堡扒麵豉湯定食', emoji: '🥩', req: { sm_hamburg: 1, sm_miso_soup: 1 } },
-      { id: 'menu_chicken_egg',     name: '親子雞肉滑蛋飯',   emoji: '🍗', req: { sm_chicken: 1, sm_egg: 1 } },
-      { id: 'menu_skewer_miso',     name: '炭燒串燒麵豉湯餐', emoji: '🍡', req: { sm_skewer: 1, sm_miso_soup: 1 } },
-      { id: 'menu_hamburg_egg',     name: '太陽蛋漢堡扒飯',   emoji: '🍳', req: { sm_hamburg: 1, sm_egg: 1 } },
-      { id: 'menu_chicken_miso',    name: '照燒雞肉麵豉湯飯', emoji: '🍗', req: { sm_chicken: 1, sm_miso_soup: 1 } },
-      { id: 'menu_siumai_skewer',   name: '燒賣串燒和風套餐', emoji: '🥟', req: { sm_siumai: 1, sm_skewer: 1 } },
-      { id: 'menu_fishball_chicken',name: '魚蛋嫩雞湯飯',     emoji: '🍢', req: { sm_fishball: 1, sm_chicken: 1 } },
-      { id: 'menu_spam_egg',        name: '餐蛋和風定食',     emoji: '🥫', req: { sm_spam: 1, sm_egg: 1 } }
+      { id: 'menu_hamburg_miso',    img: 'stickerHamburg',  name: '漢堡扒麵豉湯定食', emoji: '🥩', req: { sm_hamburg: 1, sm_miso_soup: 1 } },
+      { id: 'menu_chicken_egg',     img: 'stickerChicken',  name: '親子雞肉滑蛋飯',   emoji: '🍗', req: { sm_chicken: 1, sm_egg: 1 } },
+      { id: 'menu_skewer_miso',     img: 'stickerSkewer',   name: '炭燒串燒麵豉湯餐', emoji: '🍡', req: { sm_skewer: 1, sm_miso_soup: 1 } },
+      { id: 'menu_hamburg_egg',     img: 'stickerEggs',     name: '太陽蛋漢堡扒飯',   emoji: '🍳', req: { sm_hamburg: 1, sm_egg: 1 } },
+      { id: 'menu_chicken_miso',    img: 'stickerChicken',  name: '照燒雞肉麵豉湯飯', emoji: '🍗', req: { sm_chicken: 1, sm_miso_soup: 1 } },
+      { id: 'menu_siumai_skewer',   img: 'stickerSiumai',   name: '燒賣串燒和風套餐', emoji: '🥟', req: { sm_siumai: 1, sm_skewer: 1 } },
+      { id: 'menu_fishball_chicken',img: 'stickerFishball', name: '魚蛋嫩雞湯飯',     emoji: '🍢', req: { sm_fishball: 1, sm_chicken: 1 } },
+      { id: 'menu_spam_egg',        img: 'stickerSpamCan',  name: '餐蛋和風定食',     emoji: '🥫', req: { sm_spam: 1, sm_egg: 1 } }
     ];
 
     function ensurePantryState() {
@@ -7372,7 +7405,7 @@ html, body {
           const have = getItemStock(id);
           return `<span class="${have >= q ? 'text-emerald-700' : 'text-rose-500'}">${it ? stickerImgTag(it.img) + it.name : id}(${have}/${q})</span>`;
         }).join(' + ');
-        return `<div class="px-2 py-1 rounded-lg border border-orange-200 bg-white text-[10px] font-bold flex flex-col gap-0.5"><div class="text-[#2d1e12] font-black">${m.emoji} ${m.name}</div><div class="text-[9px]">${reqTxt} + 🍚${perMeal}勺</div></div>`;
+        return `<div class="px-2 py-1 rounded-lg border border-orange-200 bg-white text-[10px] font-bold flex flex-col gap-0.5"><div class="text-[#2d1e12] font-black flex items-center gap-1">${stickerImgTag(m.img, 'w-5 h-5 object-contain shrink-0')}<span>${m.name}</span></div><div class="text-[9px] flex flex-wrap items-center gap-0.5">${reqTxt} + ${stickerImgTag('stickerRiceBag', 'w-4 h-4 object-contain inline-block')}${perMeal}勺</div></div>`;
       }).join('');
       box.innerHTML = `<div class="sticky top-0 bg-white/95 pb-1 border-b border-amber-200 flex items-center justify-between z-10">
         <span class="text-xs font-black text-[#2d1e12]">🥫 廚房儲物櫃（罐頭＆白米）</span>
@@ -7380,7 +7413,7 @@ html, body {
       </div>
       <div class="text-[11px] font-black text-amber-800 mt-1">🍚 白米存量（每餐固定用 ${perMeal} 勺）</div>
       <div class="px-2.5 py-1.5 rounded-xl border border-amber-300 bg-amber-50 flex items-center justify-between text-[11px] font-black">
-        <span>🍚 白米（剩餘約 ${kgTxt} kg）</span>
+        <span class="flex items-center gap-1.5">${stickerImgTag('stickerRiceBag', 'w-5 h-5 object-contain shrink-0')}白米（剩餘約 ${kgTxt} kg）</span>
         <span class="${scoops >= perMeal ? 'text-emerald-700' : 'text-rose-600'}">${scoops} 勺（可煮 ${mealsLeft} 餐）</span>
       </div>
       <div class="text-[11px] font-black text-amber-800 mt-1.5">🥫 罐頭儲備（正餐機率加配／菜單用）</div>
@@ -7489,7 +7522,7 @@ html, body {
         <button type="button" data-sms-close="1" class="px-2.5 py-0.5 rounded-lg bg-orange-500 text-white border border-[#2d1e12] text-[10px] font-black">關閉</button>
       </div>
       <div class="bg-rose-50 border border-rose-300 rounded-xl p-2.5 text-xs font-bold space-y-1">
-        <div class="flex justify-between"><span>🧻 廁紙餘量</span><span class="${sheets > 0 ? 'text-emerald-700' : 'text-rose-600'} font-black">${rollTxt}（剩 ${sheets} 格）</span></div>
+        <div class="flex items-center justify-between"><span class="flex items-center gap-1.5">${stickerImgTag('stickerToiletPaper', 'w-6 h-6 object-contain shrink-0')}廁紙餘量</span><span class="${sheets > 0 ? 'text-emerald-700' : 'text-rose-600'} font-black">${rollTxt}（剩 ${sheets} 格）</span></div>
         <div class="text-[10px] text-slate-600">每次去完廁所每人扣 ${scfg.tpUseSheets || 3} 格・每卷 ${scfg.tpSheetsPerRoll || 180} 格</div>
         ${sheets <= 0 ? '<div class="text-rose-600 font-black text-[11px]">⚠️ 廁紙已用盡！目前無法使用廁所，請去超市買廁紙！</div>' : ''}
       </div>`;
@@ -7506,8 +7539,8 @@ html, body {
         <button type="button" data-sms-close="1" class="px-2.5 py-0.5 rounded-lg bg-orange-500 text-white border border-[#2d1e12] text-[10px] font-black">關閉</button>
       </div>
       <div class="bg-purple-50 border border-purple-300 rounded-xl p-2.5 text-xs font-bold space-y-1.5">
-        <div class="flex justify-between"><span>🧴 洗頭水餘量</span><span class="${sh > 0 ? 'text-emerald-700' : 'text-rose-600'} font-black">${sh} 次（每支 ${scfg.bathUsesPerBottle || 90} 次）</span></div>
-        <div class="flex justify-between"><span>🧼 沐浴露餘量</span><span class="${bw > 0 ? 'text-emerald-700' : 'text-rose-600'} font-black">${bw} 次（每支 ${scfg.bathUsesPerBottle || 90} 次）</span></div>
+        <div class="flex items-center justify-between"><span class="flex items-center gap-1.5">${stickerImgTag('stickerShampoo', 'w-6 h-6 object-contain shrink-0')}洗頭水餘量</span><span class="${sh > 0 ? 'text-emerald-700' : 'text-rose-600'} font-black">${sh} 次（每支 ${scfg.bathUsesPerBottle || 90} 次）</span></div>
+        <div class="flex items-center justify-between"><span class="flex items-center gap-1.5">${stickerImgTag('stickerBodywash', 'w-6 h-6 object-contain shrink-0')}沐浴露餘量</span><span class="${bw > 0 ? 'text-emerald-700' : 'text-rose-600'} font-black">${bw} 次（每支 ${scfg.bathUsesPerBottle || 90} 次）</span></div>
         <div class="text-[10px] text-slate-600">每次浸浴每人各扣 ${scfg.bathUsePerPerson || 3} 次</div>
         ${(sh <= 0 || bw <= 0) ? '<div class="text-rose-600 font-black text-[11px]">⚠️ 沐浴用品已用盡！無法浸浴，請去超市補充！</div>' : ''}
       </div>`;
@@ -7604,10 +7637,10 @@ html, body {
     }
 
     const ICE_CREAM_FLAVORS = [
-      { id: 'original',  name: '原味',   emoji: '🍦', price: 8,  hunger: 10, mood: 15, energy: 8 },
-      { id: 'coffee',    name: '咖啡',   emoji: '☕', price: 9,  hunger: 10, mood: 15, energy: 12 },
-      { id: 'chocolate', name: '朱古力', emoji: '🍫', price: 9,  hunger: 12, mood: 18, energy: 10 },
-      { id: 'matcha',    name: '抹茶',   emoji: '🍵', price: 10, hunger: 10, mood: 18, energy: 10 }
+      { id: 'original',  img: 'stickerIceCreamVanilla', name: '原味',   emoji: '🍦', price: 8,  hunger: 10, mood: 15, energy: 8 },
+      { id: 'coffee',    img: 'stickerIceCreamCoffee',  name: '咖啡',   emoji: '☕', price: 9,  hunger: 10, mood: 15, energy: 12 },
+      { id: 'chocolate', img: 'stickerIceCreamChoco',   name: '朱古力', emoji: '🍫', price: 9,  hunger: 12, mood: 18, energy: 10 },
+      { id: 'matcha',    img: 'stickerIceCreamMatcha',  name: '抹茶',   emoji: '🍵', price: 10, hunger: 10, mood: 18, energy: 10 }
     ];
     function ensureIceCreamCfg() {
       if (!state.iceCreamCfg) state.iceCreamCfg = {};
@@ -7627,7 +7660,7 @@ html, body {
       const btns = ICE_CREAM_FLAVORS.map(f => {
         const cfg = getIcCfg(f.id);
         return `<button type="button" data-ic-pick="${f.id}" class="flex items-center justify-between bg-amber-50 hover:bg-amber-100 border-2 border-[#2d1e12] rounded-xl px-2.5 py-1.5 text-left text-xs font-bold">
-          <span>${f.emoji} ${f.name}雪糕 <span class="text-[10px] text-slate-600">(飽+${cfg.hunger}% 心+${cfg.mood}% 精+${cfg.energy}%)</span></span>
+          <span class="flex items-center gap-1.5 min-w-0">${stickerImgTag(f.img, 'w-6 h-6 object-contain shrink-0')}<span class="truncate">${f.name}雪糕 <span class="text-[10px] text-slate-600">(飽+${cfg.hunger}% 心+${cfg.mood}% 精+${cfg.energy}%)</span></span></span>
           <span class="font-black text-amber-700 shrink-0 ml-2">🪙${cfg.price}元</span>
         </button>`;
       }).join('');
@@ -8082,7 +8115,7 @@ html, body {
             ${ICE_CREAM_FLAVORS.map(f => {
               const ic = getIcCfg(f.id);
               return `<div class="flex flex-wrap items-center justify-between bg-white border border-pink-300 rounded px-1.5 py-0.5 gap-1">
-                <span>${f.emoji} ${f.name}</span>
+                <span class="flex items-center gap-1">${stickerImgTag(f.img, 'w-5 h-5 object-contain shrink-0')}${f.name}</span>
                 <div class="flex items-center gap-1">
                   <span>🪙</span><button type="button" data-iccfg-id="${f.id}" data-iccfg-field="price" data-iccfg-delta="-1" class="w-4 h-4 rounded bg-slate-200 font-black">-</button><span id="iccfg-${f.id}-price">${ic.price}元</span><button type="button" data-iccfg-id="${f.id}" data-iccfg-field="price" data-iccfg-delta="1" class="w-4 h-4 rounded bg-pink-300 font-black">+</button>
                   <span>🍙</span><button type="button" data-iccfg-id="${f.id}" data-iccfg-field="hunger" data-iccfg-delta="-1" class="w-4 h-4 rounded bg-slate-200 font-black">-</button><span id="iccfg-${f.id}-hunger">+${ic.hunger}%</span><button type="button" data-iccfg-id="${f.id}" data-iccfg-field="hunger" data-iccfg-delta="1" class="w-4 h-4 rounded bg-pink-300 font-black">+</button>
@@ -8124,7 +8157,7 @@ html, body {
             const sc = getSnackCfg(s.id);
             return `<div class="bg-white border border-amber-300 rounded-xl p-1.5 space-y-1">
               <div class="flex items-center justify-between text-xs font-black text-[#2d1e12]">
-                <span>${sc.emoji} ${sc.name}</span>
+                <span class="flex items-center gap-1">${stickerImgTag(sc.img, 'w-5 h-5 object-contain shrink-0')}${sc.name}</span>
                 <div class="flex items-center gap-1 text-[10px]">
                   <span class="text-amber-700">價錢</span>
                   <button type="button" data-snk-id="${s.id}" data-snk-field="price" data-snk-delta="-1" class="w-4 h-4 rounded bg-slate-200 font-black">-</button>
@@ -9190,7 +9223,7 @@ html, body {
         if (pet.recoverStage === 'bed') {
           tray.innerHTML = `
             <button type="button" data-food-porridge="1" class="col-span-4 dock-chip bg-amber-50 hover:bg-amber-100 border-amber-500 rounded-xl p-2 flex items-center justify-center gap-2 cursor-pointer">
-              <span class="text-2xl leading-none">🥣</span>
+              <img src="${ASSET_URLS.stickerPorridge}" alt="白粥" class="w-9 h-9 object-contain shrink-0 pointer-events-none" draggable="false">
               <div class="text-left">
                 <div class="text-xs font-black text-[#2d1e12]">清淡白粥（休養專用・補至 30%）</div>
                 <div class="text-[10px] font-bold text-emerald-700">免費・幫翔陽暖胃休息至精力 30%</div>
@@ -9199,10 +9232,10 @@ html, body {
           return;
         }
         tray.innerHTML = getActiveChar().foods.map((f, idx) => `
-          <button type="button" data-food-idx="${idx}" class="dock-chip bg-white hover:bg-orange-50 rounded-xl p-1 flex flex-col items-center justify-center cursor-grab h-[60px] overflow-hidden">
-            <img src="${ASSET_URLS[f.img] || ''}" alt="${f.name}" class="w-8 h-8 object-contain pointer-events-none" draggable="false">
-            <span class="text-[10px] font-bold text-[#2d1e12] leading-tight mt-0.5">${f.name}</span>
-            <span class="text-[9px] font-bold ${f.cost > 0 ? 'text-amber-600' : 'text-emerald-600'}">${f.cost > 0 ? '🪙' + f.cost : '免費'}</span>
+          <button type="button" data-food-idx="${idx}" class="dock-chip bg-white hover:bg-orange-50 rounded-xl px-1 py-0.5 flex flex-col items-center justify-center cursor-grab h-[62px] overflow-hidden">
+            <img src="${ASSET_URLS[f.img] || ''}" alt="${f.name}" class="w-7 h-7 object-contain shrink-0 pointer-events-none" draggable="false">
+            <span class="text-[10px] font-bold text-[#2d1e12] leading-none mt-0.5 truncate max-w-full">${f.name}</span>
+            <span class="text-[9px] font-bold leading-none mt-0.5 ${f.cost > 0 ? 'text-amber-600' : 'text-emerald-600'}">${f.cost > 0 ? '🪙' + f.cost : '免費'}</span>
           </button>
         `).join('');
         document.getElementById('act-pager')?.classList.add('hidden');
@@ -9272,13 +9305,29 @@ html, body {
         else pager.classList.add('hidden');
       }
       const pageActions = actions.slice(state.actPage * 8, state.actPage * 8 + 8);
-      tray.innerHTML = pageActions.map(a => `
-        <button type="button" data-act-id="${a.id}" class="dock-chip ${a.highlight ? 'bg-rose-100 border-rose-500' : 'bg-white hover:bg-orange-50'} rounded-xl p-1 flex flex-col items-center justify-center h-[62px]">
-          <span class="text-lg leading-none">${a.emoji}</span>
-          <span class="text-[10px] font-bold text-[#2d1e12] leading-tight mt-0.5">${a.name}</span>
-          <span class="text-[9px] font-bold text-orange-600">${a.sub}</span>
-        </button>
-      `).join('');
+      const ACT_IMG_MAP = {
+        pharm_dispense: 'iconActMedicine', pharm_pc: 'iconActStudy', pharm_give: 'iconActMedicine',
+        park_jog: 'iconActPark', park_walk: 'iconActPark', park_breeze: 'iconActPark',
+        go_home: 'iconActHome', leave_mall: 'iconActMall', rest_eating: 'iconActRestaurant',
+        toggle_bro_follow: 'iconActFollow', urge_toilet: 'iconActToilet', play: 'iconActVolleyball',
+        practice: 'iconActPractice', furn: 'iconActFurniture', eat_supper: 'iconActSupper',
+        konbini_trip: 'iconActKonbini', ice_cream_trip: 'stickerIceCreamVanilla',
+        mall_trip: 'iconActMall', park_trip: 'iconActPark', rest_trip: 'iconActRestaurant',
+        view_dates: 'iconActCalendar', gaming: 'iconActGaming', stop_gaming: 'iconActGaming',
+        study: 'iconActStudy', give_pocket: 'iconActMoney'
+      };
+      tray.innerHTML = pageActions.map(a => {
+        const imgKey = (a.id === 'toggle_bro_follow' && a.emoji === '📅') ? 'iconActCalendar' : ACT_IMG_MAP[a.id];
+        const iconHtml = (imgKey && ASSET_URLS[imgKey])
+          ? `<img src="${ASSET_URLS[imgKey]}" alt="" class="w-6 h-6 object-contain shrink-0 pointer-events-none" draggable="false">`
+          : `<span class="text-lg leading-none">${a.emoji}</span>`;
+        return `
+        <button type="button" data-act-id="${a.id}" class="dock-chip ${a.highlight ? 'bg-rose-100 border-rose-500' : 'bg-white hover:bg-orange-50'} rounded-xl px-1 py-0.5 flex flex-col items-center justify-center h-[62px] overflow-hidden">
+          ${iconHtml}
+          <span class="text-[10px] font-bold text-[#2d1e12] leading-none mt-0.5 truncate max-w-full">${a.name}</span>
+          <span class="text-[8.5px] font-bold text-orange-600 leading-none mt-0.5 truncate max-w-full">${a.sub}</span>
+        </button>`;
+      }).join('');
     }
 
     document.getElementById('tab-food').addEventListener('click', () => { state.dockTab = 'food'; renderDock(); });
@@ -9559,7 +9608,7 @@ html, body {
       if (pet.currentActivity === 'sleep') { showSleepLockedMsg(); return; }
       const food = getActiveChar().foods[Number(btn.dataset.foodIdx)];
       dragState = { active: true, food }; dragStart = { x: e.clientX, y: e.clientY };
-      const g = document.getElementById('drag-ghost'); g.textContent = food.emoji; g.style.left = e.clientX + 'px'; g.style.top = e.clientY + 'px';
+      const g = document.getElementById('drag-ghost'); g.innerHTML = (food.img && ASSET_URLS[food.img]) ? `<img src="${ASSET_URLS[food.img]}" alt="" class="w-11 h-11 object-contain drop-shadow-md">` : food.emoji; g.style.left = e.clientX + 'px'; g.style.top = e.clientY + 'px';
     });
 
     window.addEventListener('pointermove', (e) => {
@@ -9573,7 +9622,7 @@ html, body {
       document.getElementById('drag-ghost').classList.add('hidden');
       const dist = Math.hypot(e.clientX - dragStart.x, e.clientY - dragStart.y);
       const food = dragState.food; dragState = { active: false, food: null };
-      if (dist <= 8) flyingFood = { emoji: food.emoji, x: 300, y: 560, targetX: isZoomed ? 300 : petX, targetY: isZoomed ? 360 : petY - 30, food };
+      if (dist <= 8) flyingFood = { emoji: food.emoji, img: food.img, x: 300, y: 560, targetX: isZoomed ? 300 : petX, targetY: isZoomed ? 360 : petY - 30, food };
       else {
         const r = canvas.getBoundingClientRect();
         if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) completeFeed(food);
@@ -11673,7 +11722,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           lastCloudAt = Date.now();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v188';
+          if (el) el.textContent = '☁️ 雲端已同步 · v189';
         } catch (e) {
           const el = document.getElementById('save-status');
           if (el) el.textContent = '⚠️ 雲端同步失敗，進度已存喺手機';
@@ -11721,7 +11770,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v188';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v189';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
