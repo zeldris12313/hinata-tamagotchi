@@ -400,7 +400,7 @@ html, body {
 
     <!-- Footer -->
     <div class="app-footer flex items-center justify-between text-[10px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v189</span>
+      <span id="save-status">💾 已自動儲存 · v190</span>
       
     </div>
 
@@ -596,6 +596,7 @@ html, body {
       chibiCasualTankHappy: "./assets/chibiCasualTankHappy.svg?v=159",
       chibiCasualTankBlink: "./assets/chibiCasualTankBlink.svg?v=160",
       chibiCasualTankSleep: "./assets/chibiCasualTankSleep.svg?v=160",
+      chibiCasualTankCry: "./assets/chibiCasualTankCry.png?v=190",
       chibiWhiteTee: "./assets/chibiWhiteTee.svg?v=161",
       chibiWhiteTeeHappy: "./assets/chibiWhiteTeeHappy.svg?v=161",
       chibiEatCasual1: "./assets/chibiEatCasual1.svg?v=168",
@@ -958,7 +959,7 @@ html, body {
         'chibiJersey', 'chibiSchool', 'chibiPajama', 'chibiBrother',
         'chibiCry', 'chibiJerseyCry', 'chibiSchoolCry',
         'chibiBrotherSad', 'chibiBrotherSleep',
-        'chibiCasualTank','chibiCasualTankHappy','chibiCasualTankBlink','chibiCasualTankSleep',
+        'chibiCasualTank','chibiCasualTankHappy','chibiCasualTankBlink','chibiCasualTankSleep','chibiCasualTankCry',
         'chibiWhiteTee','chibiWhiteTeeHappy','chibiWhiteTeeBlink','chibiSchoolBlink',
         'chibiEatCasual1','chibiEatCasual2','chibiEatSchool1','chibiEatSchool2','propChair','chibiClassroom','chibiTvBack',
         'chibiBrotherHome','chibiBrotherEat1','chibiBrotherEat2','chibiBrotherTvBack'
@@ -1330,8 +1331,8 @@ html, body {
       { id: 'jersey', name: '烏野隊服', spriteKey: 'chibiJersey', faintKey: 'chibiJerseyFaint', sadKey: 'chibiJerseySad', cryKey: 'chibiJerseyCry', portraitKey: 'portraitJersey', happyKey: 'portraitJerseyHappy' },
       { id: 'school', name: '衛衣校服', spriteKey: 'chibiSchool', blinkChibiKey: 'chibiSchoolBlink', faintKey: 'chibiSchoolFaint', sadKey: 'chibiSchoolSad', cryKey: 'chibiSchoolCry', portraitKey: 'portraitSchool', happyKey: 'portraitSchoolHappy' },
       { id: 'pajama', name: '家居睡衣', spriteKey: 'chibiPajama', portraitKey: 'portraitPajama', happyKey: 'portraitPajamaHappy' },
-      { id: 'casualtank', name: '便服底衫', spriteKey: 'chibiCasualTank', happyChibiKey: 'chibiCasualTankHappy', blinkChibiKey: 'chibiCasualTankBlink', sleepChibiKey: 'chibiCasualTankSleep', faintKey: 'chibiJerseyFaint', sadKey: 'chibiJerseySad', cryKey: 'chibiJerseyCry', portraitKey: 'portraitCasualTank', happyKey: 'portraitCasualTankHappy' },
-      { id: 'whitetee', name: '白色有袖衫', spriteKey: 'chibiWhiteTee', happyChibiKey: 'chibiWhiteTeeHappy', blinkChibiKey: 'chibiWhiteTeeBlink', faintKey: 'chibiJerseyFaint', sadKey: 'chibiJerseySad', cryKey: 'chibiJerseyCry', portraitKey: 'portraitWhiteTee', happyKey: 'portraitWhiteTeeHappy' }
+      { id: 'casualtank', name: '便服底衫', spriteKey: 'chibiCasualTank', happyChibiKey: 'chibiCasualTankHappy', blinkChibiKey: 'chibiCasualTankBlink', sleepChibiKey: 'chibiCasualTankSleep', faintKey: 'chibiJerseyFaint', sadKey: 'chibiJerseySad', cryKey: 'chibiCasualTankCry', portraitKey: 'portraitCasualTank', happyKey: 'portraitCasualTankHappy' },
+      { id: 'whitetee', name: '白色有袖衫', spriteKey: 'chibiWhiteTee', happyChibiKey: 'chibiWhiteTeeHappy', blinkChibiKey: 'chibiWhiteTeeBlink', faintKey: 'chibiJerseyFaint', sadKey: 'chibiJerseySad', cryKey: 'chibiCasualTankCry', portraitKey: 'portraitWhiteTee', happyKey: 'portraitWhiteTeeHappy' }
     ];
 
 
@@ -4767,7 +4768,7 @@ html, body {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         _saveDirty = false; _lastSaveAt = Date.now();
         const el = document.getElementById('save-status');
-        if (el) el.textContent = '💾 已自動儲存 · v189';
+        if (el) el.textContent = '💾 已自動儲存 · v190';
         if (window.__cloudSave) window.__cloudSave();
       } catch (e) {
         const el = document.getElementById('save-status');
@@ -10221,6 +10222,124 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           '「好！食完呢餐精神百倍，做咩都得！✨」',
           '「嘿嘿，有哥哥照顧我嘅三餐真係全天下最幸福！🌟」'
         ]
+      },
+      toilet_wash: {
+        mode: 'live2d',
+        title: '1F 廁所 · 洗手',
+        bgMorning: 'assets/closeup_toilet/bg_morning.jpg?v=190',
+        bgDay: 'assets/closeup_toilet/bg_day.jpg?v=190',
+        bgNight: 'assets/closeup_toilet/bg_night.jpg?v=190',
+        charSrc: 'assets/closeup_toilet/wash_char.png?v=190',
+        charPatSrc: 'assets/closeup_toilet/wash_char_pat.png?v=190',
+        blinkSrc: 'assets/closeup_toilet/wash_blink.png?v=190',
+        idleLines: [
+          '「捽多啲番梘泡～洗手要洗足廿秒先乾淨㗎！🫧✨」',
+          '「哥哥睇下！雙手洗到香噴噴啦～🧼」',
+          '「去完廁所乖乖洗手係基本常識！嘿嘿～💧」',
+          '「涼浸浸嘅清水沖一沖，成個人爽晒！😊」'
+        ],
+        patLines: [
+          '「哈哈～我仲搓緊泡泡呀哥哥，唔好整到啲泡飛去你度！🫧💕」',
+          '「嘿嘿，乖乖洗手都有摸頭獎勵呀？🥰」',
+          '「多謝哥哥摸頭～洗完手馬上出返去陪你！✨」'
+        ],
+        talkLines: [
+          '「陣間洗完手用旁邊條白毛巾抹乾先！🧻」',
+          '「哥哥你等我一陣呀，好快洗完出嚟！😆」',
+          '「窗台嗰兩盆小盆栽今日都好精神喎！🪴」'
+        ],
+        cheerLines: [
+          '「雙手乾乾淨淨，準備好繼續精精神神過今日！💪✨」',
+          '「衛生模範生翔陽參上！嘿嘿～🫧」'
+        ]
+      },
+      toilet_use: {
+        mode: 'live2d',
+        title: '1F 廁所 · 去廁所',
+        bgMorning: 'assets/closeup_toilet/bg_morning.jpg?v=190',
+        bgDay: 'assets/closeup_toilet/bg_day.jpg?v=190',
+        bgNight: 'assets/closeup_toilet/bg_night.jpg?v=190',
+        charSrc: 'assets/closeup_toilet/use_char.png?v=190',
+        charPatSrc: 'assets/closeup_toilet/use_char_pat.png?v=190',
+        blinkSrc: 'assets/closeup_toilet/use_blink.png?v=190',
+        idleLines: [
+          '「呼…好彩趕得切！輕鬆晒喇～😅✨」',
+          '「哥、哥哥你喺門口等我就得啦，好快搞掂！😳」',
+          '「啱啱忍到差啲標眼水…而家舒服晒！💧」',
+          '「陣間記得洗乾淨手先出去！🧼」'
+        ],
+        patLines: [
+          '「唔好笑我啦哥哥～啱啱真係好急嘛！😳💕」',
+          '「嘿嘿…俾哥哥摸摸頭就冇咁尷尬喇～🥰」',
+          '「知道啦知道啦，下次唔會忍到最後一秒先去廁所！✨」'
+        ],
+        talkLines: [
+          '「頭先飲太多水同茶，唔覺唔覺就急喇…😅」',
+          '「哥哥放心，我好快洗完手就會返出嚟搵你！🏠」',
+          '「呢度乾淨又舒服，一啲都唔驚！😊」'
+        ],
+        cheerLines: [
+          '「一身輕晒！又可以全力衝刺喇！🔥」',
+          '「多謝哥哥提我記得去廁所，真係好彩！💛」'
+        ]
+      },
+      bath_soak: {
+        mode: 'live2d',
+        title: '1F 浴室 · 浸浴放鬆',
+        bgNight: 'assets/closeup_bath/soak_bg_night.jpg?v=190',
+        charSrc: 'assets/closeup_bath/soak_char.png?v=190',
+        charPatSrc: 'assets/closeup_bath/soak_char_pat.png?v=190',
+        blinkSrc: 'assets/closeup_bath/soak_blink.png?v=190',
+        bentoSteam: true,
+        idleLines: [
+          '「啊～～熱辣辣嘅浴缸浸落去，全日啲疲勞飛走晒呀！♨️✨」',
+          '「哥哥你睇，條白毛巾擺喺頭頂係咪好似去咗溫泉旅館咁？🧖‍♂️💛」',
+          '「夜晚靜靜哋聽住水聲浸浴，真係人生一大享受～🌙」',
+          '「水溫啱啱好，浸到塊面暖笠笠紅卜卜！😊♨️」'
+        ],
+        patLines: [
+          '「嘿嘿…小心頭頂條毛巾跌落水呀哥哥～🥰♨️」',
+          '「浸住熱水再俾哥哥摸摸頭，舒服到差啲想喺度瞓著…💤💕」',
+          '「哥哥隻手好溫柔呀，今晚一定會發個好夢！🌙✨」'
+        ],
+        talkLines: [
+          '「今日練波跑咗好多步，浸完個熱水浴聽日隻腳一定鬆晒！🏐」',
+          '「窗外面啲星星好靚呀，浸多陣就起身抹乾身～⭐」',
+          '「哥哥你陣間都要早啲休息，唔好捱夜呀！💛」'
+        ],
+        cheerLines: [
+          '「疲勞全消！聽日又係元氣滿滿嘅日向翔陽！🔥♨️」',
+          '「暖笠笠充完電，今晚一定一覺瞓天光！✨」'
+        ]
+      },
+      bath_brush: {
+        mode: 'live2d',
+        title: '1F 浴室 · 起身刷牙',
+        bgMorning: 'assets/closeup_bath/brush_bg_morning.jpg?v=190',
+        charSrc: 'assets/closeup_bath/brush_char.png?v=190',
+        charPatSrc: 'assets/closeup_bath/brush_char_pat.png?v=190',
+        sipSrc: 'assets/closeup_bath/brush_char_action.png?v=190',
+        blinkSrc: 'assets/closeup_bath/brush_blink.png?v=190',
+        idleLines: [
+          '「早安呀哥哥！啱啱起身仲有少少眼瞓，刷完牙就即刻醒神！🪥☀️」',
+          '「沙沙沙～門牙同大牙都要刷得白雪雪！✨」',
+          '「朝早嘅陽光射入嚟好舒服，今日又係好天氣喎！🌤️」',
+          '「薄荷牙膏涼浸浸，個口即刻清新晒！😁」'
+        ],
+        patLines: [
+          '「唔唔～（口入面仲有牙膏泡呀哥哥）嘿嘿早安！🪥💕」',
+          '「一早起身就有哥哥嘅早安摸頭，今日一定會好順景！☀️🥰」',
+          '「頭髮仲有少少瞓攣咗，俾哥哥摸返順佢啦～💛」'
+        ],
+        talkLines: [
+          '「刷完牙洗面之後，就落去廚房同哥哥一齊食早餐！🍳」',
+          '「哥哥你起身未呀？一齊刷牙洗個面啦！🪥」',
+          '「聽話乖乖刷足兩分鐘，一定唔會蛀牙！✨」'
+        ],
+        cheerLines: [
+          '「刷完牙成個人醒晒！早安世界，今日都要加油！🔥☀️」',
+          '「笑容白雪雪，元氣 100% 出發！😁✨」'
+        ]
       }
     };
 
@@ -10335,7 +10454,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
         // Gentle lo-fi wind-chime notes matching each scene mood
         const scale = (sceneId === 'school_court')
           ? [523.25, 587.33, 659.25, 783.99, 987.77]
-          : (sceneId && (sceneId.startsWith('living') || sceneId === 'kitchen_meal'))
+          : (sceneId && (sceneId.startsWith('living') || sceneId === 'kitchen_meal' || sceneId.startsWith('toilet_') || sceneId.startsWith('bath_')))
             ? [440.00, 523.25, 587.33, 659.25, 783.99]
             : [523.25, 659.25, 783.99, 880.00, 1046.50];
 
@@ -10365,9 +10484,9 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
     function getLive2dBgSrc(cfg) {
       const tInfo = (typeof getCurrentHourInfo === 'function') ? getCurrentHourInfo() : { hour: 14 };
       const hr = tInfo.hour;
-      if (hr >= 5 && hr < 10) return cfg.bgMorning || cfg.bgDay;
-      if (hr >= 18 || hr < 5) return cfg.bgNight || cfg.bgDay;
-      return cfg.bgDay || cfg.bgMorning;
+      if (hr >= 5 && hr < 10) return cfg.bgMorning || cfg.bgDay || cfg.bgNight;
+      if (hr >= 18 || hr < 5) return cfg.bgNight || cfg.bgDay || cfg.bgMorning;
+      return cfg.bgDay || cfg.bgMorning || cfg.bgNight;
     }
 
     function renderLive2dFrame(nowMs) {
@@ -10549,6 +10668,14 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       if (roomId === 'kitchen') {
         if (['breakfast', 'lunch', 'dinner', 'supper_eat'].includes(act)) return 'kitchen_meal';
         return null;
+      }
+      if (roomId === 'toilet') {
+        if (act === 'toilet_wash') return 'toilet_wash';
+        return 'toilet_use';
+      }
+      if (roomId === 'bath') {
+        if (act === 'brush') return 'bath_brush';
+        return 'bath_soak';
       }
       if (!CLOSEUP_SCENES[roomId]) return null;
       if (roomId === 'living') {
@@ -11722,7 +11849,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           lastCloudAt = Date.now();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v189';
+          if (el) el.textContent = '☁️ 雲端已同步 · v190';
         } catch (e) {
           const el = document.getElementById('save-status');
           if (el) el.textContent = '⚠️ 雲端同步失敗，進度已存喺手機';
@@ -11770,7 +11897,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v189';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v190';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
