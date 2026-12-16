@@ -65,8 +65,8 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  // Cache Tailwind CDN in ASSET_CACHE for instant zero-network-wait styling on iOS PWA reload
-  if (url.hostname === 'cdn.tailwindcss.com') {
+  // Cache Tailwind CDN, Firebase SDK & Google Fonts in ASSET_CACHE for instant zero-network-wait boot on iOS PWA
+  if (url.hostname === 'cdn.tailwindcss.com' || url.hostname === 'www.gstatic.com' || url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
     event.respondWith(
       caches.open(ASSET_CACHE).then(async (cache) => {
         const cached = await cache.match(req);

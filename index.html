@@ -400,7 +400,7 @@ html, body {
 
     <!-- Footer -->
     <div class="app-footer flex items-center justify-between text-[10px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v187</span>
+      <span id="save-status">💾 已自動儲存 · v188</span>
       
     </div>
 
@@ -886,7 +886,7 @@ html, body {
       if (!k || !ASSET_URLS[k] || sprites[k] || _loadingAssets.has(k)) return;
       _loadingAssets.add(k);
       const im = new Image();
-      im.onload = () => { _loadingAssets.delete(k); sprites[k] = im; };
+      im.onload = () => { _loadingAssets.delete(k); sprites[k] = im; if (im.decode) im.decode().catch(() => {}); };
       im.onerror = () => {
         _loadingAssets.delete(k);
         _assetRetries[k] = (_assetRetries[k] || 0) + 1;
@@ -4742,7 +4742,7 @@ html, body {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         _saveDirty = false; _lastSaveAt = Date.now();
         const el = document.getElementById('save-status');
-        if (el) el.textContent = '💾 已自動儲存 · v187';
+        if (el) el.textContent = '💾 已自動儲存 · v188';
         if (window.__cloudSave) window.__cloudSave();
       } catch (e) {
         const el = document.getElementById('save-status');
@@ -10197,6 +10197,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       if (!src) return null;
       if (cuL2dImgs[src]) return cuL2dImgs[src];
       const im = new Image();
+      im.onload = () => { if (im.decode) im.decode().catch(() => {}); };
       im.src = src;
       cuL2dImgs[src] = im;
       return im;
@@ -11547,17 +11548,66 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
     window.addEventListener('resize', fitGameLayout);
     window.addEventListener('orientationchange', () => setTimeout(fitGameLayout, 60));
     if (window.visualViewport) window.visualViewport.addEventListener('resize', fitGameLayout);
-    window.addEventListener('load', () => { fitGameLayout(); setTimeout(fitGameLayout, 500); setTimeout(fitGameLayout, 1500); });
+    if (typeof ResizeObserver !== 'undefined') {
+      try {
+        const _ro = new ResizeObserver(() => fitGameLayout());
+        const _sh = document.querySelector('.tama-shell');
+        if (_sh) _ro.observe(_sh);
+        ['.app-header', '.stat-bars', '.quick-controls', '.bottom-dock'].forEach((sel) => {
+          const el = document.querySelector(sel);
+          if (el) _ro.observe(el);
+        });
+      } catch (_) {}
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => requestAnimationFrame(fitGameLayout)).catch(() => {});
+    }
+    window.addEventListener('load', () => { fitGameLayout(); setTimeout(fitGameLayout, 250); });
     document.addEventListener('gesturestart', (e) => e.preventDefault());
     document.addEventListener('dblclick', (e) => e.preventDefault());
     document.addEventListener('touchmove', (e) => {
       if (!e.target.closest('.overflow-y-auto, input, textarea')) e.preventDefault();
     }, { passive: false });
     const _revealApp = () => {
+      try { fitGameLayout(); } catch (_) {}
       document.documentElement.classList.add('tw-ready');
+      requestAnimationFrame(() => { try { fitGameLayout(); } catch (_) {} });
       const sp = document.getElementById('boot-splash');
       if (sp) { sp.classList.add('is-done'); setTimeout(() => { try { sp.remove(); } catch(_) {} }, 250); }
     };
+    async function precacheAllAssetsToPhone() {
+      try {
+        if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+        if (!('caches' in window)) return;
+        const cache = await caches.open('hinata-assets-v2');
+        const urls = new Set();
+        if (typeof ASSET_URLS !== 'undefined') {
+          Object.values(ASSET_URLS).forEach((u) => { if (typeof u === 'string' && !u.endsWith('.mp4')) urls.add(u); });
+        }
+        if (typeof CLOSEUP_SCENES !== 'undefined') {
+          Object.values(CLOSEUP_SCENES).forEach((sc) => {
+            ['poster', 'bgMorning', 'bgDay', 'bgNight', 'charSrc', 'charPatSrc', 'sipSrc', 'blinkSrc'].forEach((k) => {
+              if (sc && typeof sc[k] === 'string') urls.add(sc[k]);
+            });
+            if (sc && Array.isArray(sc.sipSrcList)) {
+              sc.sipSrcList.forEach((u) => { if (typeof u === 'string') urls.add(u); });
+            }
+          });
+        }
+        const missing = [];
+        for (const u of urls) {
+          const abs = new URL(u, window.location.href).href;
+          const hit = await cache.match(abs);
+          if (!hit) missing.push(abs);
+        }
+        for (let i = 0; i < missing.length; i += 3) {
+          const batch = missing.slice(i, i + 3);
+          await Promise.all(batch.map((u) => fetch(u).then((r) => (r && r.ok ? cache.put(u, r) : null)).catch(() => null)));
+          await new Promise((r) => setTimeout(r, 120));
+        }
+      } catch (_) {}
+    }
+    setTimeout(precacheAllAssetsToPhone, 3000);
     setTimeout(_revealApp, 1500);
     try {
       fitGameLayout();
@@ -11623,7 +11673,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           lastCloudAt = Date.now();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v187';
+          if (el) el.textContent = '☁️ 雲端已同步 · v188';
         } catch (e) {
           const el = document.getElementById('save-status');
           if (el) el.textContent = '⚠️ 雲端同步失敗，進度已存喺手機';
@@ -11671,7 +11721,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v187';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v188';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
