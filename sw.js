@@ -1,5 +1,5 @@
-const ASSET_CACHE = 'hinata-assets-v2';
-const HTML_CACHE = 'hinata-html-v2';
+const ASSET_CACHE = 'hinata-assets-v3';
+const HTML_CACHE = 'hinata-html-v3';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
