@@ -400,7 +400,7 @@ html, body {
 
     <!-- Footer -->
     <div class="app-footer flex items-center justify-between text-[10px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v193</span>
+      <span id="save-status">💾 已自動儲存 · v194</span>
       
     </div>
 
@@ -4768,7 +4768,7 @@ html, body {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         _saveDirty = false; _lastSaveAt = Date.now();
         const el = document.getElementById('save-status');
-        if (el) el.textContent = '💾 已自動儲存 · v193';
+        if (el) el.textContent = '💾 已自動儲存 · v194';
         if (window.__cloudSave) window.__cloudSave();
       } catch (e) {
         const el = document.getElementById('save-status');
@@ -5031,7 +5031,7 @@ html, body {
       }
     }
 
-    function drawFullChibiSprite(cx, cy, tilt, expr, outfit, frame, scale = 1, sx = 1, sy = 1) {
+    function drawFullChibiSprite(cx, cy, tilt, expr, outfit, frame, scale = 1, sx = 1, sy = 1, chairBaseY = null) {
       const curPet = ensurePetState(state.activeCharId);
       const isHoldingBladder = (curPet.bladder || 0) > ((state.balance && state.balance.bladderCryThreshold) ?? 90) && !['toilet_use', 'toilet_urinal', 'toilet_wash', 'sleep'].includes(curPet.currentActivity);
       let spriteKey = outfit.spriteKey;
@@ -5053,7 +5053,8 @@ html, body {
       if (eatActs.includes(expr) && outfit.id === 'casualtank') poseKey = eatAlt ? 'chibiEatCasual2' : 'chibiEatCasual1';
       else if (eatActs.includes(expr) && outfit.id === 'school') poseKey = eatAlt ? 'chibiEatSchool2' : 'chibiEatSchool1';
       else if (expr === 'tv' && outfit.id === 'casualtank') poseKey = 'chibiTvBack';
-      if (poseKey && !isPetting) { if (!sprites[poseKey]) ensureAsset(poseKey); if (sprites[poseKey]) spriteKey = poseKey; }
+      const isEatPosePre = Boolean(poseKey && poseKey.startsWith('chibiEat'));
+      if (poseKey && (!isPetting || isEatPosePre)) { if (!sprites[poseKey]) ensureAsset(poseKey); if (sprites[poseKey]) spriteKey = poseKey; }
       if (spriteKey === outfit.spriteKey && (expr === 'sleep' || expr === 'waking') && outfit.sleepChibiKey) spriteKey = outfit.sleepChibiKey;
       else if (spriteKey === outfit.spriteKey && (isPetting || expr === 'happy') && outfit.happyChibiKey) spriteKey = outfit.happyChibiKey;
       else if (spriteKey === outfit.spriteKey && outfit.blinkChibiKey && !isHoldingBladder && curPet.mood >= 40 && expr !== 'sleep' && expr !== 'waking' && expr !== 'happy' && expr !== 'faint' && expr !== 'sad_rest' && !isPetting && ((frame % 110) > 104)) spriteKey = outfit.blinkChibiKey;
@@ -5069,17 +5070,23 @@ html, body {
       const img = sprites[spriteKey] || sprites[outfit.spriteKey] || sprites.chibiJersey;
       if (!img) return;
       const drawW = 205, drawH = 205;
-      ctx.save();
-      ctx.translate(cx, cy + (isSquatRep ? 14 : 0));
-      ctx.rotate(tilt);
       const sqMul = isSquatRep ? 0.79 : 1;
       const isEatPose = Boolean(poseKey && poseKey.startsWith('chibiEat'));
       const poseMul = isEatPose ? 1.0 : (poseKey ? 0.78 : 1);
-      ctx.scale(scale * sx * sqMul * poseMul, scale * sy * sqMul * poseMul);
       if (isEatPose && viewRoomId !== 'restaurant_dining') {
         if (!sprites.propChair) ensureAsset('propChair');
-        if (sprites.propChair) ctx.drawImage(sprites.propChair, -54, -34, 124, 124);
+        if (sprites.propChair) {
+          ctx.save();
+          ctx.translate(cx, chairBaseY !== null ? chairBaseY : cy);
+          ctx.scale(scale * sqMul * poseMul, scale * sqMul * poseMul);
+          ctx.drawImage(sprites.propChair, -42, -26, 134, 134);
+          ctx.restore();
+        }
       }
+      ctx.save();
+      ctx.translate(cx, cy + (isSquatRep ? 14 : 0));
+      ctx.rotate(tilt);
+      ctx.scale(scale * sx * sqMul * poseMul, scale * sy * sqMul * poseMul);
       ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
 
       const isBlinking = (!poseKey && !isHoldingBladder && curPet.mood >= 40 && !isSquatRep && expr !== 'sleep' && expr !== 'waking' && expr !== 'happy' && expr !== 'faint' && expr !== 'sad_rest' && !isPetting) && ((frame % 110) > 104);
@@ -5596,18 +5603,19 @@ html, body {
         ctx.fillStyle = 'rgba(0,0,0,0.20)';
         ctx.beginPath(); ctx.ellipse(bx, by + (broSquare && !broStandingHome ? 88 : 96), (broSquare && !broStandingHome) ? 42 : 50, (broSquare && !broStandingHome) ? 11 : 13, 0, 0, Math.PI * 2); ctx.fill();
       }
-      ctx.translate(bx, by + bounce);
-      ctx.rotate(broTilt);
-      ctx.scale(breathSx, breathSy);
       if (broEatingPose && viewRoomId !== 'restaurant_dining') {
         if (!sprites.propChair) ensureAsset('propChair');
         if (sprites.propChair) {
           ctx.save();
-          ctx.scale(-1, 1);
+          ctx.translate(bx, by);
+          ctx.scale(-cScaleB, cScaleB);
           ctx.drawImage(sprites.propChair, -104, -40, 195, 195);
           ctx.restore();
         }
       }
+      ctx.translate(bx, by + bounce);
+      ctx.rotate(broTilt);
+      ctx.scale(breathSx, breathSy);
       ctx.drawImage(img, -drawW / 2, -drawH / 2 - broYOff, drawW, drawH);
       if (isEating && !isWalking) {
         const bothEatKitchen = (bro.currentRoom === 'kitchen' && pet.currentRoom === 'kitchen' && ['breakfast','lunch','dinner','supper_eat'].includes(act) && ['breakfast','lunch','dinner','supper_eat'].includes(pet.currentActivity));
@@ -5692,7 +5700,8 @@ html, body {
       }
       const isWalking = isCommuteW || transitionState !== null || (Math.hypot(targetX - petX, targetY - petY) > 5);
       const isJumping = (act === 'school_court' || act === 'backyard' || act === 'jump') && !isWalking && !rally.active;
-      const jumpY = (act === 'sleep') ? 0 : (isJumping ? -Math.abs(Math.sin(frame * 0.16)) * 55 : (act === 'squat' && !isWalking ? (Math.floor(frame / 36) % 2 === 1 ? 10 : 0) : (act === 'happy' || isPetting ? -Math.abs(Math.sin(frame * 0.18)) * 16 : ((isWalking || act === 'park_jog' || act === 'court_run') ? -Math.abs(Math.sin(frame * 0.20)) * 9.5 : 0))));
+      const isSeatedEatAct = ['breakfast','lunch','dinner','canteen_lunch','restaurant','supper_eat'].includes(act) && !isWalking;
+      const jumpY = (act === 'sleep') ? 0 : (isJumping ? -Math.abs(Math.sin(frame * 0.16)) * 55 : (act === 'squat' && !isWalking ? (Math.floor(frame / 36) % 2 === 1 ? 10 : 0) : (act === 'happy' || isPetting ? -Math.abs(Math.sin(frame * 0.18)) * (isSeatedEatAct ? 4 : 16) : ((isWalking || act === 'park_jog' || act === 'court_run') ? -Math.abs(Math.sin(frame * 0.20)) * 9.5 : 0))));
       const cScaleH = (isCommuteW && window.__commuteScale) ? window.__commuteScale : 1;
       const breathSy = 1 + Math.sin(frame * 0.07) * 0.024;
       const breathSx = 1 - Math.sin(frame * 0.07) * 0.014;
@@ -5704,7 +5713,7 @@ html, body {
         ctx.fillStyle = 'rgba(0,0,0,0.22)';
         ctx.beginPath(); ctx.ellipse(cx, cy + 96 * cScaleH, 52 * cScaleH, 13 * cScaleH, 0, 0, Math.PI * 2); ctx.fill();
       }
-      drawFullChibiSprite(cx, cy - 14 * cScaleH + jumpY, tilt, act, outfit, frame, 1.55 * cScaleH, breathSx, breathSy);
+      drawFullChibiSprite(cx, cy - 14 * cScaleH + jumpY, tilt, act, outfit, frame, 1.55 * cScaleH, breathSx, breathSy, cy - 14 * cScaleH);
       if (act === 'tea' && !isWalking) { drawSticker('🍵', cx + 78, cy + 42, 44); }
       if (act === 'water_break' && !isWalking) { ctx.font = '24px sans-serif'; ctx.fillText('💧', cx + 40, cy + 16); }
       if (act === 'brush' && !isWalking) { ctx.font = '24px sans-serif'; ctx.fillText('🪥', cx + 38, cy + 10); }
@@ -11849,7 +11858,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           lastCloudAt = Date.now();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v193';
+          if (el) el.textContent = '☁️ 雲端已同步 · v194';
         } catch (e) {
           const el = document.getElementById('save-status');
           if (el) el.textContent = '⚠️ 雲端同步失敗，進度已存喺手機';
@@ -11897,7 +11906,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v193';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v194';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
