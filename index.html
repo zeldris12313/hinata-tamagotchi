@@ -400,7 +400,7 @@ html, body {
 
     <!-- Footer -->
     <div class="app-footer flex items-center justify-between text-[10px] text-orange-100 px-2">
-      <span id="save-status">💾 已自動儲存 · v194</span>
+      <span id="save-status">💾 已自動儲存 · v195</span>
       
     </div>
 
@@ -4269,9 +4269,9 @@ html, body {
         } else if (pet.currentActivity !== sched.act) {
           pet.currentActivity = sched.act;
         }
-        if (pet.currentRoom === 'kitchen' && ['breakfast','lunch','dinner'].includes(pet.currentActivity)) {
+        if (pet.currentRoom === 'kitchen' && ['breakfast','lunch','dinner','supper_eat'].includes(pet.currentActivity)) {
           targetX = 375; targetY = 455;
-          if (bro.currentRoom === 'kitchen' && ['breakfast','lunch','dinner'].includes(bro.currentActivity)) { bro.tx = 530; bro.ty = 445; }
+          if (bro.currentRoom === 'kitchen' && ['breakfast','lunch','dinner','supper_eat'].includes(bro.currentActivity)) { bro.tx = 530; bro.ty = 445; }
         }
       }
       if (!info.isWeekend && sched.isHomeSeq && !pet.toiletState && !pet.recoverStage && !pet.fainted && !(state.outing && state.outing.type)) {
@@ -4768,7 +4768,7 @@ html, body {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         _saveDirty = false; _lastSaveAt = Date.now();
         const el = document.getElementById('save-status');
-        if (el) el.textContent = '💾 已自動儲存 · v194';
+        if (el) el.textContent = '💾 已自動儲存 · v195';
         if (window.__cloudSave) window.__cloudSave();
       } catch (e) {
         const el = document.getElementById('save-status');
@@ -5609,7 +5609,7 @@ html, body {
           ctx.save();
           ctx.translate(bx, by);
           ctx.scale(-cScaleB, cScaleB);
-          ctx.drawImage(sprites.propChair, -104, -40, 195, 195);
+          ctx.drawImage(sprites.propChair, -82, -32, 212, 212);
           ctx.restore();
         }
       }
@@ -11067,7 +11067,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
       try {
         if ('caches' in window) {
           const ks = await caches.keys();
-          await Promise.all(ks.filter(k => k !== 'hinata-assets-v1').map(k => caches.delete(k)));
+          await Promise.all(ks.filter(k => k !== 'hinata-assets-v3').map(k => caches.delete(k)));
         }
       } catch(_) {}
       setTimeout(() => {
@@ -11858,7 +11858,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           await setDoc(saveRef, { payload: raw, updatedAt: parsed.savedAt || Date.now() }, { merge: true });
           lastCloudAt = Date.now();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 雲端已同步 · v194';
+          if (el) el.textContent = '☁️ 雲端已同步 · v195';
         } catch (e) {
           const el = document.getElementById('save-status');
           if (el) el.textContent = '⚠️ 雲端同步失敗，進度已存喺手機';
@@ -11906,7 +11906,7 @@ document.getElementById('btn-find-pet').addEventListener('click', () => {
           if (typeof renderDock === 'function') renderDock();
           if (typeof updateHUD === 'function') updateHUD();
           const el = document.getElementById('save-status');
-          if (el) el.textContent = '☁️ 已載入雲端進度 · v194';
+          if (el) el.textContent = '☁️ 已載入雲端進度 · v195';
           setTimeout(() => { applyingRemote = false; }, 350);
         } else {
           // Always preserve any new cloud-bot mailbox messages even when local state is newer
